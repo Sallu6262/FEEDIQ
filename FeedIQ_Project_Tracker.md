@@ -1,0 +1,73 @@
+# FeedIQ project tracker
+
+**Last updated · 12 December 2026, M01 environment setup**  
+**Next implementation · M02, audit the complete source files and reproduce the input counts.**  
+**Progress · Core 1/20 verified locally. Optional frontend 0/4 verified.**
+
+## Resume here
+
+1. Read this file and the relevant row of [the module plan](FeedIQ_Implementation_Modules.md). Consult the [discussion blueprint](FeedIQ_Codex_Implementation_Blueprint.md) for dataset and product context. The course statement is at `E:\downloads\CS351_Project_Statement_ML_Engineering.pdf` on the original machine.
+2. Check the working tree and evidence for the current module, including uncommitted work. If this tracker and the files disagree, reconcile them and record what you verified.
+3. Pick the earliest ready core module. Finish its acceptance check and update this file in the same change. If interrupted, record the exact last command, result, changed paths, remaining check and next action so someone can resume mid-module.
+4. Discuss proposed algorithm additions, substitutions or removals with the student before changing the confirmed list in the module plan. Tune ordinary experimental parameters against validation data. Update the plan and tracker when scope or dependencies change.
+5. After completing and testing a module, commit and push it to the student's public repository, [Sallu6262/FEEDIQ](https://github.com/Sallu6262/FEEDIQ). Check the resulting Actions run. Keep raw inputs, media and secrets out of Git.
+
+## Starting evidence
+
+| Item | Verified in this workspace |
+|---|---|
+| Assignment | Read all three pages. Deadline is Friday, 18 December 2026. Required work includes GitHub Actions continuous delivery, Prefect retries and notifications, automated ML checks, containerized services, experiments and a report. |
+| Data archive | `KuaiRand-Pure.tar.gz` opens and contains a license, loader, three interaction logs and three feature tables. All three log headers contain 19 fields, including timestamp, long_view, play time, duration, like, tab and random-exposure flag. |
+| Category join | Read both ID columns. The basic video table and `filtered_categories.csv` each have 7,583 rows and 7,583 unique IDs. All 7,583 match. Full EDA, duplicate policy, split boundaries and model results await implementation. |
+| Repository and tools | The folder initially contained the blueprint, archive and category CSV. Git reported no repository. The shell resolves Python 3.15.0. Docker CLI was absent from PATH and the standard Docker Desktop CLI location. M01 must verify a compatible interpreter and available container runner. |
+| Media and helper script | No MP4s or `filter_categories.py` appeared in the workspace inventory. The supplied category CSV is sufficient for the initial audit. Media is needed for playback tests in M21/M23. |
+
+## Module ledger
+
+All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID as work progresses. Replace the dash with the command/run, result and artifact or commit where evidence lives. The date in the heading and the next action above should always describe the latest handoff.
+
+| ID | Module | State | Evidence / remaining check |
+|---|---|---|---|
+| M01 | Environment and Git | Verified | Fresh Python 3.12.14 environment, locked dependencies and two passing smoke tests. Git ignore checks passed for both raw inputs, example secrets, media and caches. Hosted runner configuration in `.github/workflows/checks.yml`. |
+| M02 | Source and join audit | Queued | Planning spot-check above, full audit pending |
+| M03 | Eligibility and labels | Queued | — |
+| M04 | Evaluation splits | Queued | — |
+| M05 | Historical and serving features | Queued | — |
+| M06 | Reproducible baseline bundle | Queued | — |
+| M07 | FastAPI prediction and CSV | Queued | — |
+| M08 | Container and deployment preflight | Queued | — |
+| M09 | Initial GitHub CI | Queued | — |
+| M10 | Long-view classification | Queued | — |
+| M11 | Watch-ratio regression | Queued | — |
+| M12 | Audience clustering | Queued | — |
+| M13 | Content and neighbour ranking | Queued | — |
+| M14 | Hybrid comparison and ranking policy | Queued | — |
+| M15 | Automated ML release gates | Queued | — |
+| M16 | Prefect training, retries and alerts | Queued | — |
+| M17 | Persistent profiles and events | Queued | — |
+| M18 | Live feed and dashboard API | Queued | — |
+| M19 | Training trigger and deployed release | Queued | — |
+| M20 | Final evaluation and submission | Queued | — |
+| M21 | Frontend session and playable catalogue | Queued | Optional |
+| M22 | Dashboard mode | Queued | Optional |
+| M23 | Casual video feed | Queued | Optional |
+| M24 | Hybrid mode | Queued | Optional |
+
+## Decisions and discussion points
+
+| When | Topic | Current direction and decision owner |
+|---|---|---|
+| 12 Dec, requested | Priority | Student prioritizes technical delivery. Dashboard, casual and hybrid UI are later work if time allows. The core API still needs to demonstrate real session updates. |
+| 12 Dec, confirmed | ML scope | Instructor permits a relevant subset. Student approved the blueprint's classification, regression, K-Means clustering and recommendation algorithms. The module plan names every candidate. Discuss any change first. |
+| 12 Dec, confirmed | Repository | Use Sallu6262/FEEDIQ and push each completed module. The repository was empty, the default branch is main, and the current account has push access. |
+| Before M08 | Execution and deployment | Use GitHub-hosted Ubuntu 24.04 for image builds. Windows and the Ubuntu WSL distribution lack a Docker CLI. Public deployment requirements and hosting remain open. Verify cost and access with the student before committing to a host. |
+| M03–M05 | Data decisions | Inspect event duplicates, source label semantics, unknown categories, chronological cutoffs and candidate-duration availability. Record the numerical impact of cleaning and justify the chosen policy. |
+| Before M16 | Alerts | Student selects an available Discord/email/Slack destination for actual success/failure tests. Record configuration names and delivery evidence. Keep secret values outside this file. |
+| Before M17 | Persistence and telemetry | Blueprint favors Supabase/PostgreSQL. Confirm storage destination and definitions for active playback, skip, completion, rewatches and likes before creating the schema. |
+| Before M21 | Demo clips | Confirm available original/licensed clips and categories. Keep demo video IDs distinct from historical IDs. No asset upload is needed for the ML experiments. |
+
+## Latest handoff
+
+**12 Dec · M01.** Initialized main and connected origin. Pinned CPython 3.12.14, resolved scikit-learn 1.10.0 with uv 0.12.15 and committed the dependency lock as part of the module. Local command `uv run --cache-dir .uv-cache --locked python -m unittest discover -s tests -v` passed two environment checks. The GitHub workflow repeats them and reports the Docker client and server versions. Training starts in M06.
+
+**Resource check.** Windows reported 31.7 GiB physical RAM, 8.6 GiB available RAM and 2.9 GiB free on the workspace drive before dependency installation. For M02, read the archive incrementally and retain compact audit results. Inputs are the archive and category CSV listed above. Recheck free space before writing feature matrices.

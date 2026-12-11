@@ -1,0 +1,18 @@
+name: FeedIQ checks
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  environment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.15"
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -s tests -v
+      - name: Check Docker engine for future image builds
+        run: docker version
