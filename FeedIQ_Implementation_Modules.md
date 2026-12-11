@@ -1,6 +1,7 @@
 # FeedIQ implementation modules
 
-**Target submission · Friday, 18 December 2026**  
+**Build target · One day. Course deadline · 15 December 2026 (student correction). Submission · When ready.**
+
 **Domain · Entertainment & Media**  
 **Live status · [FeedIQ project tracker](FeedIQ_Project_Tracker.md)**
 
@@ -27,7 +28,7 @@ Each numbered row is one implementation session with one observable result. Star
 |---|---|---|---|
 | M01 | Plan agreed | Set up a Git working tree, reproducible Python environment, test command and ignore rules for raw inputs, generated data, media and secrets. Check Docker access and identify a runner for image builds. | From a clean environment run the first smoke test. Record interpreter and runner versions, data paths, available memory and disk. Verify Git would exclude the archive and local secrets. |
 | M02 | M01 | Read archive members locally, fingerprint inputs, validate required columns, units and file provenance. Reproduce the blueprint counts and the join from video metadata to categories. | Write an audit with counts per source, unique keys, unmatched IDs, durations, unknown category IDs, duplicate counts and peak resource use. A broken join or missing column fails the fixture test. |
-| M03 | M02 | Produce the eligible interaction table. Start with normal videos, feed tab 1, positive interaction duration and nonnegative play time. Define capped watch ratio and verify the source definition of long_view. Inspect exact duplicates before deciding how to treat them. | Reconcile raw, excluded and retained counts per log. Hand-check a zero play, a replay above duration and an invalid duration. Report engagement by exposure source and duration before and after filtering. |
+| M03 | M02 | Produce the eligible table for normal videos, feed tab 1, positive duration and nonnegative play time. Within each log keep the first row for each exact set of source fields. Preserve distinct repeats and source provenance. | Reconcile raw, excluded and retained counts per log. Test zero play, replay and invalid duration. Compare engagement by source and duration before and after deduplication, verify long-view semantics and record the impression-ID limitation in the final report. |
 | M04 | M03 | Freeze chronological train/validation/test boundaries from standard traffic and reserve random exposures for a separate evaluation. Define cold-user, unseen-item and short-duration slices. | Record cutoffs, counts, label prevalence and overlap audit. Equal timestamps stay together. A deliberately misplaced event fails the split test. Keep final test outcomes out of selection. |
 | M05 | M04 | Implement one offline/online feature contract. Inputs include category, available candidate duration and strictly earlier user/category counts and smoothed engagement. Fit preprocessing on training rows. Use prefix-only or independently frozen priors when constructing training examples. | Hand-calculated dated events give identical offline and serving inputs. Changing a current, simultaneous or future outcome cannot alter the current features. New profiles, unseen categories and missing metadata yield valid inputs. |
 
@@ -74,18 +75,16 @@ All three modes read the same session, active item, queue revision and model ver
 | M23 | M21 | **Casual mode.** Full-height video scroll with autoplay of the active video, mute/pause and like. Send measured active playback on exit, with event IDs and sequence numbers. | In a real browser play, pause, background, resume, like and scroll. Inactive time is excluded, each watch is counted once and only the active item plays. |
 | M24 | M22, M23 | **Hybrid mode.** Keep the feed on the left and live dashboard on the right, with a compact-screen mode switch. Reuse the same player and dashboard components. | Watch and skip on the left. Verify the matching session revision, profile and next-item scores on the right without restarting the active clip. Test slow responses and switching between all three modes. |
 
-## Deadline checkpoints
+## One-day build checkpoints
 
-| Target date | Evidence to have in hand |
+| Work block | Evidence to have in hand |
 |---|---|
-| Dec 12–13 | Agree scope and destination constraints. Complete the data contract on a bounded sample, start the audit and obtain the first replayable model prediction. |
-| Dec 14 | Serve the baseline in Docker and run the first GitHub check. Start the independent supervised comparisons. Confirm access to a deployment runner and notification channel. |
-| Dec 15 | Record validation comparisons for the four tasks, select a ranking recipe and establish release gates. |
-| Dec 16 | Run Prefect including failure recovery. Exercise both profile types through the live event API. |
-| Dec 17 | Complete a deployment and rollback rehearsal, freeze the models, run final evaluation and draft the report from saved evidence. |
-| Dec 18 | Verify submission from a clean checkout and finish the report. Start optional UI only with technical delivery secured and time available. |
+| Opening block · M01–M06 | Verify the data, freeze splits, check features for leakage and reload the first trained bundle. Identify deployment and notification access early. |
+| Middle block · M07–M14 | Serve and containerize the baseline, exercise CI, compare the approved candidates on bounded compute and freeze the ranking recipe. |
+| Integration block · M15–M19 | Run automated ML gates, exercise Prefect retries and notifications, verify live profile updates and rehearse deployment and rollback. |
+| Closing block · M20 | Run the frozen evaluation, verify from a clean checkout and finish the report from recorded evidence. M21–M24 use any remaining time after core acceptance checks pass. |
 
-These are planning targets. If a checkpoint slips, discuss reducing experiment breadth or UI scope first. Resolve account access early since a local container smoke test alone leaves the deployment job unverified.
+All four blocks target one build day. Preserve per-module tests, pushes and the approved algorithm list. Flag any threat to a core requirement as soon as it appears. The student decides when the verified project is ready for submission.
 
 ## Submission cross-check
 

@@ -1,0 +1,552 @@
+{
+  "archive_sha256": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0",
+  "eligible_csv_sha256": "29662157e8c49e4204e7e78f8e13675e92a33d778abe3922a71cb3caed919025",
+  "sources": {
+    "log_random_4_22_to_5_08_pure.csv": {
+      "counts": {
+        "eligible_duplicates_removed": 0,
+        "excess_exact_rows": 10,
+        "excluded_duration": 36632,
+        "excluded_feed_tab": 7960,
+        "excluded_play_time": 0,
+        "excluded_video_type": 11816,
+        "raw": 1186059,
+        "retained": 1129651
+      },
+      "engagement": {
+        "all_valid_playback": {
+          "all": {
+            "completion_rate": 0.033186585782920955,
+            "label_disagreements": 1208,
+            "like_rate": 0.004707872589825948,
+            "long_view_rate": 0.08705300229128068,
+            "mean_capped_watch_ratio": 0.12720474274911692,
+            "rows": 1149139,
+            "under_two_seconds_rate": 0.47453615271955785
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.10395949950609154,
+            "label_disagreements": 1052,
+            "like_rate": 0.00691471847217649,
+            "long_view_rate": 0.1126193612117221,
+            "mean_capped_watch_ratio": 0.3493456115428195,
+            "rows": 121480,
+            "under_two_seconds_rate": 0.45198386565689824
+          },
+          "over_120s": {
+            "completion_rate": 0.007086532115190885,
+            "label_disagreements": 0,
+            "like_rate": 0.003930727278071565,
+            "long_view_rate": 0.07541064209004598,
+            "mean_capped_watch_ratio": 0.04300471941969395,
+            "rows": 374231,
+            "under_two_seconds_rate": 0.4840619831066908
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.06229880204760146,
+            "label_disagreements": 156,
+            "like_rate": 0.005448836350203177,
+            "long_view_rate": 0.07960842260805319,
+            "mean_capped_watch_ratio": 0.21995786407513115,
+            "rows": 151592,
+            "under_two_seconds_rate": 0.47107367143384876
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.03795644477378453,
+            "label_disagreements": 0,
+            "like_rate": 0.0051341766791933524,
+            "long_view_rate": 0.09180354863941377,
+            "mean_capped_watch_ratio": 0.14217397109826727,
+            "rows": 170037,
+            "under_two_seconds_rate": 0.47869581326417193
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.020967513464476988,
+            "label_disagreements": 0,
+            "like_rate": 0.00421942199946353,
+            "long_view_rate": 0.09179051172547235,
+            "mean_capped_watch_ratio": 0.09079303668813025,
+            "rows": 331799,
+            "under_two_seconds_rate": 0.47149931133005224
+          }
+        },
+        "eligible_after_dedup": {
+          "all": {
+            "completion_rate": 0.033564348635109424,
+            "label_disagreements": 1207,
+            "like_rate": 0.004730664603492583,
+            "long_view_rate": 0.08745444389461877,
+            "mean_capped_watch_ratio": 0.12834146270969357,
+            "rows": 1129651,
+            "under_two_seconds_rate": 0.4719138919896499
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.1044800862033238,
+            "label_disagreements": 1051,
+            "like_rate": 0.006962576153176675,
+            "long_view_rate": 0.11319159517592937,
+            "mean_capped_watch_ratio": 0.3509886738267684,
+            "rows": 120645,
+            "under_two_seconds_rate": 0.4494260019064197
+          },
+          "over_120s": {
+            "completion_rate": 0.007135570367007354,
+            "label_disagreements": 0,
+            "like_rate": 0.003946580314140135,
+            "long_view_rate": 0.07560586708530138,
+            "mean_capped_watch_ratio": 0.04316566451020394,
+            "rows": 365633,
+            "under_two_seconds_rate": 0.4816277524184086
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.06271272406935305,
+            "label_disagreements": 156,
+            "like_rate": 0.005465757264318415,
+            "long_view_rate": 0.0800977029137358,
+            "mean_capped_watch_ratio": 0.22115430390356855,
+            "rows": 149842,
+            "under_two_seconds_rate": 0.4686669959023505
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.038174347981421934,
+            "label_disagreements": 0,
+            "like_rate": 0.0051327855186376085,
+            "long_view_rate": 0.09225318566154579,
+            "mean_capped_watch_ratio": 0.14287137620320606,
+            "rows": 167940,
+            "under_two_seconds_rate": 0.4764261045611528
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.021173803944212217,
+            "label_disagreements": 0,
+            "like_rate": 0.004238446394402793,
+            "long_view_rate": 0.09213399633282247,
+            "mean_capped_watch_ratio": 0.09128391018390465,
+            "rows": 325591,
+            "under_two_seconds_rate": 0.4685049648178236
+          }
+        },
+        "eligible_before_dedup": {
+          "all": {
+            "completion_rate": 0.033564348635109424,
+            "label_disagreements": 1207,
+            "like_rate": 0.004730664603492583,
+            "long_view_rate": 0.08745444389461877,
+            "mean_capped_watch_ratio": 0.12834146270969357,
+            "rows": 1129651,
+            "under_two_seconds_rate": 0.4719138919896499
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.1044800862033238,
+            "label_disagreements": 1051,
+            "like_rate": 0.006962576153176675,
+            "long_view_rate": 0.11319159517592937,
+            "mean_capped_watch_ratio": 0.3509886738267684,
+            "rows": 120645,
+            "under_two_seconds_rate": 0.4494260019064197
+          },
+          "over_120s": {
+            "completion_rate": 0.007135570367007354,
+            "label_disagreements": 0,
+            "like_rate": 0.003946580314140135,
+            "long_view_rate": 0.07560586708530138,
+            "mean_capped_watch_ratio": 0.04316566451020394,
+            "rows": 365633,
+            "under_two_seconds_rate": 0.4816277524184086
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.06271272406935305,
+            "label_disagreements": 156,
+            "like_rate": 0.005465757264318415,
+            "long_view_rate": 0.0800977029137358,
+            "mean_capped_watch_ratio": 0.22115430390356855,
+            "rows": 149842,
+            "under_two_seconds_rate": 0.4686669959023505
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.038174347981421934,
+            "label_disagreements": 0,
+            "like_rate": 0.0051327855186376085,
+            "long_view_rate": 0.09225318566154579,
+            "mean_capped_watch_ratio": 0.14287137620320606,
+            "rows": 167940,
+            "under_two_seconds_rate": 0.4764261045611528
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.021173803944212217,
+            "label_disagreements": 0,
+            "like_rate": 0.004238446394402793,
+            "long_view_rate": 0.09213399633282247,
+            "mean_capped_watch_ratio": 0.09128391018390465,
+            "rows": 325591,
+            "under_two_seconds_rate": 0.4685049648178236
+          }
+        }
+      }
+    },
+    "log_standard_4_08_to_4_21_pure.csv": {
+      "counts": {
+        "eligible_duplicates_removed": 1,
+        "excess_exact_rows": 15609,
+        "excluded_duration": 18038,
+        "excluded_feed_tab": 301364,
+        "excluded_play_time": 0,
+        "excluded_video_type": 15171,
+        "raw": 1141112,
+        "retained": 806538
+      },
+      "engagement": {
+        "all_valid_playback": {
+          "all": {
+            "completion_rate": 0.15561539645991715,
+            "label_disagreements": 2688,
+            "like_rate": 0.01828499708156228,
+            "long_view_rate": 0.342328268739772,
+            "mean_capped_watch_ratio": 0.32351038201844295,
+            "rows": 1117036,
+            "under_two_seconds_rate": 0.3243691340297
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.30279374054368907,
+            "label_disagreements": 2345,
+            "like_rate": 0.027283898876963183,
+            "long_view_rate": 0.3194510544896611,
+            "mean_capped_watch_ratio": 0.5180928549918816,
+            "rows": 140779,
+            "under_two_seconds_rate": 0.33630726173648057
+          },
+          "over_120s": {
+            "completion_rate": 0.05971084539643324,
+            "label_disagreements": 0,
+            "like_rate": 0.01321644019620777,
+            "long_view_rate": 0.3325937563713556,
+            "mean_capped_watch_ratio": 0.18574708506472742,
+            "rows": 333524,
+            "under_two_seconds_rate": 0.32183590985956034
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.2552678516513931,
+            "label_disagreements": 343,
+            "like_rate": 0.021329725075342885,
+            "long_view_rate": 0.3176640629805031,
+            "mean_capped_watch_ratio": 0.4423014286679044,
+            "rows": 162590,
+            "under_two_seconds_rate": 0.3140107017651762
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.1820627329629369,
+            "label_disagreements": 0,
+            "like_rate": 0.022352720538246947,
+            "long_view_rate": 0.3582237381906838,
+            "mean_capped_watch_ratio": 0.37034052788178257,
+            "rows": 170628,
+            "under_two_seconds_rate": 0.32503457814661135
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.1250892525402646,
+            "label_disagreements": 0,
+            "like_rate": 0.015811834644524497,
+            "long_view_rate": 0.3674167649386944,
+            "mean_capped_watch_ratio": 0.29523863262782357,
+            "rows": 309515,
+            "under_two_seconds_rate": 0.32674345346752176
+          }
+        },
+        "eligible_after_dedup": {
+          "all": {
+            "completion_rate": 0.1793926634578904,
+            "label_disagreements": 2297,
+            "like_rate": 0.02163196278414656,
+            "long_view_rate": 0.3922902578675772,
+            "mean_capped_watch_ratio": 0.371327732591716,
+            "rows": 806538,
+            "under_two_seconds_rate": 0.22232678435485992
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.3436331709527586,
+            "label_disagreements": 2001,
+            "like_rate": 0.03204184132019183,
+            "long_view_rate": 0.36252407386428004,
+            "mean_capped_watch_ratio": 0.5840526814224205,
+            "rows": 105924,
+            "under_two_seconds_rate": 0.25317208564631244
+          },
+          "over_120s": {
+            "completion_rate": 0.07068357066704133,
+            "label_disagreements": 0,
+            "like_rate": 0.015533442977925072,
+            "long_view_rate": 0.3871748886336025,
+            "mean_capped_watch_ratio": 0.21719174403995656,
+            "rows": 241994,
+            "under_two_seconds_rate": 0.21026554377381257
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.2802517804707905,
+            "label_disagreements": 296,
+            "like_rate": 0.023880209600752746,
+            "long_view_rate": 0.3486559270615337,
+            "mean_capped_watch_ratio": 0.4849614861450007,
+            "rows": 123282,
+            "under_two_seconds_rate": 0.2476030564072614
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.20206639289278644,
+            "label_disagreements": 0,
+            "like_rate": 0.02625120662292829,
+            "long_view_rate": 0.3959113888843442,
+            "mean_capped_watch_ratio": 0.41197183150283767,
+            "rows": 122242,
+            "under_two_seconds_rate": 0.24099736588079385
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.14984795585088412,
+            "label_disagreements": 0,
+            "like_rate": 0.019432556218793407,
+            "long_view_rate": 0.4360616811202463,
+            "mean_capped_watch_ratio": 0.3515708839836457,
+            "rows": 213096,
+            "under_two_seconds_rate": 0.1953579607313136
+          }
+        },
+        "eligible_before_dedup": {
+          "all": {
+            "completion_rate": 0.17939244103508944,
+            "label_disagreements": 2297,
+            "like_rate": 0.021631935963419002,
+            "long_view_rate": 0.3922910113460105,
+            "mean_capped_watch_ratio": 0.37132795302554716,
+            "rows": 806539,
+            "under_two_seconds_rate": 0.2223265086995173
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.3436331709527586,
+            "label_disagreements": 2001,
+            "like_rate": 0.03204184132019183,
+            "long_view_rate": 0.36252407386428004,
+            "mean_capped_watch_ratio": 0.5840526814224205,
+            "rows": 105924,
+            "under_two_seconds_rate": 0.25317208564631244
+          },
+          "over_120s": {
+            "completion_rate": 0.07068327858013596,
+            "label_disagreements": 0,
+            "like_rate": 0.01553337878881795,
+            "long_view_rate": 0.3871774210210955,
+            "mean_capped_watch_ratio": 0.21719311565701596,
+            "rows": 241995,
+            "under_two_seconds_rate": 0.21026467488997708
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.2802517804707905,
+            "label_disagreements": 296,
+            "like_rate": 0.023880209600752746,
+            "long_view_rate": 0.3486559270615337,
+            "mean_capped_watch_ratio": 0.4849614861450007,
+            "rows": 123282,
+            "under_two_seconds_rate": 0.2476030564072614
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.20206639289278644,
+            "label_disagreements": 0,
+            "like_rate": 0.02625120662292829,
+            "long_view_rate": 0.3959113888843442,
+            "mean_capped_watch_ratio": 0.41197183150283767,
+            "rows": 122242,
+            "under_two_seconds_rate": 0.24099736588079385
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.14984795585088412,
+            "label_disagreements": 0,
+            "like_rate": 0.019432556218793407,
+            "long_view_rate": 0.4360616811202463,
+            "mean_capped_watch_ratio": 0.3515708839836457,
+            "rows": 213096,
+            "under_two_seconds_rate": 0.1953579607313136
+          }
+        }
+      }
+    },
+    "log_standard_4_22_to_5_08_pure.csv": {
+      "counts": {
+        "eligible_duplicates_removed": 0,
+        "excess_exact_rows": 6378,
+        "excluded_duration": 3586,
+        "excluded_feed_tab": 71427,
+        "excluded_play_time": 0,
+        "excluded_video_type": 2994,
+        "raw": 295497,
+        "retained": 217490
+      },
+      "engagement": {
+        "all_valid_playback": {
+          "all": {
+            "completion_rate": 0.14078135803700736,
+            "label_disagreements": 732,
+            "like_rate": 0.017392560689923255,
+            "long_view_rate": 0.31729727312443456,
+            "mean_capped_watch_ratio": 0.3054758615708275,
+            "rows": 290699,
+            "under_two_seconds_rate": 0.31827422866951727
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.2800876415045125,
+            "label_disagreements": 625,
+            "like_rate": 0.027961813344462412,
+            "long_view_rate": 0.2963900046950806,
+            "mean_capped_watch_ratio": 0.5051798047514923,
+            "rows": 38338,
+            "under_two_seconds_rate": 0.32990766341488864
+          },
+          "over_120s": {
+            "completion_rate": 0.0460693550917935,
+            "label_disagreements": 0,
+            "like_rate": 0.01187300591035096,
+            "long_view_rate": 0.29129138553271616,
+            "mean_capped_watch_ratio": 0.15778300821976934,
+            "rows": 95595,
+            "under_two_seconds_rate": 0.3274962079606674
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.24494038374232396,
+            "label_disagreements": 107,
+            "like_rate": 0.019497741989438724,
+            "long_view_rate": 0.30744785070846575,
+            "mean_capped_watch_ratio": 0.43360137491288236,
+            "rows": 41851,
+            "under_two_seconds_rate": 0.305607990251129
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.16931027209449484,
+            "label_disagreements": 0,
+            "like_rate": 0.020628559375659144,
+            "long_view_rate": 0.34477958236658934,
+            "mean_capped_watch_ratio": 0.36150480755872977,
+            "rows": 47410,
+            "under_two_seconds_rate": 0.30698164944104617
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.11117694985556625,
+            "label_disagreements": 0,
+            "like_rate": 0.015628471965039626,
+            "long_view_rate": 0.3528034960373306,
+            "mean_capped_watch_ratio": 0.2824247594934692,
+            "rows": 67505,
+            "under_two_seconds_rate": 0.3143915265535886
+          }
+        },
+        "eligible_after_dedup": {
+          "all": {
+            "completion_rate": 0.15746471102119639,
+            "label_disagreements": 643,
+            "like_rate": 0.019660674053979494,
+            "long_view_rate": 0.35540484619982526,
+            "mean_capped_watch_ratio": 0.3410332067421514,
+            "rows": 217490,
+            "under_two_seconds_rate": 0.2361671801002345
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.30692671157132806,
+            "label_disagreements": 545,
+            "like_rate": 0.031835394256224656,
+            "long_view_rate": 0.3251901745920043,
+            "mean_capped_watch_ratio": 0.5515209214501525,
+            "rows": 29841,
+            "under_two_seconds_rate": 0.2717402231828692
+          },
+          "over_120s": {
+            "completion_rate": 0.05327784698361419,
+            "label_disagreements": 0,
+            "like_rate": 0.013401596145158862,
+            "long_view_rate": 0.3351357270947694,
+            "mean_capped_watch_ratio": 0.18181123584438333,
+            "rows": 73051,
+            "under_two_seconds_rate": 0.2329331562880727
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.2564662360896328,
+            "label_disagreements": 98,
+            "like_rate": 0.021286273082870916,
+            "long_view_rate": 0.3208405348858364,
+            "mean_capped_watch_ratio": 0.45761340691549895,
+            "rows": 32979,
+            "under_two_seconds_rate": 0.2594075017435338
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.18896276985266117,
+            "label_disagreements": 0,
+            "like_rate": 0.02275989337707607,
+            "long_view_rate": 0.37915580421219136,
+            "mean_capped_watch_ratio": 0.39889171888255187,
+            "rows": 34139,
+            "under_two_seconds_rate": 0.24151263950320748
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.13241364785172705,
+            "label_disagreements": 0,
+            "like_rate": 0.018281381634372366,
+            "long_view_rate": 0.4125105307497894,
+            "mean_capped_watch_ratio": 0.33113914890671114,
+            "rows": 47480,
+            "under_two_seconds_rate": 0.1987994945240101
+          }
+        },
+        "eligible_before_dedup": {
+          "all": {
+            "completion_rate": 0.15746471102119639,
+            "label_disagreements": 643,
+            "like_rate": 0.019660674053979494,
+            "long_view_rate": 0.35540484619982526,
+            "mean_capped_watch_ratio": 0.3410332067421514,
+            "rows": 217490,
+            "under_two_seconds_rate": 0.2361671801002345
+          },
+          "over_0_through_15s": {
+            "completion_rate": 0.30692671157132806,
+            "label_disagreements": 545,
+            "like_rate": 0.031835394256224656,
+            "long_view_rate": 0.3251901745920043,
+            "mean_capped_watch_ratio": 0.5515209214501525,
+            "rows": 29841,
+            "under_two_seconds_rate": 0.2717402231828692
+          },
+          "over_120s": {
+            "completion_rate": 0.05327784698361419,
+            "label_disagreements": 0,
+            "like_rate": 0.013401596145158862,
+            "long_view_rate": 0.3351357270947694,
+            "mean_capped_watch_ratio": 0.18181123584438333,
+            "rows": 73051,
+            "under_two_seconds_rate": 0.2329331562880727
+          },
+          "over_15_through_30s": {
+            "completion_rate": 0.2564662360896328,
+            "label_disagreements": 98,
+            "like_rate": 0.021286273082870916,
+            "long_view_rate": 0.3208405348858364,
+            "mean_capped_watch_ratio": 0.45761340691549895,
+            "rows": 32979,
+            "under_two_seconds_rate": 0.2594075017435338
+          },
+          "over_30_through_60s": {
+            "completion_rate": 0.18896276985266117,
+            "label_disagreements": 0,
+            "like_rate": 0.02275989337707607,
+            "long_view_rate": 0.37915580421219136,
+            "mean_capped_watch_ratio": 0.39889171888255187,
+            "rows": 34139,
+            "under_two_seconds_rate": 0.24151263950320748
+          },
+          "over_60_through_120s": {
+            "completion_rate": 0.13241364785172705,
+            "label_disagreements": 0,
+            "like_rate": 0.018281381634372366,
+            "long_view_rate": 0.4125105307497894,
+            "mean_capped_watch_ratio": 0.33113914890671114,
+            "rows": 47480,
+            "under_two_seconds_rate": 0.1987994945240101
+          }
+        }
+      }
+    }
+  }
+}

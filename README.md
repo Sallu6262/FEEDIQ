@@ -19,6 +19,14 @@ The environment checks work without the historical dataset. For data modules, pl
 uv run --locked python -m feediq.audit
 ```
 
-Use `--archive PATH` and `--categories PATH` for inputs stored elsewhere. The command reads the compressed source, checks joins and prints JSON. [The reference audit](reports/source_audit.json) includes file fingerprints, per-table counts, timestamp ranges in milliseconds, category coverage and exact repeated rows within each log. Cleaning and label definitions follow in M03.
+Use `--archive PATH` and `--categories PATH` for inputs stored elsewhere. The command reads the compressed source, checks joins and prints JSON. [The reference audit](reports/source_audit.json) includes file fingerprints, per-table counts, timestamp ranges in milliseconds, category coverage and exact repeated rows within each log.
+
+## Rebuild the eligible interactions
+
+```sh
+uv run --locked python -m feediq.clean
+```
+
+The command writes `data/derived/eligible_interactions.csv` (about 287 MB) and prints the aggregate audit as JSON. It reads the original archive and replaces the derived CSV after successfully processing all three sources. Use `--output-dir PATH` for another destination. The [engagement audit](reports/engagement_audit.json) records counts, hashes and before/after rates by source and duration. See the [working final report](reports/final_report.md) for eligibility, engagement changes and dataset limitations.
 
 See the [module plan](FeedIQ_Implementation_Modules.md) for acceptance criteria and the [project tracker](FeedIQ_Project_Tracker.md) for current evidence and the next step.

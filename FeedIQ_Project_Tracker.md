@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M02 source audit**
+**Last updated · 12 December 2026, M03 eligible interactions**
 
-**Next implementation · M03, eligibility and labels. Discuss exact repeats before filtering the derived training data.**
+**Next implementation · M04, freeze chronological splits using the retained standard exposures and reserve the random log for independent evaluation.**
 
-**Progress · Core 2/20 verified locally. Optional frontend 0/4 verified.**
+**Progress · Core 3/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -18,7 +18,7 @@
 
 | Item | Verified in this workspace |
 |---|---|
-| Assignment | Read all three pages. Deadline is Friday, 18 December 2026. Required work includes GitHub Actions continuous delivery, Prefect retries and notifications, automated ML checks, containerized services, experiments and a report. |
+| Assignment | Read all three pages. The student corrected the course deadline to 15 December 2026. Required work includes GitHub Actions continuous delivery, Prefect retries and notifications, automated ML checks, containerized services, experiments and a report. |
 | Data archive | `KuaiRand-Pure.tar.gz` opens and contains a license, loader, three interaction logs and three feature tables. All three log headers contain 19 fields, including timestamp, long_view, play time, duration, like, tab and random-exposure flag. |
 | Category join | Read both ID columns. The basic video table and `filtered_categories.csv` each have 7,583 rows and 7,583 unique IDs. All 7,583 match. Full EDA, duplicate policy, split boundaries and model results await implementation. |
 | Repository and tools | The folder initially contained the blueprint, archive and category CSV. Git reported no repository. The shell resolves Python 3.15.0. Docker CLI was absent from PATH and the standard Docker Desktop CLI location. M01 must verify a compatible interpreter and available container runner. |
@@ -32,7 +32,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 |---|---|---|---|
 | M01 | Environment and Git | Verified | Fresh Python 3.12.14 environment, locked dependencies and two passing smoke tests. Git ignore checks passed. The [hosted Python and Docker run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48872121440) passed on Ubuntu 24.04 for commit `970b9ea`. |
 | M02 | Source and join audit | Verified | [Full source audit](reports/source_audit.json). Repeated full runs matched. Five local tests passed, including missing-column, broken-join and duplicate fixtures. |
-| M03 | Eligibility and labels | Queued | — |
+| M03 | Eligibility and labels | Verified | Six tests passed locally. Verified input hashes, derived fingerprint, watch ratios and row reconciliation across all 2,153,679 retained rows. [Engagement audit](reports/engagement_audit.json) and [working final report](reports/final_report.md). |
 | M04 | Evaluation splits | Queued | — |
 | M05 | Historical and serving features | Queued | — |
 | M06 | Reproducible baseline bundle | Queued | — |
@@ -63,7 +63,9 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, confirmed | ML scope | Instructor permits a relevant subset. Student approved the blueprint's classification, regression, K-Means clustering and recommendation algorithms. The module plan names every candidate. Discuss any change first. |
 | 12 Dec, confirmed | Repository | Use Sallu6262/FEEDIQ and push each completed module. The repository was empty, the default branch is main, and the current account has push access. |
 | Before M08 | Execution and deployment | Use GitHub-hosted Ubuntu 24.04 for image builds. Windows and the Ubuntu WSL distribution lack a Docker CLI. Public deployment requirements and hosting remain open. Verify cost and access with the student before committing to a host. |
-| M03–M05 | Data decisions | Inspect event duplicates, source label semantics, unknown categories, chronological cutoffs and candidate-duration availability. Record the numerical impact of cleaning and justify the chosen policy. |
+| 12 Dec, confirmed | Schedule | Complete the technical build within one day. The student corrected the course deadline to 15 Dec and will submit when ready. The active plan supersedes the earlier discussion schedule. |
+| 12 Dec, confirmed | Exact duplicates | Apply full-row equality within each individual file. Preserve distinct repeats and original data. Record sensitivity and the missing-impression-ID limitation in the report. |
+| M04–M05 | Data decisions | Establish chronological cutoffs and candidate-duration availability. Keep unknown categories identifiable. |
 | Before M16 | Alerts | Student selects an available Discord/email/Slack destination for actual success/failure tests. Record configuration names and delivery evidence. Keep secret values outside this file. |
 | Before M17 | Persistence and telemetry | Blueprint favors Supabase/PostgreSQL. Confirm storage destination and definitions for active playback, skip, completion, rewatches and likes before creating the schema. |
 | Before M21 | Demo clips | Confirm available original/licensed clips and categories. Keep demo video IDs distinct from historical IDs. No asset upload is needed for the ML experiments. |
@@ -76,4 +78,4 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 
 **12 Dec · M02.** Ran `uv run --locked python -m feediq.audit` on the six original archive tables and supplied filtered taxonomy extract. Recorded both SHA-256 fingerprints. All 2,622,668 exposures join to viewer and video metadata. All 7,583 video IDs have a category row, with 12 unknown first-level IDs. The full audit used a measured 268.2 MiB peak working set on Windows in a 19.5-second run. CI can exercise the same audit entry point on generated test fixtures. Raw inputs remain local.
 
-**M03 decision.** There are 21,997 excess exact rows within the individual source logs. The archive supplies timestamps but no unique impression ID. Proposed policy is to keep one copy per exact row within each source in the derived training data, retain all raw rows, preserve repeat watches that differ on any field and compare key rates with and without removal. Confirm with the student before applying. The two standard logs have overlapping timestamp ranges, so use actual timestamps for M04 cutoffs. Verify the definition of `long_view` against the dataset source before labeling.
+**12 Dec · M03.** Ran `uv run --locked python -m feediq.clean`; local output is `data/derived/eligible_interactions.csv`. Of 21,997 excess exact rows, one was eligible. Comparing the supplied long-view label with its published rule uncovered 4,147 disagreements. Preserve the source labels. Reproduce the aggregate and interpretation using the M03 links above. For M04, use actual timestamps because the standard files overlap at their boundary. Derive validation/test boundaries from standard traffic only and keep equal-time groups together.
