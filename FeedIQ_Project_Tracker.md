@@ -1,8 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M01 environment setup**  
-**Next implementation · M02, audit the complete source files and reproduce the input counts.**  
-**Progress · Core 1/20 verified locally. Optional frontend 0/4 verified.**
+**Last updated · 12 December 2026, M02 source audit**
+
+**Next implementation · M03, eligibility and labels. Discuss exact repeats before filtering the derived training data.**
+
+**Progress · Core 2/20 verified locally. Optional frontend 0/4 verified.**
 
 ## Resume here
 
@@ -28,8 +30,8 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 
 | ID | Module | State | Evidence / remaining check |
 |---|---|---|---|
-| M01 | Environment and Git | Verified | Fresh Python 3.12.14 environment, locked dependencies and two passing smoke tests. Git ignore checks passed for both raw inputs, example secrets, media and caches. Hosted runner configuration in `.github/workflows/checks.yml`. |
-| M02 | Source and join audit | Queued | Planning spot-check above, full audit pending |
+| M01 | Environment and Git | Verified | Fresh Python 3.12.14 environment, locked dependencies and two passing smoke tests. Git ignore checks passed. The [hosted Python and Docker run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48872121440) passed on Ubuntu 24.04 for commit `970b9ea`. |
+| M02 | Source and join audit | Verified | [Full source audit](reports/source_audit.json). Repeated full runs matched. Five local tests passed, including missing-column, broken-join and duplicate fixtures. |
 | M03 | Eligibility and labels | Queued | — |
 | M04 | Evaluation splits | Queued | — |
 | M05 | Historical and serving features | Queued | — |
@@ -71,3 +73,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M01.** Initialized main and connected origin. Pinned CPython 3.12.14, resolved scikit-learn 1.10.0 with uv 0.12.15 and committed the dependency lock as part of the module. Local command `uv run --cache-dir .uv-cache --locked python -m unittest discover -s tests -v` passed two environment checks. The GitHub workflow repeats them and reports the Docker client and server versions. Training starts in M06.
 
 **Resource check.** Windows reported 31.7 GiB physical RAM, 8.6 GiB available RAM and 2.9 GiB free on the workspace drive before dependency installation. For M02, read the archive incrementally and retain compact audit results. Inputs are the archive and category CSV listed above. Recheck free space before writing feature matrices.
+
+**12 Dec · M02.** Ran `uv run --locked python -m feediq.audit` on the six original archive tables and supplied filtered taxonomy extract. Recorded both SHA-256 fingerprints. All 2,622,668 exposures join to viewer and video metadata. All 7,583 video IDs have a category row, with 12 unknown first-level IDs. The full audit used a measured 268.2 MiB peak working set on Windows in a 19.5-second run. CI can exercise the same audit entry point on generated test fixtures. Raw inputs remain local.
+
+**M03 decision.** There are 21,997 excess exact rows within the individual source logs. The archive supplies timestamps but no unique impression ID. Proposed policy is to keep one copy per exact row within each source in the derived training data, retain all raw rows, preserve repeat watches that differ on any field and compare key rates with and without removal. Confirm with the student before applying. The two standard logs have overlapping timestamp ranges, so use actual timestamps for M04 cutoffs. Verify the definition of `long_view` against the dataset source before labeling.

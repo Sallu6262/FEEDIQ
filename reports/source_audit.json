@@ -1,0 +1,84 @@
+{
+  "interaction_rows": 2622668,
+  "joins": {
+    "exposed_users_missing_metadata": 0,
+    "exposed_videos_missing_metadata": 0,
+    "matched_basic_category_ids": 7583
+  },
+  "source_sha256": {
+    "KuaiRand-Pure.tar.gz": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0",
+    "filtered_categories.csv": "f34772516ae289e3bc56258aca9f53a1ccdc828f087af33adeed856a61bd3a10"
+  },
+  "tables": {
+    "filtered_categories.csv": {
+      "columns": 13,
+      "missing_or_nonpositive_category_ids": {
+        "first_level_category_id": 12,
+        "fourth_level_category_id": 7056,
+        "second_level_category_id": 1090,
+        "third_level_category_id": 4734
+      },
+      "rows": 7583,
+      "unique_ids": 7583
+    },
+    "log_random_4_22_to_5_08_pure.csv": {
+      "columns": 19,
+      "exact_duplicate_rows": 10,
+      "first_time_ms": 1650595332831,
+      "last_time_ms": 1652025128763,
+      "negative_play_time_ms": 0,
+      "nonpositive_duration_ms": 36920,
+      "rows": 1186059,
+      "unique_users": 27285,
+      "unique_videos": 7583
+    },
+    "log_standard_4_08_to_4_21_pure.csv": {
+      "columns": 19,
+      "exact_duplicate_rows": 15609,
+      "first_time_ms": 1649475963278,
+      "last_time_ms": 1650556328855,
+      "negative_play_time_ms": 0,
+      "nonpositive_duration_ms": 24076,
+      "rows": 1141112,
+      "unique_users": 26210,
+      "unique_videos": 7538
+    },
+    "log_standard_4_22_to_5_08_pure.csv": {
+      "columns": 19,
+      "exact_duplicate_rows": 6378,
+      "first_time_ms": 1650552767170,
+      "last_time_ms": 1652025130564,
+      "negative_play_time_ms": 0,
+      "nonpositive_duration_ms": 4798,
+      "rows": 295497,
+      "unique_users": 25877,
+      "unique_videos": 6618
+    },
+    "user_features_pure.csv": {
+      "columns": 31,
+      "rows": 27285,
+      "unique_ids": 27285
+    },
+    "video_features_basic_pure.csv": {
+      "columns": 12,
+      "duration_ms_min_median_max": [
+        5000.0,
+        81170.5,
+        1177720.0
+      ],
+      "missing_duration": 239,
+      "rows": 7583,
+      "unique_ids": 7583,
+      "video_types": {
+        "AD": 76,
+        "NORMAL": 7506,
+        "UNKNOWN": 1
+      }
+    },
+    "video_features_statistic_pure.csv": {
+      "columns": 52,
+      "rows": 7583,
+      "unique_ids": 7583
+    }
+  }
+}
