@@ -1,6 +1,6 @@
 # FeedIQ · CS351 project report
 
-**Working report · Data preparation verified through M03**
+**Working report · Data preparation and evaluation splits verified through M04**
 
 ## Data preparation
 
@@ -32,3 +32,19 @@ All five measures were identical before and after deduplication in the later sta
 **Impression identity.** KuaiRand-Pure supplies timestamps and interaction fields but lacks a unique impression ID. We assumed an exact repeat of all fields within one file represented a repeated record of the same impression. Two genuine impressions could have identical logged fields, and duplicate recordings could differ in one field. The logs cannot resolve either case. We retained rows differing in any original field and retained identical observations across separate files. The sensitivity comparison above measures the effect of our rule on engagement in this eligible cohort.
 
 **Long-view labels.** The authors define a long view as reaching the shorter of the video duration and 18 seconds. Among retained rows, 4,147 (0.193%) carry a positive long-view label even though their play time falls below that threshold. We preserved the source label as the classification target and computed completion and watch ratio independently from the logged durations. The cause of the discrepancy is unknown. [KuaiRand field definitions](https://github.com/chongminggao/KuaiRand#description-of-the-fields-in-log_xxxcsv)
+
+## Evaluation design
+
+We used the blueprint's 85/5/10 target on the combined 1,024,028 eligible standard exposures. Cutoffs come from the 85% and 90% positions in chronological order, using timestamps alone. Validation begins at 2022-04-26 05:29:52.758 UTC and test at 2022-04-30 13:30:38.166 UTC. At each cutoff the entire millisecond belongs to the later partition. The timestamp ranges are strictly ordered.
+
+| Exposure group | Rows | Long-view prevalence | Rows with a viewer absent from training | Rows with a video absent from training |
+|---|---:|---:|---:|---:|
+| Standard train | 870,423 | 39.04% | 0 | 0 |
+| Standard validation | 51,202 | 35.22% | 1,109 | 30 |
+| Standard test | 102,403 | 34.99% | 4,154 | 54 |
+| Random, all reserved | 1,129,651 | 8.75% | 41,485 | 47,377 |
+| Random, final evaluation subset | 757,196 | 8.95% | 33,553 | 31,651 |
+
+The last row is a subset of the preceding row. We reserve every randomized exposure from fitting and model selection. The final random comparison uses observations from the standard test cutoff onward, excluding any matching standard viewer/video/timestamp key. The full overlap audit found zero such matches. This timing rule keeps final evaluation forward in time even if a selected model is later refit through validation. Logged exposure groups have different selection mechanisms, so a difference between their engagement rates cannot establish recommendation lift.
+
+Cold-user and unseen-video counts refer to interactions whose corresponding ID is absent from standard training. A viewer may appear repeatedly within that slice. Only 54 standard test interactions qualify for the unseen-video comparison, so report that denominator alongside later metrics. Short-video slices use logged duration in [5, 15] and (15, 30] seconds. The standard test counts are 13,758 and 16,771 respectively. Aggregate prevalence is included for dataset auditing. Model selection uses validation, with final holdout performance measured after the recipe is frozen. [Evaluation split manifest](evaluation_splits.json)

@@ -30,3 +30,11 @@ uv run --locked python -m feediq.clean
 The command writes `data/derived/eligible_interactions.csv` (about 287 MB) and prints the aggregate audit as JSON. It reads the original archive and replaces the derived CSV after successfully processing all three sources. Use `--output-dir PATH` for another destination. The [engagement audit](reports/engagement_audit.json) records counts, hashes and before/after rates by source and duration. See the [working final report](reports/final_report.md) for eligibility, engagement changes and dataset limitations.
 
 See the [module plan](FeedIQ_Implementation_Modules.md) for acceptance criteria and the [project tracker](FeedIQ_Project_Tracker.md) for current evidence and the next step.
+
+## Reproduce the evaluation split
+
+```sh
+uv run --locked python -m feediq.splits
+```
+
+The command checks the eligible CSV against its M03 fingerprint and prints the [frozen split manifest](reports/evaluation_splits.json). Its two millisecond cutoffs apply to the combined standard logs. To assign a row, construct `feediq.splits.Boundaries` with the manifest's `validation_start_ms` and `test_start_ms`, then call `partition(source_log, time_ms)`. Each source row stays in the original eligible CSV. Downstream feature generation must process events in timestamp order and apply simultaneous feedback as a group.

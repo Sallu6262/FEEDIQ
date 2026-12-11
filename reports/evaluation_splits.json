@@ -1,0 +1,89 @@
+{
+  "eligible_csv_sha256": "29662157e8c49e4204e7e78f8e13675e92a33d778abe3922a71cb3caed919025",
+  "overlap": {
+    "random_rows_matching_standard_user_video_time": 0,
+    "standard_files_shared_user_video_time_keys": 0
+  },
+  "partitions": {
+    "random": {
+      "duration_5_to_15s": 120645,
+      "duration_over_15_to_30s": 149842,
+      "first_ms": 1650595332831,
+      "last_ms": 1652025128387,
+      "long_view_rate": 0.08745444389461877,
+      "long_views": 98793,
+      "rows": 1129651,
+      "source_counts": {
+        "log_random_4_22_to_5_08_pure.csv": 1129651
+      },
+      "user_absent_from_train": 41485,
+      "video_absent_from_train": 47377
+    },
+    "test": {
+      "duration_5_to_15s": 13758,
+      "duration_over_15_to_30s": 16771,
+      "first_ms": 1651325438166,
+      "last_ms": 1652025130564,
+      "long_view_rate": 0.3498920930050877,
+      "long_views": 35830,
+      "rows": 102403,
+      "source_counts": {
+        "log_standard_4_22_to_5_08_pure.csv": 102403
+      },
+      "user_absent_from_train": 4154,
+      "video_absent_from_train": 54
+    },
+    "train": {
+      "duration_5_to_15s": 114806,
+      "duration_over_15_to_30s": 132656,
+      "first_ms": 1649475963278,
+      "last_ms": 1650950992745,
+      "long_view_rate": 0.39041937081166284,
+      "long_views": 339830,
+      "rows": 870423,
+      "source_counts": {
+        "log_standard_4_08_to_4_21_pure.csv": 806538,
+        "log_standard_4_22_to_5_08_pure.csv": 63885
+      },
+      "user_absent_from_train": 0,
+      "video_absent_from_train": 0
+    },
+    "validation": {
+      "duration_5_to_15s": 7201,
+      "duration_over_15_to_30s": 6834,
+      "first_ms": 1650950992758,
+      "last_ms": 1651325436342,
+      "long_view_rate": 0.3522128041873364,
+      "long_views": 18034,
+      "rows": 51202,
+      "source_counts": {
+        "log_standard_4_22_to_5_08_pure.csv": 51202
+      },
+      "user_absent_from_train": 1109,
+      "video_absent_from_train": 30
+    }
+  },
+  "random_forward_evaluation": {
+    "duration_5_to_15s": 80837,
+    "duration_over_15_to_30s": 100792,
+    "first_ms": 1651325438310,
+    "last_ms": 1652025128387,
+    "long_view_rate": 0.08947088996772302,
+    "long_views": 67747,
+    "rows": 757196,
+    "source_counts": {
+      "log_random_4_22_to_5_08_pure.csv": 757196
+    },
+    "user_absent_from_train": 33553,
+    "video_absent_from_train": 31651
+  },
+  "schema_version": 1,
+  "standard_rows": 1024028,
+  "standard_target_percentages": [
+    85,
+    5,
+    10
+  ],
+  "test_start_ms": 1651325438166,
+  "validation_start_ms": 1650950992758
+}

@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M03 eligible interactions**
+**Last updated · 12 December 2026, M04 evaluation splits**
 
-**Next implementation · M04, freeze chronological splits using the retained standard exposures and reserve the random log for independent evaluation.**
+**Next implementation · M05, build shared historical and serving features using strictly earlier events.**
 
-**Progress · Core 3/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 4/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -33,7 +33,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M01 | Environment and Git | Verified | Fresh Python 3.12.14 environment, locked dependencies and two passing smoke tests. Git ignore checks passed. The [hosted Python and Docker run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48872121440) passed on Ubuntu 24.04 for commit `970b9ea`. |
 | M02 | Source and join audit | Verified | [Full source audit](reports/source_audit.json). Repeated full runs matched. Five local tests passed, including missing-column, broken-join and duplicate fixtures. |
 | M03 | Eligibility and labels | Verified | Six tests passed locally. Verified input hashes, derived fingerprint, watch ratios and row reconciliation across all 2,153,679 retained rows. [Engagement audit](reports/engagement_audit.json) and [working final report](reports/final_report.md). |
-| M04 | Evaluation splits | Queued | — |
+| M04 | Evaluation splits | Verified | [Frozen manifest](reports/evaluation_splits.json). Eight local tests passed. Independently reconciled every source count against M03 and both cutoffs against their rank in standard traffic. |
 | M05 | Historical and serving features | Queued | — |
 | M06 | Reproducible baseline bundle | Queued | — |
 | M07 | FastAPI prediction and CSV | Queued | — |
@@ -79,3 +79,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M02.** Ran `uv run --locked python -m feediq.audit` on the six original archive tables and supplied filtered taxonomy extract. Recorded both SHA-256 fingerprints. All 2,622,668 exposures join to viewer and video metadata. All 7,583 video IDs have a category row, with 12 unknown first-level IDs. The full audit used a measured 268.2 MiB peak working set on Windows in a 19.5-second run. CI can exercise the same audit entry point on generated test fixtures. Raw inputs remain local.
 
 **12 Dec · M03.** Ran `uv run --locked python -m feediq.clean`; local output is `data/derived/eligible_interactions.csv`. Of 21,997 excess exact rows, one was eligible. Comparing the supplied long-view label with its published rule uncovered 4,147 disagreements. Preserve the source labels. Reproduce the aggregate and interpretation using the M03 links above. For M04, use actual timestamps because the standard files overlap at their boundary. Derive validation/test boundaries from standard traffic only and keep equal-time groups together.
+
+**12 Dec · M04.** Ran `uv run --locked python -m feediq.splits` and froze the two standard cutoffs with the M03 input hash. Standard train/validation/test have 870,423/51,202/102,403 rows. Reserve all random exposures. Final forward random evaluation has 757,196 rows. See the [evaluation design](reports/final_report.md#evaluation-design) for dates, prevalence and cold slices. For M05, use these frozen cutoffs, fit preprocessing on standard training only, and give every equal-time interaction the same prior history for its viewer. Validate offline/serving parity on dated fixtures before fitting the first M06 bundle.
