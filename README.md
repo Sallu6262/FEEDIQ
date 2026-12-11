@@ -38,3 +38,13 @@ uv run --locked python -m feediq.splits
 ```
 
 The command checks the eligible CSV against its M03 fingerprint and prints the [frozen split manifest](reports/evaluation_splits.json). Its two millisecond cutoffs apply to the combined standard logs. To assign a row, construct `feediq.splits.Boundaries` with the manifest's `validation_start_ms` and `test_start_ms`, then call `partition(source_log, time_ms)`. Each source row stays in the original eligible CSV. Downstream feature generation must process events in timestamp order and apply simultaneous feedback as a group.
+
+## Rebuild model inputs
+
+```sh
+uv run --locked python -m feediq.replay
+```
+
+Run after M03 with both raw inputs at the repository root. The command checks input fingerprints, writes `data/derived/interaction_features.csv` (366 MB on the supplied data) and prints the [feature contract](reports/feature_contract.json). Keep space for a temporary copy when rebuilding. The table contains provenance and targets alongside the compact predictors.
+
+For training, read the desired partition and pass each CSV record through `schema.encode(FeatureRow.from_record(record))`. For serving, pass candidate catalogue metadata, viewer history and the frozen population history to `features`, then use the same `schema.encode`. Load the schema with `FeatureSchema(**contract["schema"])` and the population history with `History.from_record(contract["population_at_training_cutoff"])`. A new viewer starts with `History()`. The encoded column list defines the exact model inputs.

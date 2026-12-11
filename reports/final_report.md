@@ -1,6 +1,6 @@
 # FeedIQ · CS351 project report
 
-**Working report · Data preparation and evaluation splits verified through M04**
+**Working report · Data preparation, evaluation splits and feature construction verified through M05**
 
 ## Data preparation
 
@@ -48,3 +48,11 @@ We used the blueprint's 85/5/10 target on the combined 1,024,028 eligible standa
 The last row is a subset of the preceding row. We reserve every randomized exposure from fitting and model selection. The final random comparison uses observations from the standard test cutoff onward, excluding any matching standard viewer/video/timestamp key. The full overlap audit found zero such matches. This timing rule keeps final evaluation forward in time even if a selected model is later refit through validation. Logged exposure groups have different selection mechanisms, so a difference between their engagement rates cannot establish recommendation lift.
 
 Cold-user and unseen-video counts refer to interactions whose corresponding ID is absent from standard training. A viewer may appear repeatedly within that slice. Only 54 standard test interactions qualify for the unseen-video comparison, so report that denominator alongside later metrics. Short-video slices use logged duration in [5, 15] and (15, 30] seconds. The standard test counts are 13,758 and 16,771 respectively. Aggregate prevalence is included for dataset auditing. Model selection uses validation, with final holdout performance measured after the recipe is frozen. [Evaluation split manifest](evaluation_splits.json)
+
+## Features available before playback
+
+Every prediction uses the candidate's first-level category and catalogue duration, plus the viewer's prior exposure counts, average capped watch ratio and category-specific watch and like rates. Counts distinguish a new profile from one with observed zero engagement. The 6,956 distinct videos in standard training determined the category vocabulary and fallback duration. They yielded 38 known categories and a median duration of 80.1125 seconds. A separate indicator encodes an unknown category. Missing duration uses the median and a missingness flag. Across all eligible rows, catalogue duration was present and agreed with logged duration to the millisecond.
+
+For a viewer with sparse history, we add five observations' worth of the population mean to the viewer's sum and divide by the observed count plus five. Category rates use the same calculation with a category prior, falling back to the overall population when the category lacks evidence. Five is an initial smoothing weight. The first exposure can have no population evidence, so it gets zero rates and an explicit availability flag. Population priors grow from available standard feedback during training and freeze at the validation boundary. Viewer histories can continue to update from earlier completed standard exposures during evaluation. Random exposures are scored against this standard history and never update it.
+
+**Feedback timing assumption.** The logs lack a separate timestamp for feedback delivery. We approximate availability of watch and like feedback by adding recorded play time to the interaction timestamp. A prediction can use that feedback only at a strictly later millisecond. This delays an earlier watch that is still in progress and keeps simultaneous events from influencing one another. Actual like times, pauses and delivery delays can differ. The replay and serving code share the same scoring calculation. All 2,153,679 exposures reconcile with their frozen partitions, and a hand-calculated fixture reproduces the same encoded inputs through both paths. [Feature contract and training priors](feature_contract.json)

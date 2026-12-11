@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M04 evaluation splits**
+**Last updated · 12 December 2026, M05 feature contract**
 
-**Next implementation · M05, build shared historical and serving features using strictly earlier events.**
+**Next implementation · M06, train the reference predictors and first approved fitted model on a bounded chronological training sample, then reload the versioned bundle in a fresh process.**
 
-**Progress · Core 4/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 5/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -34,7 +34,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M02 | Source and join audit | Verified | [Full source audit](reports/source_audit.json). Repeated full runs matched. Five local tests passed, including missing-column, broken-join and duplicate fixtures. |
 | M03 | Eligibility and labels | Verified | Six tests passed locally. Verified input hashes, derived fingerprint, watch ratios and row reconciliation across all 2,153,679 retained rows. [Engagement audit](reports/engagement_audit.json) and [working final report](reports/final_report.md). |
 | M04 | Evaluation splits | Verified | [Frozen manifest](reports/evaluation_splits.json). Eight local tests passed. Independently reconciled every source count against M03 and both cutoffs against their rank in standard traffic. |
-| M05 | Historical and serving features | Queued | — |
+| M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
 | M06 | Reproducible baseline bundle | Queued | — |
 | M07 | FastAPI prediction and CSV | Queued | — |
 | M08 | Container and deployment preflight | Queued | — |
@@ -81,3 +81,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M03.** Ran `uv run --locked python -m feediq.clean`; local output is `data/derived/eligible_interactions.csv`. Of 21,997 excess exact rows, one was eligible. Comparing the supplied long-view label with its published rule uncovered 4,147 disagreements. Preserve the source labels. Reproduce the aggregate and interpretation using the M03 links above. For M04, use actual timestamps because the standard files overlap at their boundary. Derive validation/test boundaries from standard traffic only and keep equal-time groups together.
 
 **12 Dec · M04.** Ran `uv run --locked python -m feediq.splits` and froze the two standard cutoffs with the M03 input hash. Standard train/validation/test have 870,423/51,202/102,403 rows. Reserve all random exposures. Final forward random evaluation has 757,196 rows. See the [evaluation design](reports/final_report.md#evaluation-design) for dates, prevalence and cold slices. For M05, use these frozen cutoffs, fit preprocessing on standard training only, and give every equal-time interaction the same prior history for its viewer. Validate offline/serving parity on dated fixtures before fitting the first M06 bundle.
+
+**12 Dec · M05.** Ran `uv run --locked python -m feediq.replay`. The local `data/derived/interaction_features.csv` contains chronological compact rows. Use the [README training and serving instructions](README.md#rebuild-model-inputs) to obtain the same 47 numeric predictors in either path. Only the training partition contributes population priors. Feedback availability uses exposure time plus played milliseconds. Treat the initial smoothing weight of five as provisional. M06 should use the train and validation partitions, record sample boundaries, bundle the shared schema and priors, and keep final test and random outcomes reserved.

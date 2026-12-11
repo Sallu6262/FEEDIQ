@@ -1,0 +1,318 @@
+{
+  "eligible_csv_sha256": "29662157e8c49e4204e7e78f8e13675e92a33d778abe3922a71cb3caed919025",
+  "encoded_columns": [
+    "duration_seconds",
+    "duration_missing",
+    "user_count",
+    "category_count",
+    "user_watch_ratio",
+    "category_watch_ratio",
+    "category_like_rate",
+    "population_history_available",
+    "category_unknown",
+    "category_1",
+    "category_2",
+    "category_3",
+    "category_4",
+    "category_5",
+    "category_6",
+    "category_7",
+    "category_8",
+    "category_9",
+    "category_10",
+    "category_11",
+    "category_12",
+    "category_13",
+    "category_14",
+    "category_15",
+    "category_16",
+    "category_17",
+    "category_18",
+    "category_19",
+    "category_20",
+    "category_21",
+    "category_22",
+    "category_23",
+    "category_24",
+    "category_25",
+    "category_26",
+    "category_27",
+    "category_28",
+    "category_29",
+    "category_31",
+    "category_32",
+    "category_33",
+    "category_34",
+    "category_35",
+    "category_36",
+    "category_37",
+    "category_38",
+    "category_39"
+  ],
+  "feature_csv_sha256": "2fac5a3805160d01a0c8df4f9ed87f767b9460f678344d8f0966761a1f3ba0e4",
+  "known_catalogue_duration_differs_from_logged_ms": {
+    "random": 0,
+    "test": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "missing_catalogue_duration": {
+    "random": 0,
+    "test": 0,
+    "train": 0,
+    "validation": 0
+  },
+  "population_at_training_cutoff": {
+    "categories": {
+      "1": {
+        "count": 16861,
+        "likes": 385,
+        "watch_sum": 6666.513173961816
+      },
+      "10": {
+        "count": 10185,
+        "likes": 143,
+        "watch_sum": 2772.6133096915773
+      },
+      "11": {
+        "count": 25933,
+        "likes": 512,
+        "watch_sum": 8102.187822928779
+      },
+      "12": {
+        "count": 61187,
+        "likes": 667,
+        "watch_sum": 17432.44734820291
+      },
+      "13": {
+        "count": 5465,
+        "likes": 47,
+        "watch_sum": 1651.224341689508
+      },
+      "14": {
+        "count": 6068,
+        "likes": 83,
+        "watch_sum": 2539.5719706692357
+      },
+      "15": {
+        "count": 27771,
+        "likes": 518,
+        "watch_sum": 12340.75192814084
+      },
+      "16": {
+        "count": 2803,
+        "likes": 62,
+        "watch_sum": 705.3253250290318
+      },
+      "17": {
+        "count": 30555,
+        "likes": 662,
+        "watch_sum": 16581.643515258485
+      },
+      "18": {
+        "count": 10471,
+        "likes": 141,
+        "watch_sum": 3339.2738336814273
+      },
+      "19": {
+        "count": 14020,
+        "likes": 722,
+        "watch_sum": 4881.427634499359
+      },
+      "2": {
+        "count": 22331,
+        "likes": 712,
+        "watch_sum": 5782.118679745165
+      },
+      "20": {
+        "count": 41850,
+        "likes": 1781,
+        "watch_sum": 19092.946863783887
+      },
+      "21": {
+        "count": 4294,
+        "likes": 36,
+        "watch_sum": 923.1603096557791
+      },
+      "22": {
+        "count": 3732,
+        "likes": 46,
+        "watch_sum": 1045.9367627848062
+      },
+      "23": {
+        "count": 1503,
+        "likes": 20,
+        "watch_sum": 269.9046440430709
+      },
+      "24": {
+        "count": 1827,
+        "likes": 53,
+        "watch_sum": 599.2917270071733
+      },
+      "25": {
+        "count": 8607,
+        "likes": 202,
+        "watch_sum": 3782.6157847179493
+      },
+      "26": {
+        "count": 7392,
+        "likes": 284,
+        "watch_sum": 3446.1128980501285
+      },
+      "27": {
+        "count": 2533,
+        "likes": 48,
+        "watch_sum": 875.7922170569811
+      },
+      "28": {
+        "count": 31169,
+        "likes": 409,
+        "watch_sum": 12758.24516923017
+      },
+      "29": {
+        "count": 13866,
+        "likes": 260,
+        "watch_sum": 4525.210338399152
+      },
+      "3": {
+        "count": 61038,
+        "likes": 1829,
+        "watch_sum": 24141.927508039866
+      },
+      "31": {
+        "count": 1878,
+        "likes": 52,
+        "watch_sum": 337.2743320876341
+      },
+      "32": {
+        "count": 61424,
+        "likes": 1266,
+        "watch_sum": 23966.129620723965
+      },
+      "33": {
+        "count": 7818,
+        "likes": 277,
+        "watch_sum": 4254.535346082635
+      },
+      "34": {
+        "count": 1982,
+        "likes": 47,
+        "watch_sum": 850.4600632470781
+      },
+      "35": {
+        "count": 6631,
+        "likes": 72,
+        "watch_sum": 2668.566712111263
+      },
+      "36": {
+        "count": 8881,
+        "likes": 84,
+        "watch_sum": 2443.1890004040324
+      },
+      "37": {
+        "count": 6210,
+        "likes": 93,
+        "watch_sum": 2458.282324212578
+      },
+      "38": {
+        "count": 5857,
+        "likes": 118,
+        "watch_sum": 1545.797553134764
+      },
+      "39": {
+        "count": 175939,
+        "likes": 2315,
+        "watch_sum": 50874.64301263714
+      },
+      "4": {
+        "count": 14596,
+        "likes": 392,
+        "watch_sum": 6348.978348879104
+      },
+      "5": {
+        "count": 12850,
+        "likes": 347,
+        "watch_sum": 5506.431790924868
+      },
+      "6": {
+        "count": 36172,
+        "likes": 1106,
+        "watch_sum": 14902.245840967225
+      },
+      "7": {
+        "count": 28011,
+        "likes": 614,
+        "watch_sum": 11525.91974065986
+      },
+      "8": {
+        "count": 17792,
+        "likes": 817,
+        "watch_sum": 9078.519115203087
+      },
+      "9": {
+        "count": 71976,
+        "likes": 1568,
+        "watch_sum": 30578.11414253807
+      }
+    },
+    "total": {
+      "count": 870419,
+      "likes": 18797,
+      "watch_sum": 321986.91285095527
+    }
+  },
+  "rows": {
+    "random": 1129651,
+    "test": 102403,
+    "train": 870423,
+    "validation": 51202
+  },
+  "schema": {
+    "categories": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "missing_duration_seconds": 80.1125,
+    "prior_weight": 5.0
+  },
+  "test_start_ms": 1651325438166,
+  "training_videos": 6956,
+  "validation_start_ms": 1650950992758,
+  "version": 1
+}
