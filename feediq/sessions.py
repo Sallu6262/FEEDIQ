@@ -13,6 +13,7 @@ from psycopg import OperationalError
 from pydantic import BaseModel, ConfigDict, Field
 
 from feediq import store
+from feediq.media import GROUPS, TITLES
 from feediq.features import Candidate, History, features
 from feediq.hybrid import hybrid, upcoming
 from feediq.ranking import CategoryRanker
@@ -99,7 +100,8 @@ def render(db, app, state):
         items[item] = entry["category"]
         score = float(hybrid(p["capped_watch_ratio"], p["long_view_probability"], affinity, weights))
         scores[item] = score
-        cards[item] = {**entry, **p, "score": score, "category_signal": float(affinity)}
+        cards[item] = {**entry, **p, "title": TITLES.get(item, item),
+                       "category_name": GROUPS.get(entry["category"], (str(entry["category"]),))[0], "score": score, "category_signal": float(affinity)}
     counts = {cat: stats.count for cat, stats in history.categories.items()}
     rng = random.Random(f"{state['id']}/{state['revision']}")
     queue, reset = upcoming(items, scores, state["current_item"], state["seen"], counts, rng)
@@ -122,7 +124,8 @@ def session_options(request: Request):
     with database(request) as db:
         profiles = db.execute("SELECT id FROM feediq.profiles ORDER BY id").fetchall()
         return {"profiles": [row["id"] for row in profiles],
-                "categories": request.app.state.ranking[0].categories}
+                "categories": request.app.state.ranking[0].categories,
+                "category_names": {key: group[0] for key, group in GROUPS.items()}}
 
 
 @router.post("/sessions")

@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M16 notifications verified**
+**Last updated · 12 December 2026, M21 playable catalogue verified**
 
-**Next implementation · M21, verify the supplied demo catalogue and local playback.**
+**Next implementation · M23, connect active visible playback, likes and intentional advances to the player.**
 
-**Progress · Core 17/20 verified locally. Optional frontend 1/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 17/20 verified locally. Optional frontend 2/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -50,7 +50,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
 | M19 | Training trigger and deployed release | Queued | — |
 | M20 | Final evaluation and submission | Queued | — |
-| M21 | Frontend session and playable catalogue | Active | New/historical profile selection and isolated session switching verified in Chromium. Awaiting student clips for playback and catalogue registration. |
+| M21 | Frontend session and playable catalogue | Verified | All 15 supplied MP4s played in Chromium through the local API. Three per category, measured durations reconciled to within 1 ms, expected seconds matched the session predictions. |
 | M22 | Dashboard mode | Verified | Chromium showed 1/1 completion and one like after an actual API event; switching to viewer 0 showed zero live impressions and six historical. No viewport overflow at 390 px. |
 | M23 | Casual video feed | Queued | Optional |
 | M24 | Hybrid mode | Queued | Optional |
@@ -119,3 +119,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **M20 report preparation.** Verified successful [dashboard CI for 566e26e](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322). Added architecture, methodology and Prefect diagrams to the working report with CI, database restart and browser evidence. Final evaluation remains reserved until the release recipe is frozen. Next external check is M16 success and failure email delivery after private SMTP setup and authorization.
 
 **12 Dec · M16 inbox evidence.** Prefect run `emerald-muskrat` took the permanent-input failure path. Run `cordial-penguin` recovered on ingestion attempt two, passed the gates (AP 0.52485, MAE 0.27080), and verified candidate `2942bebe28a28d4e183804a63e3566afc74e11e098526a91fa5a81b2044c8f6b`. SMTP accepted both alerts. A read-only inbox check matched the failure and candidate-specific success messages at 18:53:00 and 18:54:10 PKT. The workflow now loads private SMTP settings directly to support a space-grouped app password.
+
+**12 Dec · M21.** Used the student's named clip groups and the frozen first-level taxonomy: Animation 20, Sports 7, Pets 17, Music 2 and Comedy 9. The demo catalogue uses separate IDs and durations from 8,485 to 45,333 ms. In Chromium, an onboarded Pets session played Funny animals, and an independent new session verified all 15 clips and prediction units. The media stays local. Backend 8001 and dashboard 5174 use a dedicated PostgreSQL demo database.

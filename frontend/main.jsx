@@ -28,7 +28,7 @@ function Setup({ start, busy }) {
       </select></label>
       <label>Starting interest<select value={interest} onChange={e => setInterest(e.target.value)}>
         <option value="">No preference</option>
-        {options?.categories.map(c => <option value={c} key={c}>Category {c}</option>)}
+        {options?.categories.map(c => <option value={c} key={c}>{options.category_names?.[c] || ("Category " + c)}</option>)}
       </select></label>
       <button disabled={!options || busy}>{busy ? "Opening session..." : "Start session"}</button>
     </form>
@@ -51,20 +51,27 @@ function Observations({ s }) {
   </section>;
 }
 
+function ClipPlayer({ item }) {
+  const [failed, setFailed] = useState(false);
+  if (!item.media_url || failed) return <p className="clip">Playback unavailable for this clip.</p>;
+  return <video className="preview-player" aria-label={item.title || item.id} controls playsInline
+    preload="metadata" src={item.media_url} onError={() => setFailed(true)} />;
+}
+
 function Dashboard({ s }) {
   const item = s.current;
   const top = Object.entries(s.category_watch_affinity).sort((a,b) => b[1]-a[1]).slice(0,5);
   return <>
     <section className="forecast"><div className="forecast-head"><h2>Current prediction</h2>
-      <span>Category {item.category}</span></div>
+      <span>{item.category_name || ("Category " + item.category)}</span></div>
       <div className="forecast-body"><div><span className="readout">{pct(item.capped_watch_ratio)}</span>
         <p>Predicted watch ratio</p></div><div className="secondary">
         <strong>{item.expected_capped_watch_seconds?.toFixed(1) ?? "—"} s</strong><span>Expected capped watch</span>
         <strong>{pct(item.long_view_probability)}</strong><span>Long-view probability</span></div></div>
       <div className="ruler"><i style={{width:pct(item.capped_watch_ratio)}} /></div>
       <div className="ruler-label"><span>0 s</span><span>{sec(item.duration_ms)}</span></div>
-      <p className="clip">Current clip <b>{item.id}</b></p>
-      {!item.media_url && <p className="clip">No playable media attached.</p>}
+      <p className="clip">Current clip <b>{item.title || item.id}</b></p>
+      <ClipPlayer key={s.session_id + ":" + s.impression} item={item} />
     </section>
     <div className="columns"><Observations s={s}/><section><h2>Viewer affinities</h2>
       <p className="segment">{s.segment === null ? "Insufficient history for a segment" : "Audience segment " + s.segment}</p>
@@ -73,7 +80,7 @@ function Dashboard({ s }) {
       <p className="note">Top five smoothed category watch ratios.</p></section></div>
     <section><h2>Upcoming queue</h2><div className="scroll"><table><thead><tr>
       {["Clip","Category","Watch ratio","Long view","Category signal","Score"].map(v=><th key={v}>{v}</th>)}
-      </tr></thead><tbody>{s.upcoming.map(c=><tr key={c.id}><th scope="row">{c.id}</th><td>{c.category}</td>
+      </tr></thead><tbody>{s.upcoming.map(c=><tr key={c.id}><th scope="row">{c.title || c.id}</th><td>{c.category_name || c.category}</td>
         <td>{pct(c.capped_watch_ratio)}</td><td>{pct(c.long_view_probability)}</td>
         <td>{pct(c.category_signal)}</td><td>{c.score.toFixed(3)}</td></tr>)}</tbody></table></div>
       {!s.upcoming.length && <p>No more clips in this queue.</p>}

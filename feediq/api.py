@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from feediq.bundle import load_bundle
 from feediq.features import Candidate, History, features
+from feediq.media import router as media_router
 from feediq.sessions import load_ranking, router
 
 REFERENCE = Path("reports/development_baseline.json")
@@ -118,6 +119,7 @@ def create_app(directory=None):
 
     app = FastAPI(title="FeedIQ", lifespan=lifespan)
     app.include_router(router)
+    app.include_router(media_router)
     app.add_middleware(RequestLimit)
 
     @app.middleware("http")

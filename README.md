@@ -227,3 +227,20 @@ the static site is written to `frontend/dist`.
    to the actual Fly origin once known. Keep SMTP and database credentials in the backend.
    Verify the public URL from a signed-out browser, including playback on a student-supplied
    clip and a corresponding dashboard update. [Netlify build settings](https://docs.netlify.com/build/configure-builds/overview/)
+
+### Register the supplied demo videos
+
+Keep the 15 named MP4s under the repository's ignored `media/` directory. Use a
+dedicated demo database so test fixture items do not enter the live queue. From
+PowerShell, with the environment variables described above configured, run:
+
+```powershell
+uv run --locked python -m feediq.media | Set-Content -Encoding ascii artifacts/demo-catalogue.json
+uv run --locked python -m feediq.store --segments artifacts/experiments/segments.joblib --catalogue artifacts/demo-catalogue.json
+```
+
+The demo metadata maps each filename to its measured duration and one fitted
+category. Titles follow the student's list. The dashboard serves a clip through
+the API proxy at `/api/media/<name>.mp4`. In a container, mount the approved
+MP4 directory read-only at `/app/media`. To point the local Vite proxy to a
+different backend port, set `FEEDIQ_API_ORIGIN` before starting Vite.

@@ -18,3 +18,4 @@ thead th{color:#4c646e;font-size:.79rem;font-weight:650}tbody th{font-weight:550
 .bar i{height:6px;background:#d7e3e6}.bar b{background:#28675e}.bar strong{text-align:right}.note,.segment,footer{color:#49626b}.segment{margin:0 0 20px}
 footer{border-top:1px solid #bccdd2;padding-top:18px;align-items:center;flex-wrap:wrap}code{overflow-wrap:anywhere;font-size:.77rem}[role=alert]{color:#8a2c24}
 @media(max-width:680px){main{padding:24px 16px}.columns{grid-template-columns:1fr;gap:0}.forecast,.setup{padding:18px}.forecast-body{display:block}.secondary{justify-content:start;margin:8px 0 20px}form{gap:10px}label,select{width:100%}form button{width:100%}header{padding:14px 16px}footer{display:block}footer span{display:block;margin-top:8px}}
+.preview-player{display:block;margin:16px auto 0;max-width:100%;width:auto;height:min(55vh,480px);background:#102631}
