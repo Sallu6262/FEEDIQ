@@ -195,8 +195,10 @@ npm run dev --prefix frontend
 
 Select a historical profile or start a new viewer. The dashboard reads live session
 snapshots and refreshes after an API observation. The **Session JSON** link exposes
-the current session URL for local API demonstrations. Store only the active session
-link privately. The production build command is `npm run build --prefix frontend`;
+the current revision and ranked queue. Choose **Feed** to play and advance through
+clips, or **Hybrid** to watch the same clip beside its live analytics. On a narrow
+screen, **Player** and **Analytics** switch panels. Each mode shares one session.
+Keep the active session link private. The production build command is `npm run build --prefix frontend`;
 the static site is written to `frontend/dist`.
 
 ## Instructor demo rollout

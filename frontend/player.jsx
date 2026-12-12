@@ -34,9 +34,19 @@ export function Player({ session, accept, feed }) {
     lastTime.current = stop ? null : v.currentTime;
   }, []);
 
+  function play(v) {
+    if (v.ended) v.currentTime = 0;
+    lastTime.current = v.currentTime;
+    return v.play().catch(() => { lastTime.current = null; });
+  }
+
   function body(advance, like) {
     if (lastTime.current !== null) sample();
-    const watch = Math.round(elapsed.current);
+    // The catalogue rounds each pass to milliseconds, as does the store's
+    // full-replay check. Avoid losing one millisecond across multiple passes.
+    const measured = Math.round(elapsed.current);
+    const completedMs = endedPasses.current * item.duration_ms;
+    const watch = Math.abs(measured - completedMs) <= endedPasses.current ? completedMs : measured;
     return {event_id: crypto.randomUUID(), sequence: newest.current.revision + 1,
       impression: session.impression, watch_ms: watch, liked: like, advance,
       rewatches: Math.max(0, Math.min(endedPasses.current, Math.floor(watch / item.duration_ms)) - 1)};
@@ -88,7 +98,7 @@ export function Player({ session, accept, feed }) {
       const entered = !visible.current && entry.intersectionRatio >= 0.5;
       visible.current = entry.intersectionRatio >= 0.5;
       pauseHidden();
-      if (entered && feed && !document.hidden) v.play().catch(() => {});
+      if (entered && feed && !document.hidden && v.paused && !v.ended) play(v);
     }, {threshold: [0, 0.5]});
     observer.observe(v);
     document.addEventListener("visibilitychange", pauseHidden);
@@ -137,7 +147,7 @@ export function Player({ session, accept, feed }) {
         onPlaying={() => {if (!document.hidden && visible.current) {sample(); setPlaying(true);}
           else video.current?.pause();}}
         onTimeUpdate={() => {if (lastTime.current !== null) sample();}}
-        onWaiting={() => {sample(true); setPlaying(false);}}
+        onWaiting={() => setPlaying(false)}
         onPause={() => {sample(true); setPlaying(false);}}
         onEnded={() => {sample(true); endedPasses.current++; setPlaying(false);
           if (!pending.current) send(false, liked);}} />}
@@ -146,7 +156,7 @@ export function Player({ session, accept, feed }) {
       <div><small>{item.category_name}</small><h2>{item.title || item.id}</h2></div>
       <div className="actions">
         <button disabled={failed || saving} onClick={() => {const v = video.current;
-          if (!v) return; if (v.paused) v.play().catch(() => setProblem("Playback could not start.")); else v.pause();}}>
+          if (!v) return; if (v.paused) play(v); else v.pause();}}>
           {playing ? "Pause" : "Play"}</button>
         <button onClick={() => setMuted(v => !v)}>{muted ? "Unmute" : "Mute"}</button>
         <button aria-pressed={liked} disabled={saving || retry} onClick={() => send(false, !liked)}>{liked ? "Liked" : "Like"}</button>

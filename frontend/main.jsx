@@ -86,14 +86,19 @@ function Dashboard({ s }) {
 function App() {
   const {snapshot, start, busy, error, accept} = useSession();
   const [mode, setMode] = useState("Dashboard");
+  const [pane, setPane] = useState("Player");
   return <><header><div className="brand"><i aria-hidden="true">▥</i>FeedIQ</div><span>Audience intelligence</span></header>
     <main><h1>Session dashboard</h1><Setup start={start} busy={busy}/>
     {error && <p role="alert">{error}</p>}
     {snapshot ? <><nav className="modes" aria-label="Viewing mode">
-      {["Dashboard", "Feed"].map(m => <button key={m} aria-pressed={mode === m}
+      {["Dashboard", "Feed", "Hybrid"].map(m => <button key={m} aria-pressed={mode === m}
         onClick={() => setMode(m)}>{m}</button>)}</nav>
-      <div className={"workspace mode-" + mode.toLowerCase()}>
-        <Player key={snapshot.session_id + ":" + snapshot.impression} session={snapshot} accept={accept} feed={mode === "Feed"} />
+      {mode === "Hybrid" && <nav className="compact-panes" aria-label="Hybrid panel">
+        {["Player","Analytics"].map(p => <button key={p} aria-pressed={pane === p}
+          onClick={() => setPane(p)}>{p}</button>)}
+      </nav>}
+      <div className={"workspace mode-" + mode.toLowerCase() + " pane-" + pane.toLowerCase()}>
+        <Player key={snapshot.session_id + ":" + snapshot.impression} session={snapshot} accept={accept} feed={mode !== "Dashboard"} />
         <div className="analytics"><Dashboard s={snapshot}/></div>
       </div></> : <p className="empty">{busy ? "Loading viewer history and predictions..." :
       "Start a session to see the model’s first prediction and follow how the queue changes."}</p>}</main></>;
