@@ -185,6 +185,14 @@ refreshed queue and dashboard.
 
 ## Preview the dashboard
 
+For the demo configured on the project laptop, open [FeedIQ locally](http://127.0.0.1:5174),
+select **Start session**, then **Hybrid**. Play a clip and click **Like** to see the
+observed count update. The frontend forwards API calls to FastAPI on port 8001,
+which loads the model, serves the clips and saves session activity in local PostgreSQL.
+The link works on this computer while those services are running. To use these
+ports when restarting Vite, set `FEEDIQ_API_ORIGIN=http://127.0.0.1:8001`
+and run `npm run dev --prefix frontend -- --host 127.0.0.1 --port 5174 --strictPort`.
+
 With the configured session API listening on 127.0.0.1:8000, run these commands
 from the repository root and open the local URL printed by Vite.
 
@@ -202,6 +210,10 @@ Keep the active session link private. The production build command is `npm run b
 the static site is written to `frontend/dist`.
 
 ## Instructor demo rollout
+
+The current demo runs locally. The student has created a Supabase project called
+`feediq` for possible later use. The hosted steps below apply if a public URL
+is requested and a backend host is approved.
 
 To stage the private runtime files locally, pass the trusted candidate directory
 from a successful training run to `uv run --locked python -m feediq.release <candidate-directory>`.

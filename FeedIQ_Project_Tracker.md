@@ -1,8 +1,8 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M19 private release staged and rehearsed locally**
+**Last updated · 12 December 2026, local instructor demo checked; public hosting deferred**
 
-**Next implementation · M19 and the remote M08 check. Select the signed-in Fly and Supabase organizations and Netlify team. Connect the training trigger, deploy the gated release, verify the public instructor URL and rehearse rollback before M20 final evaluation.**
+**Next implementation · M19. Connect a manual GitHub Actions training request to Prefect with access to the private training inputs. Use the local website for demonstrations. The remote M08/M19 checks remain pending while public hosting is deferred.**
 
 **Progress · Core 17/20 verified locally. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
@@ -48,7 +48,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M16 | Prefect training, retries and alerts | Verified | Permanent failure and recovered success emails verified in the recipient inbox on 12 Dec. See rehearsal evidence below. |
 | M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
-| M19 | Training trigger and deployed release | Active | Reproducible private release staged and reloaded locally. Actions training trigger, hosted rollout, remote prediction and rollback still pending. |
+| M19 | Training trigger and deployed release | Active | Reproducible private releases staged. Local rollback restored identical predictions and playable media after a failed smoke check. Actions training trigger and remote rollout/rollback remain pending. |
 | M20 | Final evaluation and submission | Queued | — |
 | M21 | Frontend session and playable catalogue | Verified | All 15 supplied MP4s played in Chromium through the local API. Three per category, measured durations reconciled to within 1 ms, expected seconds matched the session predictions. |
 | M22 | Dashboard mode | Verified | Chromium showed 1/1 completion and one like after an actual API event; switching to viewer 0 showed zero live impressions and six historical. No viewport overflow at 390 px. |
@@ -64,7 +64,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, confirmed | Repository | Use Sallu6262/FEEDIQ and push each completed module. The repository was empty, the default branch is main, and the current account has push access. |
 | Before M08 | Execution and deployment | Use GitHub-hosted Ubuntu 24.04 for image builds. Windows and the Ubuntu WSL distribution lack a Docker CLI. Public deployment requirements and hosting remain open. Verify cost and access with the student before committing to a host. |
 | 12 Dec, confirmed | Schedule | Complete the technical build within one day. The student corrected the course deadline to 15 Dec and will submit when ready. The active plan supersedes the earlier discussion schedule. |
-| 12 Dec, confirmed | Demo hosting | Use the existing Fly account for a 2–3 day instructor demo. Minimize spend to a few dollars. Plan for one auto-stopping 1 GB shared Machine, Supabase Free and Netlify Free. Confirm the grading window before teardown. |
+| 12 Dec, latest decision | Demo hosting | Run the website on the project laptop with local FastAPI and PostgreSQL. Student created Supabase project `feediq` and deferred Fly and Netlify. Revisit a hosted backend only if a public instructor URL becomes necessary. The earlier estimate was for a 2–3 day demo costing a few dollars. |
 | 12 Dec, confirmed | Exact duplicates | Apply full-row equality within each individual file. Preserve distinct repeats and original data. Record sensitivity and the missing-impression-ID limitation in the report. |
 | M04–M05 | Data decisions | Establish chronological cutoffs and candidate-duration availability. Keep unknown categories identifiable. |
 | Before M16 | Alerts | Student selects an available Discord/email/Slack destination for actual success/failure tests. Record configuration names and delivery evidence. Keep secret values outside this file. |
@@ -128,3 +128,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M24.** [M23 CI passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/48983769179). At 1280 px and 390 px the same player and impression survived mode switches, including a 1.3-second delayed event response. The compact Analytics panel paused hidden playback. A complete 8,485 ms clip and a full second pass produced 16,970 ms and one rewatch. A subsequent short advance produced one skip. At revision 4 the first upcoming score was 0.603 in both the dashboard and API. The production build passed. Local unittest discovered 28 tests with two database-dependent skips. M19 is the next core release step. See the [instructor deployment guide](README.md#instructor-demo-rollout).
 
 **12 Dec · M19 staging.** [M24 CI passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/48984329109). Running `python -m feediq.release` twice on the M16 candidate `2942bebe…` produced the same 36,526,080-byte private archive, SHA-256 `383a35fd7f6d00f003dbdc60184e7c4680e44d28ba8b347bf5e230f62093438a`. Extracted into a fresh temporary directory and verified bundle reload predictions, readiness with the expected version, missing-duration prediction, ranker startup and HTTP 206 range reads on all 15 supplied clips. Remote deployment and rollback await account access.
+
+**12 Dec · Local demo and rollback.** A new Chromium session on port 5174 played Funny animals and recorded one like at revision 1 via the local API on port 8001. On a separate loopback port, the prior release `86a9ebd1` served a prediction and HTTP 206 media. A deliberately missing media directory on candidate `2942bebe` produced HTTP 404 despite healthy predictions. Restarting with the original release restored the same prediction and HTTP 206 media. Process start through smoke checks took 5.86 s, 5.84 s and 6.95 s respectively. These measurements cover local Uvicorn processes. The [staging CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48984711307) also passed.
