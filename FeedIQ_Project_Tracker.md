@@ -1,8 +1,8 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, local instructor demo checked; public hosting deferred**
+**Last updated · 12 December 2026, local demo startup, all 28 tests and Actions-triggered Prefect retraining verified**
 
-**Next implementation · M19. Exercise the new Actions request and private Prefect training worker, record the resulting candidate, and verify a prediction from it. Keep the local demo available during testing. Remote M08/M19 deployment remains deferred.**
+**Next implementation · M19. Exercise the complete service stack in containers, including orchestration, then automate release promotion and verify rollout and rollback on the agreed destination. Keep the public host deferred until presentation planning. M20 follows the release freeze.**
 
 **Progress · Core 17/20 verified locally. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
@@ -48,7 +48,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M16 | Prefect training, retries and alerts | Verified | Permanent failure and recovered success emails verified in the recipient inbox on 12 Dec. See rehearsal evidence below. |
 | M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
-| M19 | Training trigger and deployed release | Active | Reproducible private releases staged. Local rollback restored identical predictions and playable media after a failed smoke check. Actions training trigger and remote rollout/rollback remain pending. |
+| M19 | Training trigger and deployed release | Active | [Actions training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228) triggered a gated local Prefect run. New candidate served an HTTP prediction. Local rollback passed. Full-stack container run and automated promotion, target rollout and rollback remain pending. |
 | M20 | Final evaluation and submission | Queued | — |
 | M21 | Frontend session and playable catalogue | Verified | All 15 supplied MP4s played in Chromium through the local API. Three per category, measured durations reconciled to within 1 ms, expected seconds matched the session predictions. |
 | M22 | Dashboard mode | Verified | Chromium showed 1/1 completion and one like after an actual API event; switching to viewer 0 showed zero live impressions and six historical. No viewport overflow at 390 px. |
@@ -130,3 +130,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M19 staging.** [M24 CI passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/48984329109). Running `python -m feediq.release` twice on the M16 candidate `2942bebe…` produced the same 36,526,080-byte private archive, SHA-256 `383a35fd7f6d00f003dbdc60184e7c4680e44d28ba8b347bf5e230f62093438a`. Extracted into a fresh temporary directory and verified bundle reload predictions, readiness with the expected version, missing-duration prediction, ranker startup and HTTP 206 range reads on all 15 supplied clips. Remote deployment and rollback await account access.
 
 **12 Dec · Local demo and rollback.** A new Chromium session on port 5174 played Funny animals and recorded one like at revision 1 via the local API on port 8001. On a separate loopback port, the prior release `86a9ebd1` served a prediction and HTTP 206 media. A deliberately missing media directory on candidate `2942bebe` produced HTTP 404 despite healthy predictions. Restarting with the original release restored the same prediction and HTTP 206 media. Process start through smoke checks took 5.86 s, 5.84 s and 6.95 s respectively. These measurements cover local Uvicorn processes. The [staging CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48984711307) also passed.
+
+**12 Dec · M19 local acceptance.** Ran all 28 tests with the real M06 baseline and the isolated `feediq_checks` database, zero skips. The Windows launcher started a fresh API and frontend on alternate ports, then verified the normal demo on 5174. Live JSON and CSV agreed with the offline demo bundle to 1e-12 for category 17 with 8,485 ms and with missing duration. Chromium played Funny animals, recorded a like, and advanced to Funny situation at revision 2. The local demo uses gated bundle `86a9ebd1` on loopback.
+
+The [manual Actions request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228) at `3dcd6bc` passed checks and published image digest `sha256:19a39b82f47a3d22b8f4da1bc966bf6df4ce43a431461fa7d4aca0cac2b9196b`. Local Prefect run `brilliant-jackal` (`c13ec2bd-9897-4130-84dc-5c75512a75af`) consumed the approved development sample, passed validation AP 0.52485 and MAE 0.27080, and reproduced candidate `2942bebe` and archive `383a35fd`. Verified the receipt and archive hash and started a separate HTTP service from that candidate. It predicted 5.7774 capped watch seconds for the 8.485-second Pets clip. [Push CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48987985694) also passed.
