@@ -71,17 +71,31 @@ def load_bundle(directory):
     if hashlib.sha256(raw).hexdigest() != directory.name:
         raise ValueError("Bundle manifest fingerprint mismatch")
     manifest = json.loads(raw)
-    if manifest.get("format") != 1 or manifest.get("runtime") != runtime_versions():
+    trained = manifest.get("runtime", {})
+    current = runtime_versions()
+    # Managed runtimes choose the CPython patch. The numerical libraries must
+    # match exactly, and a patch change requires successful prediction replay.
+    python = trained.get("python", "")
+    if (manifest.get("format") != 1 or trained != {**current, "python": python}
+            or python.split(".")[:2] != current["python"].split(".")[:2]):
         raise ValueError("Incompatible bundle format or dependency versions")
     model_file = directory / "models.pkl"
     if fingerprint(model_file) != manifest["model_sha256"]:
         raise ValueError("Bundle model fingerprint mismatch")
     with model_file.open("rb") as stream:
-        return ModelBundle(manifest, pickle.load(stream))
+        bundle = ModelBundle(manifest, pickle.load(stream))
+    if python != current["python"]:
+        if not manifest.get("reload_cases"):
+            raise ValueError("Python patch differs and bundle has no reload cases")
+        verify_cases(bundle)
+    return bundle
 
 
 def verify(directory):
-    bundle = load_bundle(directory)
+    return verify_cases(load_bundle(directory))
+
+
+def verify_cases(bundle):
     cases = bundle.manifest["reload_cases"]
     results = bundle.predict([FeatureRow(**case["features"]) for case in cases])
     for result, case in zip(results, cases, strict=True):

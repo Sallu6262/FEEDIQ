@@ -1,0 +1,10 @@
+{
+  "framework": "fastapi",
+  "regions": ["icn1"],
+  "functions": {
+    "app.py": {
+      "includeFiles": "runtime/**",
+      "maxDuration": 60
+    }
+  }
+}

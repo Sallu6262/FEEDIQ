@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from dataclasses import asdict
 from pathlib import Path
 
@@ -53,6 +54,15 @@ class DevelopmentBundleTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 load_bundle(root / "missing")
             manifest = json.loads((directory / "manifest.json").read_bytes())
+            with patch("feediq.bundle.platform.python_version", return_value="3.12.999"):
+                load_bundle(directory)
+                predictions[0]["long_view_probability"] += 0.1
+                with patch("feediq.bundle.ModelBundle.predict", return_value=predictions):
+                    with self.assertRaisesRegex(ValueError, "Reloaded prediction differs"):
+                        load_bundle(directory)
+            with patch("feediq.bundle.platform.python_version", return_value="3.13.0"):
+                with self.assertRaisesRegex(ValueError, "Incompatible"):
+                    load_bundle(directory)
             manifest["format"] = -1
             raw = json.dumps(manifest).encode()
             unsupported = root / hashlib.sha256(raw).hexdigest()

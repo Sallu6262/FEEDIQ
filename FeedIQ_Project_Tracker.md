@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, hosted Compose verification passed and Supabase catalogue prepared**
+**Last updated · 12 December 2026, public FeedIQ release verified in a signed-out browser**
 
-**Next implementation · M19. Sign in to Vercel and Supabase, verify the free plans, and confirm where Python inference runs. Automate promotion and exercise rollout and rollback before M20 evaluation.**
+**Next implementation · M19. Exercise the automated training-to-promotion path and verify remote rollback. Then run M20 on the frozen release.**
 
-**Progress · Core 17/20 verified locally. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 18/20 verified. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -37,7 +37,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
 | M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
 | M07 | FastAPI prediction and CSV | Verified | All 18 local tests passed, including parity with the recorded M06 bundle to 12 decimal places, missing duration, startup load count, validation, upload limits and HTTP 503. |
-| M08 | Container and deployment preflight | Active | [Hosted preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439) passed. Image and registry verified. Destination rollout and remote health check deferred by student. |
+| M08 | Container and deployment preflight | Verified | [Hosted container check](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439) passed. Vercel serves the gated FastAPI release over HTTPS. [Public readiness](https://feediq-cs351.vercel.app/api/health). |
 | M09 | Initial GitHub CI | Verified | [Passing run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006) and [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) on the same SHA. |
 | M10 | Long-view classification | Verified | [Classifier experiment](reports/classification.json). Logistic regression won on validation average precision (0.52485). |
 | M11 | Watch-ratio regression | Verified | [Regressor experiment](reports/regression.json). Forest achieved validation MAE 0.27080, RMSE 0.3348 and R-squared 0.2137. |
@@ -64,7 +64,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, confirmed | Repository | Use Sallu6262/FEEDIQ and push each completed module. The repository was empty, the default branch is main, and the current account has push access. |
 | Before M08 | Execution and deployment | Use GitHub-hosted Ubuntu 24.04 for image builds. Windows and the Ubuntu WSL distribution lack a Docker CLI. Public deployment requirements and hosting remain open. Verify cost and access with the student before committing to a host. |
 | 12 Dec, confirmed | Schedule | Complete the technical build within one day. The student corrected the course deadline to 15 Dec and will submit when ready. The active plan supersedes the earlier discussion schedule. |
-| 12 Dec, latest decision | Demo hosting | Start the free deployment. Use Vercel for the frontend and Supabase project `feediq` for database and media. Confirm the Python inference location because Supabase Edge Functions use Deno. Keep the local demo available. |
+| 12 Dec, latest decision | Demo hosting | Student approved Vercel Hobby for the frontend and FastAPI. Supabase project FeedIQ hosts PostgreSQL and the 15 public demo clips. The laptop demo remains available independently. |
 | 12 Dec, confirmed | Exact duplicates | Apply full-row equality within each individual file. Preserve distinct repeats and original data. Record sensitivity and the missing-impression-ID limitation in the report. |
 | M04–M05 | Data decisions | Establish chronological cutoffs and candidate-duration availability. Keep unknown categories identifiable. |
 | Before M16 | Alerts | Student selects an available Discord/email/Slack destination for actual success/failure tests. Record configuration names and delivery evidence. Keep secret values outside this file. |
@@ -135,4 +135,6 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 
 The [manual Actions request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228) at `3dcd6bc` passed checks and published image digest `sha256:19a39b82f47a3d22b8f4da1bc966bf6df4ce43a431461fa7d4aca0cac2b9196b`. Local Prefect run `brilliant-jackal` (`c13ec2bd-9897-4130-84dc-5c75512a75af`) consumed the approved development sample, passed validation AP 0.52485 and MAE 0.27080, and reproduced candidate `2942bebe` and archive `383a35fd`. Verified the receipt and archive hash and started a separate HTTP service from that candidate. It predicted 5.7774 capped watch seconds for the 8.485-second Pets clip. [Push CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48987985694) also passed.
 
-**12 Dec ? M19 containers and hosting preparation.** All 28 local tests passed. The first Compose check rejected a test event missing its required rewatch count and skipped publication. After correcting the request, commit `de0886a` passed the hosted stack check in 1m56s including the surrounding CI job. Docker is unavailable on the laptop. The generated remote catalogue preserved each clip's duration, category and filename. A transaction on the isolated local test database verified the dedicated runtime grants for session creation, event recording, dashboard totals and denial of catalogue updates. Vercel CLI authentication expired and Supabase CLI needs sign-in. Remote data transfer, public release, verification and rollback await account access. Keep M20 held-out data reserved until the release recipe is frozen.
+**12 Dec · M19 containers and hosting preparation.** All 28 local tests passed. The first Compose check rejected a test event missing its required rewatch count and skipped publication. After correcting the request, commit `de0886a` passed the hosted stack check in 1m56s including the surrounding CI job. Docker is unavailable on the laptop. The generated remote catalogue preserved each clip's duration, category and filename. A transaction on the isolated local test database verified the dedicated runtime grants for session creation, event recording, dashboard totals and denial of catalogue updates. Vercel CLI authentication expired and Supabase CLI needs sign-in. Remote data transfer, public release, verification and rollback await account access. Keep M20 held-out data reserved until the release recipe is frozen.
+
+**12 Dec · M08/M19 public demo.** [FeedIQ](https://feediq-cs351.vercel.app/) serves the staged candidate `2942bebe`. Confirmed both profiles and 15 clips in Supabase using a restricted TLS login. Each Storage object matched the local bytes and supported range requests. The first staged build failed readiness. Managed Python patch differences now require replay parity and exact ML dependency versions. The next staged release passed JSON parity with and without duration, then created a hosted session. A fresh browser played Funny animals at 68.1% predicted watch ratio and advanced to Funny situation with one like at revision 2. Vercel runs the Python function in Seoul. GHCR stores the separately tested Docker image from the same source. The public deployment uses Vercel's Python runtime.

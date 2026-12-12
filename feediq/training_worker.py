@@ -1,5 +1,6 @@
 """Handle one successful main-branch Actions training request on the private data host."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -46,6 +47,9 @@ def train_request(run, commit):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--deploy", metavar="TEAM/PROJECT", help="Promote a checked Vercel release after training")
+    options = parser.parse_args()
     commit = revision()
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("PREFECT_HOME", str(Path("artifacts/prefect").resolve()))
@@ -60,6 +64,11 @@ def main():
                 if revision() != commit:
                     raise RuntimeError("Checkout changed while waiting for the training request")
                 if train_request(run, commit):
+                    if options.deploy:
+                        from feediq.promote import deploy
+                        if revision() != commit:
+                            raise RuntimeError("Checkout changed during training. Release stopped.")
+                        deploy(RECEIPTS / str(run["databaseId"]) / "completed.json", options.deploy)
                     return
         else:
             print("Cannot read training requests. Check gh authentication and connectivity.", flush=True)

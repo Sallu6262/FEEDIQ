@@ -1,6 +1,8 @@
 # FeedIQ
 
-FeedIQ is a CS351 Entertainment & Media project for personalized short-video ranking. The planned models predict long views and capped watch ratio, segment audience preferences and score upcoming videos.
+FeedIQ is a CS351 Entertainment & Media project for personalized short-video ranking. The models predict long views and capped watch ratio, segment audience preferences and score upcoming videos.
+
+[Open the public FeedIQ demo](https://feediq-cs351.vercel.app/). Choose **Start session** and **Hybrid** to watch a clip beside its prediction. Click **Like** and **Next clip** to see the observed totals, revision and ranked queue update. [Model readiness](https://feediq-cs351.vercel.app/api/health)
 
 ## Run the environment checks
 
@@ -250,10 +252,11 @@ the static site is written to `frontend/dist`.
 
 ## Instructor demo rollout
 
-The laptop demo runs locally. The free hosting targets are Vercel Hobby for the
-frontend and Supabase Free project `feediq` for PostgreSQL and video storage.
-The Python API needs a compatible runtime. Verify account plans, the runtime
-and the public endpoint before giving the link to an instructor.
+Vercel Hobby serves the compiled site and FastAPI in Seoul. PostgreSQL and the
+15 public demo clips live in the dedicated Supabase project. The deployment
+uses a private build directory with a verified model and ranker. Only the
+compiled site is placed in the public directory. The independent Docker
+image is published to GHCR after the Compose check.
 
 ### Dispatch training to the project laptop
 
@@ -272,6 +275,21 @@ candidate, gates and archive hash. After an interrupted or failed request, fix
 the cause and dispatch a new run. The live demo keeps its selected model until
 a release is promoted. The GitHub job result covers the hosted checks; the
 local receipt records the training outcome.
+
+### Promote a gated release
+
+On an authenticated release machine with Node dependencies installed, add
+`--deploy TEAM/PROJECT` to the worker command to enable Vercel promotion.
+The worker builds the site, verifies the archive, selects only the required
+server files and stages a production build without assigning the public domain.
+It compares JSON predictions with the offline candidate for a known and a
+missing duration and opens a database-backed session before promotion.
+The run directory contains the deployment URL and elapsed seconds in
+`deployment.json`. To restore a previous checked deployment from a linked
+directory, use `vercel promote PREVIOUS_DEPLOYMENT_URL --yes`. Check public
+readiness, the model version and a session after switching.
+The runtime checks the exact ML dependency versions and Python major/minor.
+Python patch differences require the recorded reload predictions to match.
 
 ### Deploy the private release
 
