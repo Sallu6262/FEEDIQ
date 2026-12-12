@@ -54,5 +54,9 @@ export function useSession() {
     timer = setTimeout(poll, 2500);
     return () => { active = false; clearTimeout(timer); };
   }, [id]);
-  return { snapshot, error, busy, start };
+  function accept(next) {
+    setSnapshot(previous => previous?.session_id === next.session_id && previous.revision <= next.revision
+      ? next : previous);
+  }
+  return { snapshot, error, busy, start, accept };
 }

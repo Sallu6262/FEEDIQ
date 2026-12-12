@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { api, useSession } from "./session";
+import { Player } from "./player";
 import "./style.css";
 
 const pct = value => (100 * value).toFixed(1) + "%";
@@ -51,13 +52,6 @@ function Observations({ s }) {
   </section>;
 }
 
-function ClipPlayer({ item }) {
-  const [failed, setFailed] = useState(false);
-  if (!item.media_url || failed) return <p className="clip">Playback unavailable for this clip.</p>;
-  return <video className="preview-player" aria-label={item.title || item.id} controls playsInline
-    preload="metadata" src={item.media_url} onError={() => setFailed(true)} />;
-}
-
 function Dashboard({ s }) {
   const item = s.current;
   const top = Object.entries(s.category_watch_affinity).sort((a,b) => b[1]-a[1]).slice(0,5);
@@ -71,7 +65,6 @@ function Dashboard({ s }) {
       <div className="ruler"><i style={{width:pct(item.capped_watch_ratio)}} /></div>
       <div className="ruler-label"><span>0 s</span><span>{sec(item.duration_ms)}</span></div>
       <p className="clip">Current clip <b>{item.title || item.id}</b></p>
-      <ClipPlayer key={s.session_id + ":" + s.impression} item={item} />
     </section>
     <div className="columns"><Observations s={s}/><section><h2>Viewer affinities</h2>
       <p className="segment">{s.segment === null ? "Insufficient history for a segment" : "Audience segment " + s.segment}</p>
@@ -91,11 +84,18 @@ function Dashboard({ s }) {
 }
 
 function App() {
-  const {snapshot, start, busy, error} = useSession();
+  const {snapshot, start, busy, error, accept} = useSession();
+  const [mode, setMode] = useState("Dashboard");
   return <><header><div className="brand"><i aria-hidden="true">▥</i>FeedIQ</div><span>Audience intelligence</span></header>
     <main><h1>Session dashboard</h1><Setup start={start} busy={busy}/>
     {error && <p role="alert">{error}</p>}
-    {snapshot ? <Dashboard s={snapshot}/> : <p className="empty">{busy ? "Loading viewer history and predictions..." :
+    {snapshot ? <><nav className="modes" aria-label="Viewing mode">
+      {["Dashboard", "Feed"].map(m => <button key={m} aria-pressed={mode === m}
+        onClick={() => setMode(m)}>{m}</button>)}</nav>
+      <div className={"workspace mode-" + mode.toLowerCase()}>
+        <Player key={snapshot.session_id + ":" + snapshot.impression} session={snapshot} accept={accept} feed={mode === "Feed"} />
+        <div className="analytics"><Dashboard s={snapshot}/></div>
+      </div></> : <p className="empty">{busy ? "Loading viewer history and predictions..." :
       "Start a session to see the model’s first prediction and follow how the queue changes."}</p>}</main></>;
 }
 
