@@ -4,6 +4,13 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --no-python-downloads
 
+FROM build AS training
+RUN uv sync --locked --no-dev --group orchestration --no-install-project --no-python-downloads
+COPY feediq/ ./feediq/
+ENV PATH="/app/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 HOME=/tmp PREFECT_HOME=/tmp/prefect PREFECT_SERVER_ANALYTICS_ENABLED=false
+USER 65532:65532
+CMD ["python", "-m", "feediq.workflow"]
+
 FROM python:3.12.14-slim
 WORKDIR /app
 COPY --from=build /app/.venv .venv

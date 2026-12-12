@@ -1,0 +1,60 @@
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: feediq
+      POSTGRES_PASSWORD: ${FEEDIQ_PG_PASSWORD:?Set a private password for the Compose database}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d feediq"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+
+  train:
+    profiles: [training]
+    build:
+      context: .
+      target: training
+    volumes:
+      - ${FEEDIQ_FILES:-.}/data/derived:/app/data/derived:ro
+      - ${FEEDIQ_FILES:-.}/reports:/app/reports:ro
+      - ${FEEDIQ_FILES:-.}/artifacts/candidates:/app/artifacts/candidates
+
+  api:
+    image: ${FEEDIQ_IMAGE:-feediq-api:local}
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      FEEDIQ_DATABASE_URL: postgresql://postgres@database:5432/feediq
+      PGPASSWORD: ${FEEDIQ_PG_PASSWORD}
+      FEEDIQ_MODEL_DIR: /models/${FEEDIQ_MODEL_ID:-unselected}
+      FEEDIQ_RANKING_DIR: /ranking
+    volumes:
+      - ${FEEDIQ_FILES:-.}/artifacts/candidates/${FEEDIQ_MODEL_ID:-unselected}:/models/${FEEDIQ_MODEL_ID:-unselected}:ro
+      - ${FEEDIQ_FILES:-.}/artifacts/experiments/segments.joblib:/ranking/segments.joblib:ro
+      - ${FEEDIQ_FILES:-.}/artifacts/experiments/ranking-config.json:/ranking/ranking-config.json:ro
+      - ${FEEDIQ_FILES:-.}/artifacts/demo-catalogue.json:/catalogue.json:ro
+      - ${FEEDIQ_FILES:-.}/media:/app/media:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=3); u.urlopen('http://localhost:8000/session-options', timeout=5)"]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+  web:
+    image: nginx:alpine
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:5180:80"
+
+volumes:
+  postgres:

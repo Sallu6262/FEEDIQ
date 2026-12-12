@@ -2,7 +2,7 @@
 
 **Last updated · 12 December 2026, local demo startup, all 28 tests and Actions-triggered Prefect retraining verified**
 
-**Next implementation · M19. Exercise the complete service stack in containers, including orchestration, then automate release promotion and verify rollout and rollback on the agreed destination. Keep the public host deferred until presentation planning. M20 follows the release freeze.**
+**Next implementation · M19. Verify the Compose job, connect the free Vercel and Supabase accounts, and confirm the Python inference location. Automate promotion and exercise rollout and rollback before M20 evaluation.**
 
 **Progress · Core 17/20 verified locally. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
@@ -64,7 +64,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, confirmed | Repository | Use Sallu6262/FEEDIQ and push each completed module. The repository was empty, the default branch is main, and the current account has push access. |
 | Before M08 | Execution and deployment | Use GitHub-hosted Ubuntu 24.04 for image builds. Windows and the Ubuntu WSL distribution lack a Docker CLI. Public deployment requirements and hosting remain open. Verify cost and access with the student before committing to a host. |
 | 12 Dec, confirmed | Schedule | Complete the technical build within one day. The student corrected the course deadline to 15 Dec and will submit when ready. The active plan supersedes the earlier discussion schedule. |
-| 12 Dec, latest decision | Demo hosting | Run the website on the project laptop with local FastAPI and PostgreSQL. Student created Supabase project `feediq` and deferred Fly and Netlify. Revisit a hosted backend only if a public instructor URL becomes necessary. The earlier estimate was for a 2–3 day demo costing a few dollars. |
+| 12 Dec, latest decision | Demo hosting | Start the free deployment. Use Vercel for the frontend and Supabase project `feediq` for database and media. Confirm the Python inference location because Supabase Edge Functions use Deno. Keep the local demo available. |
 | 12 Dec, confirmed | Exact duplicates | Apply full-row equality within each individual file. Preserve distinct repeats and original data. Record sensitivity and the missing-impression-ID limitation in the report. |
 | M04–M05 | Data decisions | Establish chronological cutoffs and candidate-duration availability. Keep unknown categories identifiable. |
 | Before M16 | Alerts | Student selects an available Discord/email/Slack destination for actual success/failure tests. Record configuration names and delivery evidence. Keep secret values outside this file. |

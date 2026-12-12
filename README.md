@@ -125,6 +125,34 @@ To verify the publication gate, manually dispatch **FeedIQ checks** on main with
 `rehearse_failure` enabled. The runner creates one intentionally failing test in
 its temporary checkout. The build, HTTP smoke test and publication steps must skip.
 
+## Run the container stack
+
+Build the frontend and prepare the demo catalogue, ranking files and a gated
+candidate as described below. On a Docker host with Compose v2, set
+`FEEDIQ_PG_PASSWORD` privately to a fresh password for the isolated Compose
+database. Set `FEEDIQ_MODEL_ID` to the selected candidate directory name.
+
+```sh
+npm ci --prefix frontend
+npm run build --prefix frontend
+docker compose build api
+docker compose up -d --wait database
+docker compose run --rm --no-deps api python -m feediq.store --segments /ranking/segments.joblib --catalogue /catalogue.json
+docker compose up -d --wait api web
+```
+
+Open [the container demo](http://127.0.0.1:5180). Nginx serves the compiled
+site and forwards API calls to FastAPI. Use `docker compose down` to stop
+the stack and keep its PostgreSQL volume. For a separate training run, give
+the container user write access to `artifacts/candidates`, then run
+`docker compose run --build --rm train`. Prefect runs its temporary server
+and the training flow together inside that container. Select the resulting
+bundle ID and recreate the API to promote a verified candidate.
+
+The hosted [Compose check](scripts/check-compose.sh) generates isolated fixture
+inputs, runs Prefect training, seeds the database and checks a real session
+update through the web proxy. Fixture scores only exercise the release gates.
+
 ## Reproduce the development experiments
 
 Run `uv run --locked python -m feediq.MODULE` from the repository root, replacing

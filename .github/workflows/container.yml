@@ -84,6 +84,8 @@ jobs:
           PY
           size=$(docker image inspect "$IMAGE" --format '{{.Size}}')
           echo "Image size: $size bytes. Container launch to HTTP readiness: $elapsed ms." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Train and exercise the containerized stack
+        run: bash scripts/check-compose.sh
       - name: Publish verified preflight image
         if: inputs.publish
         env:
