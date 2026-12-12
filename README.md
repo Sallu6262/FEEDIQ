@@ -250,9 +250,10 @@ the static site is written to `frontend/dist`.
 
 ## Instructor demo rollout
 
-The current demo runs locally. The student has created a Supabase project called
-`feediq` for possible later use. The hosted steps below apply if a public URL
-is requested and a backend host is approved.
+The laptop demo runs locally. The free hosting targets are Vercel Hobby for the
+frontend and Supabase Free project `feediq` for PostgreSQL and video storage.
+The Python API needs a compatible runtime. Verify account plans, the runtime
+and the public endpoint before giving the link to an instructor.
 
 ### Dispatch training to the project laptop
 
@@ -285,32 +286,24 @@ extract to a versioned directory on private storage and configure
 `ranking` and `FEEDIQ_MEDIA_DIR` to its `media`. Record this hash together with
 the Git commit and image digest for each deployment.
 
-1. Confirm the Fly organization, Supabase project, Netlify team, preferred region and
-   maximum spend with the student. Check the chosen account's current pricing before
-   creating resources. The target is a public Netlify URL and a Fly API reached through
-   a same-origin Netlify `/api/*` proxy.
-2. In Supabase, create or select the project. From **Connect** select the PostgreSQL
-   session-pooler connection. Apply the FeedIQ migration using a migration login.
-   Give the backend login access only to the private FeedIQ schema and the tables it
-   needs. Seed the two historical profiles and the approved media catalogue. Use TLS
-   for hosted connections. [Supabase connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres)
-3. On Fly, select the existing account and a new FeedIQ app name. Start with one
-   appropriately sized Machine, automatic stop/start, internal port 8000 and zero
-   minimum running Machines. Verify the RAM requirement using a real loaded ranker.
-   Configure the DB secret privately. Supply the verified model directory and ranking
-   configuration through private storage; verify fingerprints before activation.
-   Review compute, persistent storage and transfer costs with the student.
-   [Fly autostop settings](https://fly.io/docs/launch/autostop-autostart/)
-4. In M19, wire the approved full-data training runner to Prefect. After gates pass,
-   publish the matching candidate and deploy the exact image digest. Store the
-   app-scoped Fly deployment token in a GitHub environment secret. Exercise readiness,
-   prediction and session updates on the remote URL. Rehearse restoring the previous
-   image **and** matching artifacts and record the release timings.
-5. In Netlify, import the repository. Set the base directory to `frontend`, build command
-   to `npm run build` and publish directory to `dist`. Configure the `/api/*` rewrite
-   to the actual Fly origin once known. Keep SMTP and database credentials in the backend.
-   Verify the public URL from a signed-out browser, including playback on a student-supplied
-   clip and a corresponding dashboard update. [Netlify build settings](https://docs.netlify.com/build/configure-builds/overview/)
+1. Confirm the Vercel Hobby account and Supabase Free project. Authenticate
+   locally with `vercel login` and `npx supabase login`. Keep all tokens and
+   database URLs in private provider settings or ignored local files.
+2. Upload only the 15 catalogue MP4s to the dedicated public-read
+   `feediq-videos` bucket. Keep the raw dataset, ranking files and model
+   private. From PowerShell, generate the hosted catalogue with
+   `python -m feediq.media --supabase-ref <project-ref> | Set-Content -Encoding ascii artifacts/hosted-catalogue.json`.
+   Check every URL for byte-range playback before switching the database.
+3. Use the Supabase session pooler with TLS and a migration login for
+   `python -m feediq.store --segments artifacts/experiments/segments.joblib --catalogue artifacts/hosted-catalogue.json`.
+   Create a dedicated `feediq_runtime` database login, then apply
+   [runtime grants](migrations/002_runtime_grants.sql) as schema owner. Use
+   only that restricted login for the running API. [Supabase connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres)
+4. Deploy the selected Python service with its verified private model and
+   ranking configuration. Route the Vercel frontend's `/api/*` requests to it.
+   Verify the active version, a prediction with missing duration, a new
+   session, video playback and its dashboard update from a signed-out browser.
+   Rehearse rollback with the previous code and matching artifacts.
 
 ### Register the supplied demo videos
 

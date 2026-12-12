@@ -21,7 +21,7 @@ flowchart LR
     I -->|Publish on successful main run| C["GitHub Container Registry"]
 ```
 
-The tested runtime uses a local PostgreSQL instance or an isolated CI database. The intended instructor-facing deployment places the API on Fly.io, PostgreSQL on Supabase and the dashboard on Netlify. Remote rollout and rollback evidence will come from M19. [Repository and reproduction commands](../README.md)
+The tested runtime uses a local PostgreSQL instance or an isolated CI database. The intended instructor-facing deployment uses Vercel for the dashboard and Supabase for PostgreSQL and video storage. The Python inference runtime and remote release checks are pending. [Repository and reproduction commands](../README.md)
 
 ## Experimental methodology
 
@@ -159,6 +159,8 @@ The Docker build installs locked production dependencies, copies the serving cod
 CI checks syntax, tests the API against fixtures and PostgreSQL, verifies recorded ML metrics, builds the frontend and starts a fresh API container for an HTTP prediction. A successful main-branch run publishes the image. On the same M09 commit, an injected failing test caused GitHub to skip the build, smoke test and publication. The later dashboard commit passed the combined workflow. A deployment-speed comparison still requires comparable manual and automated releases on the selected host. [Passing gate](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006), [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) and [dashboard CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322)
 
 On 12 December the owner dispatched the training workflow on main. GitHub checked the code, fixtures, data gates, frontend and container before publishing the image. The local worker matched the successful request to its commit and ran Prefect against the private development inputs. Validation AP was 0.52485 and watch-ratio MAE was 0.27080. A fresh local process loaded the resulting candidate and returned a prediction through FastAPI. An earlier local rollback exercise restored the previous prediction and a playable clip after a media smoke check failed. The complete hosted rollout and a comparable deployment-speed measurement remain pending. [Training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228)
+
+The [Compose run on hosted Ubuntu](https://github.com/Sallu6262/FEEDIQ/actions/runs/49003760328) trained a fixture model inside a container running Prefect and its temporary server. The API loaded that exact model and a fixture ranker, with a separate PostgreSQL container and Nginx serving the built frontend. A playback event posted through the web proxy appeared in the dashboard as one like and one short skip. The workflow published the API image after these checks passed. The earlier [blocked run](https://github.com/Sallu6262/FEEDIQ/actions/runs/49003474320) omitted the required rewatch count in the smoke request. HTTP 422 prevented publication. These runs test service integration using generated inputs.
 
 ## Live session evidence
 

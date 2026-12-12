@@ -1,8 +1,8 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, local demo startup, all 28 tests and Actions-triggered Prefect retraining verified**
+**Last updated · 12 December 2026, hosted Compose verification passed and Supabase catalogue prepared**
 
-**Next implementation · M19. Verify the Compose job, connect the free Vercel and Supabase accounts, and confirm the Python inference location. Automate promotion and exercise rollout and rollback before M20 evaluation.**
+**Next implementation · M19. Sign in to Vercel and Supabase, verify the free plans, and confirm where Python inference runs. Automate promotion and exercise rollout and rollback before M20 evaluation.**
 
 **Progress · Core 17/20 verified locally. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
@@ -48,7 +48,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M16 | Prefect training, retries and alerts | Verified | Permanent failure and recovered success emails verified in the recipient inbox on 12 Dec. See rehearsal evidence below. |
 | M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
-| M19 | Training trigger and deployed release | Active | [Actions training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228) triggered a gated local Prefect run. New candidate served an HTTP prediction. Local rollback passed. Full-stack container run and automated promotion, target rollout and rollback remain pending. |
+| M19 | Training trigger and deployed release | Active | [Actions training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228) triggered a gated local Prefect run. New candidate served an HTTP prediction. Local rollback passed. [Docker Compose stack passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/49003760328). Automated promotion, target rollout and rollback remain pending. |
 | M20 | Final evaluation and submission | Queued | — |
 | M21 | Frontend session and playable catalogue | Verified | All 15 supplied MP4s played in Chromium through the local API. Three per category, measured durations reconciled to within 1 ms, expected seconds matched the session predictions. |
 | M22 | Dashboard mode | Verified | Chromium showed 1/1 completion and one like after an actual API event; switching to viewer 0 showed zero live impressions and six historical. No viewport overflow at 390 px. |
@@ -134,3 +134,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M19 local acceptance.** Ran all 28 tests with the real M06 baseline and the isolated `feediq_checks` database, zero skips. The Windows launcher started a fresh API and frontend on alternate ports, then verified the normal demo on 5174. Live JSON and CSV agreed with the offline demo bundle to 1e-12 for category 17 with 8,485 ms and with missing duration. Chromium played Funny animals, recorded a like, and advanced to Funny situation at revision 2. The local demo uses gated bundle `86a9ebd1` on loopback.
 
 The [manual Actions request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228) at `3dcd6bc` passed checks and published image digest `sha256:19a39b82f47a3d22b8f4da1bc966bf6df4ce43a431461fa7d4aca0cac2b9196b`. Local Prefect run `brilliant-jackal` (`c13ec2bd-9897-4130-84dc-5c75512a75af`) consumed the approved development sample, passed validation AP 0.52485 and MAE 0.27080, and reproduced candidate `2942bebe` and archive `383a35fd`. Verified the receipt and archive hash and started a separate HTTP service from that candidate. It predicted 5.7774 capped watch seconds for the 8.485-second Pets clip. [Push CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48987985694) also passed.
+
+**12 Dec ? M19 containers and hosting preparation.** All 28 local tests passed. The first Compose check rejected a test event missing its required rewatch count and skipped publication. After correcting the request, commit `de0886a` passed the hosted stack check in 1m56s including the surrounding CI job. Docker is unavailable on the laptop. The generated remote catalogue preserved each clip's duration, category and filename. A transaction on the isolated local test database verified the dedicated runtime grants for session creation, event recording, dashboard totals and denial of catalogue updates. Vercel CLI authentication expired and Supabase CLI needs sign-in. Remote data transfer, public release, verification and rollback await account access. Keep M20 held-out data reserved until the release recipe is frozen.

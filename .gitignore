@@ -22,3 +22,6 @@ __pycache__/
 /frontend/node_modules/
 /frontend/dist/
 /.playwright-mcp/
+.vercel/
+/supabase/.temp/
+/supabase/.branches/

@@ -1,6 +1,7 @@
 """Student-supplied demo clips, grouped by the fitted KuaiRand first-level IDs."""
 
 import os
+import re
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
@@ -24,8 +25,13 @@ GROUPS = {
 TITLES = {"demo-" + slug: title for _, clips in GROUPS.values() for slug, title, _ in clips}
 
 
-def catalogue():
-    return [dict(id="demo-" + slug, category=category, duration_ms=duration, media_url="/api/media/" + slug + ".mp4")
+def catalogue(supabase_ref=None):
+    base = "/api/media/"
+    if supabase_ref is not None:
+        if not re.fullmatch("[a-z0-9]{20}", supabase_ref):
+            raise ValueError("Expected a Supabase project reference")
+        base = f"https://{supabase_ref}.supabase.co/storage/v1/object/public/feediq-videos/"
+    return [dict(id="demo-" + slug, category=category, duration_ms=duration, media_url=base + slug + ".mp4")
             for category, (_, clips) in GROUPS.items() for slug, _, duration in clips]
 
 
@@ -40,5 +46,8 @@ def clip(slug: str):
 
 
 if __name__ == "__main__":
+    import argparse
     import json
-    print(json.dumps(catalogue(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--supabase-ref", help="Build URLs for the public demo video bucket")
+    print(json.dumps(catalogue(parser.parse_args().supabase_ref), indent=2))
