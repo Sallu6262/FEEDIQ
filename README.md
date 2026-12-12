@@ -182,3 +182,48 @@ the returned `impression`, `sequence` equal to revision plus one, active visible
 `advance` when intentionally moving on. Repeat the same event ID for retries.
 A stale sequence or impression returns HTTP 409. Each response includes the
 refreshed queue and dashboard.
+
+## Preview the dashboard
+
+With the configured session API listening on 127.0.0.1:8000, run these commands
+from the repository root and open the local URL printed by Vite.
+
+```sh
+npm ci --prefix frontend
+npm run dev --prefix frontend
+```
+
+Select a historical profile or start a new viewer. The dashboard reads live session
+snapshots and refreshes after an API observation. The **Session JSON** link exposes
+the current session URL for local API demonstrations. Store only the active session
+link privately. The production build command is `npm run build --prefix frontend`;
+the static site is written to `frontend/dist`.
+
+## Instructor demo rollout
+
+1. Confirm the Fly organization, Supabase project, Netlify team, preferred region and
+   maximum spend with the student. Check the chosen account's current pricing before
+   creating resources. The target is a public Netlify URL and a Fly API reached through
+   a same-origin Netlify `/api/*` proxy.
+2. In Supabase, create or select the project. From **Connect** select the PostgreSQL
+   session-pooler connection. Apply the FeedIQ migration using a migration login.
+   Give the backend login access only to the private FeedIQ schema and the tables it
+   needs. Seed the two historical profiles and the approved media catalogue. Use TLS
+   for hosted connections. [Supabase connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres)
+3. On Fly, select the existing account and a new FeedIQ app name. Start with one
+   appropriately sized Machine, automatic stop/start, internal port 8000 and zero
+   minimum running Machines. Verify the RAM requirement using a real loaded ranker.
+   Configure the DB secret privately. Supply the verified model directory and ranking
+   configuration through private storage; verify fingerprints before activation.
+   Review compute, persistent storage and transfer costs with the student.
+   [Fly autostop settings](https://fly.io/docs/launch/autostop-autostart/)
+4. In M19, wire the approved full-data training runner to Prefect. After gates pass,
+   publish the matching candidate and deploy the exact image digest. Store the
+   app-scoped Fly deployment token in a GitHub environment secret. Exercise readiness,
+   prediction and session updates on the remote URL. Rehearse restoring the previous
+   image **and** matching artifacts and record the release timings.
+5. In Netlify, import the repository. Set the base directory to `frontend`, build command
+   to `npm run build` and publish directory to `dist`. Configure the `/api/*` rewrite
+   to the actual Fly origin once known. Keep SMTP and database credentials in the backend.
+   Verify the public URL from a signed-out browser, including playback on a student-supplied
+   clip and a corresponding dashboard update. [Netlify build settings](https://docs.netlify.com/build/configure-builds/overview/)

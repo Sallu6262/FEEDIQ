@@ -47,6 +47,14 @@ jobs:
         run: uv run --locked python -m unittest discover -s tests -v
       - name: Verify recorded ML release evidence
         run: uv run --locked python -m feediq.gates --check-report reports/release_candidate.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build dashboard
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
       - name: Build serving image
         run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$IMAGE" .
       - name: Verify a clean container over HTTP

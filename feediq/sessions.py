@@ -117,6 +117,14 @@ def check_interests(app, interests):
     return sorted(set(interests))
 
 
+@router.get("/session-options")
+def session_options(request: Request):
+    with database(request) as db:
+        profiles = db.execute("SELECT id FROM feediq.profiles ORDER BY id").fetchall()
+        return {"profiles": [row["id"] for row in profiles],
+                "categories": request.app.state.ranking[0].categories}
+
+
 @router.post("/sessions")
 def create_session(input: NewSession, request: Request):
     with database(request) as db:

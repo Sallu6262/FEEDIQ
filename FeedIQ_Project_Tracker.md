@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M18 session API and PostgreSQL replay**
+**Last updated · 12 December 2026, M22 dashboard verified**
 
 **Next implementation · M16 email delivery, then M19 deployment access and approved cost. M21 needs playable clips.**
 
-**Progress · Core 16/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 16/20 verified locally. Optional frontend 1/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -50,8 +50,8 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
 | M19 | Training trigger and deployed release | Queued | — |
 | M20 | Final evaluation and submission | Queued | — |
-| M21 | Frontend session and playable catalogue | Queued | Optional |
-| M22 | Dashboard mode | Queued | Optional |
+| M21 | Frontend session and playable catalogue | Active | New/historical profile selection and isolated session switching verified in Chromium. Awaiting student clips for playback and catalogue registration. |
+| M22 | Dashboard mode | Verified | Chromium showed 1/1 completion and one like after an actual API event; switching to viewer 0 showed zero live impressions and six historical. No viewport overflow at 390 px. |
 | M23 | Casual video feed | Queued | Optional |
 | M24 | Hybrid mode | Queued | Optional |
 
@@ -113,3 +113,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M17.** Seeded one real cutoff-safe profile per M12 segment in an isolated local PostgreSQL instance. Ran `python -m unittest discover -s tests -p test_store.py -v` with FEEDIQ_TEST_DATABASE_URL. CI provides PostgreSQL for these tests. Core count excludes M08 and M16.
 
 **12 Dec · M18.** Actual DB/API replay used 15 sampled training-video metadata records and a historical viewer with six prior events. Fourteen local in-process HTTP timings measured 94.96 ms median and 199.67 ms p95. Peak integration-process working set was 409.10 MiB, including fixture setup and test client. The replay used the independently retrained M16 candidate 86a9ebd1. CI exercises the same paths using a generated bundle. Remaining external checks are the real email inbox, target deployment and playable clips.
+
+**12 Dec · M21/M22.** The React dashboard uses real API snapshots. Built the production site and checked new/historical switching in Chromium. Preview with the [dashboard instructions](README.md#preview-the-dashboard). The session API [passed hosted CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48966443190). Of 870,419 standard feedback records available at the training cutoff, 276,443 meet KuaiRand's short-play rule, 155,151 reach duration and 155,130 exceed it. Historical observations do not identify intentional swipes or exact replay counts. Next external steps: configure the SMTP sender, supply licensed clips and agree on the Fly budget and account before M19. The [rollout guide](README.md#instructor-demo-rollout) lists the account-side steps.

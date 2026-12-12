@@ -18,3 +18,7 @@ __pycache__/
 /media/
 *.mp4
 *.joblib
+
+/frontend/node_modules/
+/frontend/dist/
+/.playwright-mcp/
