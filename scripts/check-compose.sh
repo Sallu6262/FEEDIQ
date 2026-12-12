@@ -20,6 +20,6 @@ curl -fsS --retry 5 --retry-connrefused "$url/" | grep -q FeedIQ
 curl -fsS "$url/api/health" | jq -e --arg version "$FEEDIQ_MODEL_ID" '.ready and .model_version == $version'
 session=$(curl -fsS -H 'Content-Type: application/json' -d '{}' "$url/api/sessions")
 sid=$(jq -er '.session_id' <<<"$session")
-event=$(jq -c --arg id "$(cat /proc/sys/kernel/random/uuid)" '{event_id:$id, impression, sequence:1, watch_ms:500, liked:true, advance:true}' <<<"$session")
+event=$(jq -c --arg id "$(cat /proc/sys/kernel/random/uuid)" '{event_id:$id, impression, sequence:1, watch_ms:500, rewatches:0, liked:true, advance:true}' <<<"$session")
 curl -fsS -H 'Content-Type: application/json' -d "$event" "$url/api/sessions/$sid/events" | jq -e '.revision == 1'
 curl -fsS "$url/api/sessions/$sid/dashboard" | jq -e --arg version "$FEEDIQ_MODEL_ID" '.model_version == $version and .session_totals.likes == 1 and .session_totals.skips == 1'
