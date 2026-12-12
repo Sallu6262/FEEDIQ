@@ -1,0 +1,412 @@
+{
+  "seed": 351,
+  "feature_sha256": "2fac5a3805160d01a0c8df4f9ed87f767b9460f678344d8f0966761a1f3ba0e4",
+  "rows": {
+    "train": 49996,
+    "validation": 10000
+  },
+  "results": {
+    "prevalence": {
+      "fit_seconds": 0.026688100304454565,
+      "threshold": 0.36790943275462035,
+      "train": {
+        "average_precision": 0.36790943275462035,
+        "roc_auc": 0.5,
+        "prevalence": 0.36790943275462035,
+        "f1": 0.5379148998391577,
+        "brier": 0.2325520820447938,
+        "calibration_bins": [
+          {
+            "lower": 0.3,
+            "rows": 49996,
+            "predicted": 0.36790943275462035,
+            "observed": 0.36790943275462035
+          }
+        ]
+      },
+      "validation": {
+        "average_precision": 0.352,
+        "roc_auc": 0.5,
+        "prevalence": 0.352,
+        "f1": 0.5207100591715976,
+        "brier": 0.22834911005057373,
+        "calibration_bins": [
+          {
+            "lower": 0.3,
+            "rows": 10000,
+            "predicted": 0.36790943275462024,
+            "observed": 0.352
+          }
+        ]
+      }
+    },
+    "logistic": {
+      "fit_seconds": 0.12984910001978278,
+      "threshold": 0.3106965123403374,
+      "train": {
+        "average_precision": 0.5467311936182586,
+        "roc_auc": 0.6912480720287266,
+        "prevalence": 0.36790943275462035,
+        "f1": 0.5832379445982226,
+        "brier": 0.20869342195923443,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "rows": 674,
+            "predicted": 0.07977616613369522,
+            "observed": 0.08160237388724036
+          },
+          {
+            "lower": 0.1,
+            "rows": 6557,
+            "predicted": 0.16113680445348944,
+            "observed": 0.14412078694524935
+          },
+          {
+            "lower": 0.2,
+            "rows": 11812,
+            "predicted": 0.2513738705649055,
+            "observed": 0.25389434473416866
+          },
+          {
+            "lower": 0.3,
+            "rows": 11347,
+            "predicted": 0.3487481292986654,
+            "observed": 0.35674627654886754
+          },
+          {
+            "lower": 0.4,
+            "rows": 9062,
+            "predicted": 0.4472565233252518,
+            "observed": 0.45376296623261975
+          },
+          {
+            "lower": 0.5,
+            "rows": 6050,
+            "predicted": 0.5452654765742135,
+            "observed": 0.5497520661157025
+          },
+          {
+            "lower": 0.6,
+            "rows": 3359,
+            "predicted": 0.6429487652981586,
+            "observed": 0.6320333432569217
+          },
+          {
+            "lower": 0.7,
+            "rows": 1037,
+            "predicted": 0.736280132981646,
+            "observed": 0.6875602700096431
+          },
+          {
+            "lower": 0.8,
+            "rows": 98,
+            "predicted": 0.8216763664631781,
+            "observed": 0.7448979591836735
+          }
+        ]
+      },
+      "validation": {
+        "average_precision": 0.5248489408193686,
+        "roc_auc": 0.6786691130050504,
+        "prevalence": 0.352,
+        "f1": 0.5634600719032574,
+        "brier": 0.20753690146489143,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "rows": 137,
+            "predicted": 0.08036206814093444,
+            "observed": 0.072992700729927
+          },
+          {
+            "lower": 0.1,
+            "rows": 1418,
+            "predicted": 0.16070801966791537,
+            "observed": 0.15021156558533144
+          },
+          {
+            "lower": 0.2,
+            "rows": 2550,
+            "predicted": 0.25097950541481556,
+            "observed": 0.2580392156862745
+          },
+          {
+            "lower": 0.3,
+            "rows": 2280,
+            "predicted": 0.3493893586214422,
+            "observed": 0.356140350877193
+          },
+          {
+            "lower": 0.4,
+            "rows": 1765,
+            "predicted": 0.44671206006994696,
+            "observed": 0.4413597733711048
+          },
+          {
+            "lower": 0.5,
+            "rows": 1110,
+            "predicted": 0.5463857404798081,
+            "observed": 0.5072072072072072
+          },
+          {
+            "lower": 0.6,
+            "rows": 566,
+            "predicted": 0.6433736379469368,
+            "observed": 0.6342756183745583
+          },
+          {
+            "lower": 0.7,
+            "rows": 164,
+            "predicted": 0.7374630545081358,
+            "observed": 0.7195121951219512
+          },
+          {
+            "lower": 0.8,
+            "rows": 10,
+            "predicted": 0.8190471729663142,
+            "observed": 0.8
+          }
+        ]
+      }
+    },
+    "tree": {
+      "fit_seconds": 0.42208109982311726,
+      "threshold": 0.251063829787234,
+      "train": {
+        "average_precision": 0.5495790410544049,
+        "roc_auc": 0.6996070606668867,
+        "prevalence": 0.36790943275462035,
+        "f1": 0.5862857557717439,
+        "brier": 0.2061076217922784,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "rows": 2055,
+            "predicted": 0.054987834549878344,
+            "observed": 0.054987834549878344
+          },
+          {
+            "lower": 0.1,
+            "rows": 6528,
+            "predicted": 0.1636029411764706,
+            "observed": 0.1636029411764706
+          },
+          {
+            "lower": 0.2,
+            "rows": 10399,
+            "predicted": 0.2533897490143283,
+            "observed": 0.2533897490143283
+          },
+          {
+            "lower": 0.3,
+            "rows": 9461,
+            "predicted": 0.3455237289927069,
+            "observed": 0.3455237289927069
+          },
+          {
+            "lower": 0.4,
+            "rows": 10542,
+            "predicted": 0.4519066590779739,
+            "observed": 0.45190665907797384
+          },
+          {
+            "lower": 0.5,
+            "rows": 5057,
+            "predicted": 0.5394502669566937,
+            "observed": 0.5394502669566937
+          },
+          {
+            "lower": 0.6,
+            "rows": 5561,
+            "predicted": 0.6320805610501709,
+            "observed": 0.6320805610501709
+          },
+          {
+            "lower": 0.7,
+            "rows": 307,
+            "predicted": 0.7361563517915309,
+            "observed": 0.7361563517915309
+          },
+          {
+            "lower": 0.8,
+            "rows": 86,
+            "predicted": 0.8837209302325579,
+            "observed": 0.8837209302325582
+          }
+        ]
+      },
+      "validation": {
+        "average_precision": 0.5004501712332563,
+        "roc_auc": 0.6630736400462963,
+        "prevalence": 0.352,
+        "f1": 0.5550131430717237,
+        "brier": 0.21164481794059511,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "rows": 429,
+            "predicted": 0.05495825328222008,
+            "observed": 0.1445221445221445
+          },
+          {
+            "lower": 0.1,
+            "rows": 1446,
+            "predicted": 0.16368636120008717,
+            "observed": 0.1908713692946058
+          },
+          {
+            "lower": 0.2,
+            "rows": 2189,
+            "predicted": 0.25262211250280225,
+            "observed": 0.25719506624029237
+          },
+          {
+            "lower": 0.3,
+            "rows": 1965,
+            "predicted": 0.3484782777146029,
+            "observed": 0.3480916030534351
+          },
+          {
+            "lower": 0.4,
+            "rows": 2100,
+            "predicted": 0.4513239041427275,
+            "observed": 0.4261904761904762
+          },
+          {
+            "lower": 0.5,
+            "rows": 903,
+            "predicted": 0.5385021948447278,
+            "observed": 0.49723145071982283
+          },
+          {
+            "lower": 0.6,
+            "rows": 885,
+            "predicted": 0.6315638464076587,
+            "observed": 0.6045197740112994
+          },
+          {
+            "lower": 0.7,
+            "rows": 65,
+            "predicted": 0.7403024810241305,
+            "observed": 0.6461538461538462
+          },
+          {
+            "lower": 0.8,
+            "rows": 18,
+            "predicted": 0.8837209302325582,
+            "observed": 0.7777777777777778
+          }
+        ]
+      }
+    },
+    "forest": {
+      "fit_seconds": 1.5273098000325263,
+      "threshold": 0.31098313734320915,
+      "train": {
+        "average_precision": 0.5746103662509464,
+        "roc_auc": 0.7106094096469231,
+        "prevalence": 0.36790943275462035,
+        "f1": 0.5968017014787617,
+        "brier": 0.20612820224986458,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "rows": 10,
+            "predicted": 0.09429075985246835,
+            "observed": 0.0
+          },
+          {
+            "lower": 0.1,
+            "rows": 3835,
+            "predicted": 0.17186183763495466,
+            "observed": 0.07640156453715775
+          },
+          {
+            "lower": 0.2,
+            "rows": 12913,
+            "predicted": 0.2541986652591599,
+            "observed": 0.20878184775032912
+          },
+          {
+            "lower": 0.3,
+            "rows": 12617,
+            "predicted": 0.34448105864491396,
+            "observed": 0.34437663469921537
+          },
+          {
+            "lower": 0.4,
+            "rows": 12263,
+            "predicted": 0.45244613702444614,
+            "observed": 0.46497594389627334
+          },
+          {
+            "lower": 0.5,
+            "rows": 7772,
+            "predicted": 0.5357911133895568,
+            "observed": 0.6295676788471436
+          },
+          {
+            "lower": 0.6,
+            "rows": 586,
+            "predicted": 0.6221095670270916,
+            "observed": 0.7935153583617748
+          }
+        ]
+      },
+      "validation": {
+        "average_precision": 0.5235008805150838,
+        "roc_auc": 0.6773659774831651,
+        "prevalence": 0.352,
+        "f1": 0.565835175244711,
+        "brier": 0.20873781479257814,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "rows": 3,
+            "predicted": 0.09804304877741482,
+            "observed": 0.0
+          },
+          {
+            "lower": 0.1,
+            "rows": 820,
+            "predicted": 0.17270687378753855,
+            "observed": 0.12804878048780488
+          },
+          {
+            "lower": 0.2,
+            "rows": 2833,
+            "predicted": 0.2533602153544246,
+            "observed": 0.2241440169431698
+          },
+          {
+            "lower": 0.3,
+            "rows": 2503,
+            "predicted": 0.34412469741222684,
+            "observed": 0.34758290051937674
+          },
+          {
+            "lower": 0.4,
+            "rows": 2493,
+            "predicted": 0.4522245060396737,
+            "observed": 0.44604893702366627
+          },
+          {
+            "lower": 0.5,
+            "rows": 1262,
+            "predicted": 0.5358895725176618,
+            "observed": 0.5792393026941363
+          },
+          {
+            "lower": 0.6,
+            "rows": 86,
+            "predicted": 0.6196429687808672,
+            "observed": 0.7790697674418605
+          }
+        ]
+      }
+    }
+  },
+  "selection": "Highest validation average precision (step-wise PR area).",
+  "winner": "logistic"
+}

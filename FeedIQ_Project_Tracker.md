@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M08 container preflight**
+**Last updated · 12 December 2026, M10 long-view comparison**
 
-**Next implementation · M09, run container checks automatically and demonstrate that a failing test blocks publication. The student deferred the M08 deployment destination.**
+**Next implementation · M11, evaluate the capped watch-ratio regressors.**
 
-**Progress · Core 7/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 9/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -38,8 +38,8 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
 | M07 | FastAPI prediction and CSV | Verified | All 18 local tests passed, including parity with the recorded M06 bundle to 12 decimal places, missing duration, startup load count, validation, upload limits and HTTP 503. |
 | M08 | Container and deployment preflight | Active | [Hosted preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439) passed. Image and registry verified. Destination rollout and remote health check deferred by student. |
-| M09 | Initial GitHub CI | Active | Automatic checks ready for hosted pass and controlled failure rehearsal. |
-| M10 | Long-view classification | Queued | — |
+| M09 | Initial GitHub CI | Verified | [Passing run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006) and [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) on the same SHA. |
+| M10 | Long-view classification | Verified | [Classifier experiment](reports/classification.json). Logistic regression won on validation average precision (0.52485). |
 | M11 | Watch-ratio regression | Queued | — |
 | M12 | Audience clustering | Queued | — |
 | M13 | Content and neighbour ranking | Queued | — |
@@ -91,3 +91,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M08.** All 18 local tests passed. The [hosted Ubuntu container preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439) built commit `f3b15c2`, mounted a fixture bundle read-only and checked an HTTP prediction against the offline reference. The image measured 332,892,561 bytes and reached HTTP readiness in 3,211 ms with the image already present. GHCR published `ghcr.io/sallu6262/feediq@sha256:a18e689480f16bbdee6220471917b22be4d42e80f4f239acccf92d77a6a777a0`. Student deferred host selection and provisioning. The course statement requires an automated deployment pipeline and leaves the provider and public URL unspecified. M09 can proceed using the verified container and registry. Before M19, agree on the destination, access and spending limit, then deploy a trusted bundle and check its health and prediction endpoints there.
 
 **12 Dec · Deployment direction.** Student prefers the previous Fly.io account for the backend, Supabase for the database and Netlify for the public instructor-facing frontend. Aim for near-zero cost and discuss any proposed spend before provisioning. Student will supply clips and grant access when needed. Continue offline modules first.
+
+**12 Dec · M09.** Positive run published the verified image. In the requested rehearsal the tests failed and GitHub skipped build, container smoke test and publication. Pull requests run with read-only permissions.
+
+**12 Dec · M10.** Reproduce with `uv run --locked python -m feediq.classification`. Trained on the same 49,996 eligible rows as M06, scored 10,000 validation exposures and retained the winner in ignored artifacts/experiments. Compared calibration, fit times and F1 at validation-selected thresholds. All 19 tests passed.

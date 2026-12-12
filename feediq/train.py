@@ -115,7 +115,7 @@ def fit(samples, contract):
     return models, details
 
 
-def train_bundle(root, output, train_limit, validation_limit):
+def development_sample(root, train_limit, validation_limit):
     def report(name):
         return json.loads((root / "reports" / name).read_text(encoding="utf-8"))
 
@@ -131,6 +131,11 @@ def train_bundle(root, output, train_limit, validation_limit):
     with features_csv.open(encoding="utf-8", newline="") as stream:
         samples = sample_records(csv.DictReader(stream), bounds, splits["partitions"]["train"]["rows"],
                                  delayed, train_limit, validation_limit)
+    return samples, contract, delayed
+
+
+def train_bundle(root, output, train_limit, validation_limit):
+    samples, contract, delayed = development_sample(root, train_limit, validation_limit)
     models, details = fit(samples, contract)
     sources = {}
     for name in ("features.py", "bundle.py", "train.py", "splits.py", "replay.py", "audit.py", "clean.py"):

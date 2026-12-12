@@ -73,3 +73,7 @@ We took the last 50,000 standard training exposures and excluded four whose feed
 | Linear Regression, clipped to [0, 1] | 0.2801 | 0.3401 |
 
 On this slice the classifier ranked long views better than a constant score, and the regressor reduced mean absolute error by 0.0462 compared with the category mean. The validation window covers roughly one day. The broader model comparisons in M10–M11 will test whether the improvements persist. We saved the models and preprocessing together, reproduced two inference cases in a fresh process, then independently recomputed all ten table entries from the saved bundle and the recorded validation time range. [Experiment record](development_baseline.json)
+
+## Supervised experiments
+
+The long-view comparison used the M06 development sample and selected by validation average precision. Logistic regression scored 0.52485, random forest 0.52350, decision tree 0.50045 and the prevalence reference 0.35200. The forest had the highest training AP (0.57461) and a slightly better validation F1 at its tuned threshold, but a larger train-to-validation AP drop. Logistic regression also achieved the lowest validation Brier score (0.20754). Per-model thresholds, ten-bin calibration summaries, train/validation metrics and fit times are in [the classifier results](classification.json). Selection and threshold tuning both used validation, so F1 is a development estimate.
