@@ -1,0 +1,6 @@
+{
+  "ap_floor": 0.438,
+  "mae_ceiling": 0.299,
+  "drift_warn": 0.075,
+  "drift_block": 0.15
+}

@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M14 hybrid ranking**
+**Last updated · 12 December 2026, M15 release checks**
 
-**Next implementation · M15, gate the selected development candidate on data integrity, drift and validation metrics.**
+**Next implementation · M16, orchestrate the bounded training path with Prefect and verify real alert delivery.**
 
-**Progress · Core 13/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 14/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -44,7 +44,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M12 | Audience clustering | Verified | [Cutoff-safe audience summaries](reports/segments.json). Compared k=2 through 5, selected k=2 by silhouette. Seed stability ARI 1.0. |
 | M13 | Content and neighbour ranking | Verified | [Ranking metrics](reports/ranking.json). Content led the four baselines on long-view NDCG@3 (0.46977). |
 | M14 | Hybrid comparison and ranking policy | Verified | [Hybrid comparison](reports/hybrid.json). Cluster-neighbour hybrid won graded NDCG@3 (0.70438). Queue reset and new-item tests passed. |
-| M15 | Automated ML release gates | Queued | — |
+| M15 | Automated ML release gates | Verified | [Candidate outcome](reports/release_candidate.json) and [frozen limits](reports/gate_limits.json). Schema, shift, degraded predictions and warning fixtures exercised. |
 | M16 | Prefect training, retries and alerts | Queued | — |
 | M17 | Persistent profiles and events | Queued | — |
 | M18 | Live feed and dashboard API | Queued | — |
@@ -103,3 +103,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M13.** Run `uv run --locked python -m feediq.ranking` after M12. All 3,213 eligible viewers had five or more distinct observed validation videos. Of these, 2,762 had a relevant long view. Unit checks cover unseen categories, onboarding and ranking denominators.
 
 **12 Dec · M14.** Run `uv run --locked python -m feediq.hybrid` after M10-M13. Score new items by metadata. Current playback is excluded from the upcoming queue. Repeat eligibility resets only on exhaustion; at most one exploration substitution among upcoming items is allowed.
+
+**12 Dec · M15.** Run `uv run --locked python -m feediq.gates` after M10-M11. A passing immutable candidate is saved in artifacts/candidates, with schema, priors, gate verdict and reload checks. CI validates the recorded candidate metrics and runs corruption tests before image publication. All 25 local tests passed.

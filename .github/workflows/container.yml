@@ -36,6 +36,8 @@ jobs:
           PY
       - name: Run unit, API and fixture data checks
         run: uv run --locked python -m unittest discover -s tests -v
+      - name: Verify recorded ML release evidence
+        run: uv run --locked python -m feediq.gates --check-report reports/release_candidate.json
       - name: Build serving image
         run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$IMAGE" .
       - name: Verify a clean container over HTTP

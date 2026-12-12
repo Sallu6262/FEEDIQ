@@ -1,0 +1,14 @@
+{
+  "bundle_id": "d505528643fb46b0409f4d7d79615d6a71887058cd02883c309ed459b30dff1a",
+  "status": "pass",
+  "reasons": [],
+  "max_total_variation": 0.04820702456196497,
+  "average_precision": 0.5248489408193686,
+  "mae": 0.2708009222032198,
+  "limits": {
+    "ap_floor": 0.438,
+    "mae_ceiling": 0.299,
+    "drift_warn": 0.075,
+    "drift_block": 0.15
+  }
+}
