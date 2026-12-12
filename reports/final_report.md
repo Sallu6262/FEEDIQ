@@ -1,6 +1,6 @@
 # FeedIQ · CS351 project report
 
-**Working report · Data preparation, evaluation splits and feature construction verified through M05**
+**Working report · Development models and bundle reload verified through M06**
 
 ## Data preparation
 
@@ -56,3 +56,20 @@ Every prediction uses the candidate's first-level category and catalogue duratio
 For a viewer with sparse history, we add five observations' worth of the population mean to the viewer's sum and divide by the observed count plus five. Category rates use the same calculation with a category prior, falling back to the overall population when the category lacks evidence. Five is an initial smoothing weight. The first exposure can have no population evidence, so it gets zero rates and an explicit availability flag. Population priors grow from available standard feedback during training and freeze at the validation boundary. Viewer histories can continue to update from earlier completed standard exposures during evaluation. Random exposures are scored against this standard history and never update it.
 
 **Feedback timing assumption.** The logs lack a separate timestamp for feedback delivery. We approximate availability of watch and like feedback by adding recorded play time to the interaction timestamp. A prediction can use that feedback only at a strictly later millisecond. This delays an earlier watch that is still in progress and keeps simultaneous events from influencing one another. Actual like times, pauses and delivery delays can differ. The replay and serving code share the same scoring calculation. All 2,153,679 exposures reconcile with their frozen partitions, and a hand-calculated fixture reproduces the same encoded inputs through both paths. [Feature contract and training priors](feature_contract.json)
+
+## First development experiment
+
+We took the last 50,000 standard training exposures and excluded four whose feedback was still unavailable when validation began. We fitted both models and their standardization parameters on the resulting 49,996 examples, preserving the M05 feature contract and its training-only population priors. Both models and all references were scored on the same next 10,000 standard validation examples. The final standard test and random exposures remain reserved.
+
+| Long-view predictor | Average precision ↑ | ROC-AUC ↑ |
+|---|---:|---:|
+| Constant training prevalence | 0.3520 | 0.5000 |
+| Logistic Regression | 0.5248 | 0.6787 |
+
+| Capped watch-ratio predictor | MAE ↓ | RMSE ↓ |
+|---|---:|---:|
+| Training mean | 0.3374 | 0.3789 |
+| Training category mean with global fallback | 0.3263 | 0.3714 |
+| Linear Regression, clipped to [0, 1] | 0.2801 | 0.3401 |
+
+On this slice the classifier ranked long views better than a constant score, and the regressor reduced mean absolute error by 0.0462 compared with the category mean. The validation window covers roughly one day. The broader model comparisons in M10–M11 will test whether the improvements persist. We saved the models and preprocessing together, reproduced two inference cases in a fresh process, then independently recomputed all ten table entries from the saved bundle and the recorded validation time range. [Experiment record](development_baseline.json)

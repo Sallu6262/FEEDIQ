@@ -1,0 +1,59 @@
+{
+  "bundle_id": "2cd60d63be2039d90233ef85598a5161d3497fe0fa6575f4881e961179827bca",
+  "feature_csv_sha256": "2fac5a3805160d01a0c8df4f9ed87f767b9460f678344d8f0966761a1f3ba0e4",
+  "git_revision": "09a17adf9e32f4fc17d360f19b66da4649440fb4",
+  "model_bytes": 4892,
+  "model_sha256": "922d14f884751f0df8123c767a55da3e3f9976784a3fa6611c606184323a3475",
+  "purpose": "M06 development",
+  "requested_limits": {
+    "train": 50000,
+    "validation": 10000
+  },
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "python": "3.12.14",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "sample": {
+    "train": {
+      "first_ms": 1650635822797,
+      "last_ms": 1650950988547,
+      "rows": 49996
+    },
+    "validation": {
+      "first_ms": 1650950992758,
+      "last_ms": 1651035480376,
+      "rows": 10000
+    }
+  },
+  "seed": 351,
+  "test_start_ms": 1651325438166,
+  "train_and_reload_seconds": 22.14,
+  "training_labels_unavailable_at_cutoff": 4,
+  "validation_metrics": {
+    "linear_regression": {
+      "mae": 0.2801269765804216,
+      "rmse": 0.3401095417039112
+    },
+    "logistic_regression": {
+      "average_precision": 0.5248489408193686,
+      "roc_auc": 0.6786691130050504
+    },
+    "training_category_mean_reference": {
+      "mae": 0.3263149127512187,
+      "rmse": 0.3714476844130993
+    },
+    "training_mean_reference": {
+      "mae": 0.33735105031562984,
+      "rmse": 0.3788845943360781
+    },
+    "training_prevalence_reference": {
+      "average_precision": 0.352,
+      "roc_auc": 0.5
+    }
+  },
+  "validation_start_ms": 1650950992758,
+  "verified_reload_cases": 2
+}

@@ -48,3 +48,13 @@ uv run --locked python -m feediq.replay
 Run after M03 with both raw inputs at the repository root. The command checks input fingerprints, writes `data/derived/interaction_features.csv` (366 MB on the supplied data) and prints the [feature contract](reports/feature_contract.json). Keep space for a temporary copy when rebuilding. The table contains provenance and targets alongside the compact predictors.
 
 For training, read the desired partition and pass each CSV record through `schema.encode(FeatureRow.from_record(record))`. For serving, pass candidate catalogue metadata, viewer history and the frozen population history to `features`, then use the same `schema.encode`. Load the schema with `FeatureSchema(**contract["schema"])` and the population history with `History.from_record(contract["population_at_training_cutoff"])`. A new viewer starts with `History()`. The encoded column list defines the exact model inputs.
+
+## Train and verify the first model bundle
+
+```sh
+uv run --locked python -m feediq.train
+```
+
+Run from the repository root after rebuilding M03 and M05. Training uses the latest 50,000 standard training exposures and the first 10,000 standard validation exposures, preserves boundary timestamp groups, and excludes training feedback unavailable at the cutoff. Adjust these development budgets with `--train-limit` and `--validation-limit`.
+
+The command fits both models, saves their trained scalers, reference values, schema, priors, code revision, fingerprints and validation metrics, and launches a new process to check two predictions. The last line gives the immutable directory under `artifacts/models/`. To verify it again, run `uv run --locked python -m feediq.bundle DIRECTORY` with that printed path. M07 can load it once with `load_bundle(directory)` and call `predict(rows)` with M05 feature rows. The loader checks the runtime versions and hashes before reading the trusted local pickle. Versioned model binaries remain local. [Recorded development run](reports/development_baseline.json)

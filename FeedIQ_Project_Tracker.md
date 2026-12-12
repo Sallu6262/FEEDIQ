@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M05 feature contract**
+**Last updated · 12 December 2026, M06 development bundle**
 
-**Next implementation · M06, train the reference predictors and first approved fitted model on a bounded chronological training sample, then reload the versioned bundle in a fresh process.**
+**Next implementation · M07, serve the verified M06 bundle through FastAPI with numeric/categorical JSON and CSV batch inference, readiness and model version.**
 
-**Progress · Core 5/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 6/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -35,7 +35,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M03 | Eligibility and labels | Verified | Six tests passed locally. Verified input hashes, derived fingerprint, watch ratios and row reconciliation across all 2,153,679 retained rows. [Engagement audit](reports/engagement_audit.json) and [working final report](reports/final_report.md). |
 | M04 | Evaluation splits | Verified | [Frozen manifest](reports/evaluation_splits.json). Eight local tests passed. Independently reconciled every source count against M03 and both cutoffs against their rank in standard traffic. |
 | M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
-| M06 | Reproducible baseline bundle | Queued | — |
+| M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
 | M07 | FastAPI prediction and CSV | Queued | — |
 | M08 | Container and deployment preflight | Queued | — |
 | M09 | Initial GitHub CI | Queued | — |
@@ -83,3 +83,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M04.** Ran `uv run --locked python -m feediq.splits` and froze the two standard cutoffs with the M03 input hash. Standard train/validation/test have 870,423/51,202/102,403 rows. Reserve all random exposures. Final forward random evaluation has 757,196 rows. See the [evaluation design](reports/final_report.md#evaluation-design) for dates, prevalence and cold slices. For M05, use these frozen cutoffs, fit preprocessing on standard training only, and give every equal-time interaction the same prior history for its viewer. Validate offline/serving parity on dated fixtures before fitting the first M06 bundle.
 
 **12 Dec · M05.** Ran `uv run --locked python -m feediq.replay`. The local `data/derived/interaction_features.csv` contains chronological compact rows. Use the [README training and serving instructions](README.md#rebuild-model-inputs) to obtain the same 47 numeric predictors in either path. Only the training partition contributes population priors. Feedback availability uses exposure time plus played milliseconds. Treat the initial smoothing weight of five as provisional. M06 should use the train and validation partitions, record sample boundaries, bundle the shared schema and priors, and keep final test and random outcomes reserved.
+
+**12 Dec · M06.** Trained Logistic Regression and Linear Regression on 49,996 recent training records. Measured results on 10,000 standard validation events. The development bundle is at `artifacts/models/2cd60d63be2039d90233ef85598a5161d3497fe0fa6575f4881e961179827bca` on the original machine. A fresh checkout can regenerate a bundle with the [training instructions](README.md#train-and-verify-the-first-model-bundle). For M07, use `feediq.bundle.load_bundle` and its shared schema and priors. Assert JSON and CSV predictions agree with the offline bundle, including capped seconds for known duration and a null seconds estimate for missing duration.
