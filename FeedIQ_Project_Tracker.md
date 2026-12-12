@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M22 dashboard verified**
+**Last updated · 12 December 2026, M16 notifications verified**
 
-**Next implementation · M16 email delivery, then M19 deployment access and approved cost. M21 needs playable clips.**
+**Next implementation · M21, verify the supplied demo catalogue and local playback.**
 
-**Progress · Core 16/20 verified locally. Optional frontend 1/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 17/20 verified locally. Optional frontend 1/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -45,7 +45,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M13 | Content and neighbour ranking | Verified | [Ranking metrics](reports/ranking.json). Content led the four baselines on long-view NDCG@3 (0.46977). |
 | M14 | Hybrid comparison and ranking policy | Verified | [Hybrid comparison](reports/hybrid.json). Cluster-neighbour hybrid won graded NDCG@3 (0.70438). Queue reset and new-item tests passed. |
 | M15 | Automated ML release gates | Verified | [Candidate outcome](reports/release_candidate.json) and [frozen limits](reports/gate_limits.json). Schema, shift, degraded predictions and warning fixtures exercised. |
-| M16 | Prefect training, retries and alerts | Active | Real Prefect run recovered on read attempt 2 and saved a passing candidate. Email selected; real delivery pending sender configuration. |
+| M16 | Prefect training, retries and alerts | Verified | Permanent failure and recovered success emails verified in the recipient inbox on 12 Dec. See rehearsal evidence below. |
 | M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
 | M19 | Training trigger and deployed release | Queued | — |
@@ -115,3 +115,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M18.** Actual DB/API replay used 15 sampled training-video metadata records and a historical viewer with six prior events. Fourteen local in-process HTTP timings measured 94.96 ms median and 199.67 ms p95. Peak integration-process working set was 409.10 MiB, including fixture setup and test client. The replay used the independently retrained M16 candidate 86a9ebd1. CI exercises the same paths using a generated bundle. Remaining external checks are the real email inbox, target deployment and playable clips.
 
 **12 Dec · M21/M22.** The React dashboard uses real API snapshots. Built the production site and checked new/historical switching in Chromium. Preview with the [dashboard instructions](README.md#preview-the-dashboard). The session API [passed hosted CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48966443190). Of 870,419 standard feedback records available at the training cutoff, 276,443 meet KuaiRand's short-play rule, 155,151 reach duration and 155,130 exceed it. Historical observations do not identify intentional swipes or exact replay counts. Next external steps: configure the SMTP sender, supply licensed clips and agree on the Fly budget and account before M19. The [rollout guide](README.md#instructor-demo-rollout) lists the account-side steps.
+
+**M20 report preparation.** Verified successful [dashboard CI for 566e26e](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322). Added architecture, methodology and Prefect diagrams to the working report with CI, database restart and browser evidence. Final evaluation remains reserved until the release recipe is frozen. Next external check is M16 success and failure email delivery after private SMTP setup and authorization.
+
+**12 Dec · M16 inbox evidence.** Prefect run `emerald-muskrat` took the permanent-input failure path. Run `cordial-penguin` recovered on ingestion attempt two, passed the gates (AP 0.52485, MAE 0.27080), and verified candidate `2942bebe28a28d4e183804a63e3566afc74e11e098526a91fa5a81b2044c8f6b`. SMTP accepted both alerts. A read-only inbox check matched the failure and candidate-specific success messages at 18:53:00 and 18:54:10 PKT. The workflow now loads private SMTP settings directly to support a space-grouped app password.

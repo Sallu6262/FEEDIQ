@@ -85,6 +85,17 @@ def save(models, contract, result, limits, sizes):
     return directory.name
 
 
+def configure_email(path=Path(".env.alerts")):
+    keys = {"FEEDIQ_SMTP_HOST", "FEEDIQ_SMTP_USER", "FEEDIQ_SMTP_PASSWORD", "FEEDIQ_ALERT_TO"}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() in keys:
+                os.environ.setdefault(name.strip(), value.strip().strip("\"'"))
+    if any(not os.getenv(key) for key in keys):
+        raise ValueError("Missing required private SMTP settings")
+
+
 def deliver(message):
     msg = EmailMessage()
     sender = os.environ["FEEDIQ_SMTP_USER"]
@@ -95,7 +106,10 @@ def deliver(message):
     with smtplib.SMTP(os.environ["FEEDIQ_SMTP_HOST"], 587, timeout=20) as smtp:
         smtp.starttls(context=ssl.create_default_context())
         smtp.login(sender, os.environ["FEEDIQ_SMTP_PASSWORD"])
-        smtp.send_message(msg)
+        refused = smtp.send_message(msg)
+        if refused:
+            raise RuntimeError("SMTP server refused one or more alert recipients")
+        print("SMTP accepted: " + msg["Subject"], flush=True)
 
 
 @flow(name="FeedIQ supervised training", persist_result=False)
@@ -122,4 +136,6 @@ if __name__ == "__main__":
     parser.add_argument("--fault", choices=["none", "transient", "permanent"], default="none")
     parser.add_argument("--notify", action="store_true")
     args = parser.parse_args()
+    if args.notify:
+        configure_email()
     print(json.dumps(training_flow(**vars(args))))

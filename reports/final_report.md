@@ -1,6 +1,44 @@
 # FeedIQ · CS351 project report
 
-**Working report · Development models and bundle reload verified through M06**
+**Working report · Development experiments, local session replay and dashboard verified. Public deployment and final held-out evaluation pending.**
+
+## Problem and system architecture
+
+FeedIQ ranks short videos for a new or returning viewer in the Entertainment & Media domain. Before playback, it estimates the fraction of a clip the viewer will watch and the probability of a long view. As the viewer interacts, observed engagement updates the profile used to rank upcoming clips. The current clip stays in place until the viewer advances.
+
+```mermaid
+flowchart LR
+    D["Private KuaiRand logs and taxonomy"] --> F["Offline replay and feature schema"]
+    F --> T["Training and validation"]
+    T --> B["Versioned supervised bundle"]
+    T --> R["Segment model and ranking configuration"]
+    B --> A["FastAPI inference and sessions"]
+    R --> A
+    U["React dashboard"] -->|Session requests| A
+    A -->|Predictions, observations and queue| U
+    A <-->|Session state and event transactions| P[("PostgreSQL")]
+    G["GitHub Actions"] -->|Build and HTTP smoke test| I["Serving image"]
+    I -->|Publish on successful main run| C["GitHub Container Registry"]
+```
+
+The tested runtime uses a local PostgreSQL instance or an isolated CI database. The intended instructor-facing deployment places the API on Fly.io, PostgreSQL on Supabase and the dashboard on Netlify. Remote rollout and rollback evidence will come from M19. [Repository and reproduction commands](../README.md)
+
+## Experimental methodology
+
+```mermaid
+flowchart TD
+    A["Audit input fingerprints and joins"] --> B["Apply eligibility rules and remove within-file exact duplicates"]
+    B --> C["Freeze chronological standard splits and reserve random exposures"]
+    C --> D["Replay available feedback and build pre-playback features"]
+    D --> E["Fit approved classifiers and regressors on standard training rows"]
+    D --> F["Fit viewer segments using available training history"]
+    E --> G["Compare supervised metrics on standard validation"]
+    F --> H["Compare content and neighbour ranking on observed candidate groups"]
+    G --> J["Evaluate hybrid recipes on the same validation groups"]
+    H --> J
+    J --> K["Freeze development recipe and check release thresholds"]
+    K --> L["Final standard-test and random-exposure evaluation pending"]
+```
 
 ## Data preparation
 
@@ -93,3 +131,35 @@ All M14 recipes used identical M13 groups with features rebuilt from the trainin
 ## ML release checks
 
 The release check uses schema and range assertions, a statistical effect size and supervised validation thresholds, with executable regression tests as the course's equivalent ML testing framework. It blocks invalid schemas and labels. Maximum total variation across category and duration-missing distributions measured 0.0482 between the development partitions; 0.075 warns and 0.15 blocks. The validation AP floor of 0.438 and MAE ceiling of 0.299 retain roughly half the observed improvement over the prevalence and category-mean references. Freeze these thresholds for subsequent comparisons. The first selected candidate passed on the same validation data used to set the thresholds. CI checks the compact evidence and controlled failure fixtures, while full-data evaluation and bundle saving run where the private inputs reside. [Candidate evidence](release_candidate.json)
+
+## Prefect orchestration and recovery
+
+The flow reads the fingerprint-checked M03 and M05 outputs, rebuilds the bounded development sample and trains the selected logistic classifier and forest regressor. An ordinary run and a rehearsal use the same task sequence.
+
+```mermaid
+flowchart TD
+    A["Ingest and verify inputs"] --> B["Validate rows and encode the feature matrix"]
+    A -->|Transient read error| R["Retry up to twice"]
+    R --> A
+    B --> C["Train both estimators"]
+    C --> D["Check schema, distribution shift and validation metrics"]
+    D -->|Pass or warning| E["Save a versioned candidate and verify reload"]
+    A -->|Permanent input error| X["Fail the run"]
+    D -->|Block| X
+    E -.-> S["Success email when configured"]
+    X -.-> N["Failure email when configured"]
+```
+
+In the transient rehearsal, Prefect retried the failed read after one second, ingested the data on attempt two and saved a candidate with validation AP 0.52485 and MAE 0.27080. In the permanent-error rehearsal, ingestion failed before training or saving. A subsequent rehearsal on 12 December delivered both alerts to the configured inbox. The permanent failure arrived at 18:53:00 PKT and the recovered training success at 18:54:10 PKT. A read-only inbox search verified the failure reason and the successful candidate identifier. [Workflow](../feediq/workflow.py) and [rehearsal evidence](../FeedIQ_Project_Tracker.md)
+
+## Container and delivery evidence
+
+The Docker build installs locked production dependencies, copies the serving code and runs Uvicorn as a non-root user. The host supplies a trusted model directory at runtime. In the M08 hosted preflight the image measured **332,892,561 bytes**. Starting with that image already present, the runner reached HTTP readiness in **3.211 seconds** and matched an HTTP prediction to its offline reference. This measurement excludes image download and does not measure the later dashboard image or public-host cold start. [Container preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439)
+
+CI checks syntax, tests the API against fixtures and PostgreSQL, verifies recorded ML metrics, builds the frontend and starts a fresh API container for an HTTP prediction. A successful main-branch run publishes the image. On the same M09 commit, an injected failing test caused GitHub to skip the build, smoke test and publication. The later dashboard commit passed the combined workflow. A deployment-speed comparison still requires comparable manual and automated releases on the selected host. [Passing gate](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006), [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) and [dashboard CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322)
+
+## Live session evidence
+
+PostgreSQL serializes writes per session. Concurrent delivery of the same event advanced the revision once. A stale sequence returned HTTP 409, like toggles reconciled with observation totals, and two committed event rows survived a database restart. The real-data API replay used 15 candidate metadata records, a historical viewer with six prior observations and a new viewer. Fourteen local requests in the integration process measured 94.96 ms median and 199.67 ms p95. Peak working set was 409.10 MiB including test setup and client. A production capacity estimate needs measurements on the deployed service. [Session replay](../tests/test_sessions.py) and [persistence checks](../tests/test_store.py)
+
+In Chromium, one submitted observation changed the dashboard to one like and one completion out of one impression. Switching profiles displayed six historical impressions and zero live impressions. This verifies the path from a submitted event to a rendered snapshot. Measuring active playback, pauses and background time in the player still requires the demo clips. [Dashboard and playback handoff](../FeedIQ_Project_Tracker.md)

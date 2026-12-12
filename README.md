@@ -148,7 +148,7 @@ ordinary run. Prefect starts a temporary local server by default. Point
 For real email delivery, configure the sender's STARTTLS host (port 587),
 login address, SMTP app password and recipient in a private `.env.alerts` file
 using `FEEDIQ_SMTP_HOST`, `FEEDIQ_SMTP_USER`, `FEEDIQ_SMTP_PASSWORD` and
-`FEEDIQ_ALERT_TO`. Use `uv run --env-file .env.alerts --locked --group orchestration python -m feediq.workflow --notify`.
+`FEEDIQ_ALERT_TO`. Use `uv run --locked --group orchestration python -m feediq.workflow --notify`.
 Add `--fault permanent` to test failure email. Keep the sender credential local.
 
 ## Persistent demo data
