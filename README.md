@@ -115,8 +115,12 @@ The container runs as UID 65532. Grant it read access to the mounted manifest an
 model and traversal access to the mounted directory. Use the health and prediction
 commands above against port 8000.
 
-Run the **Container preflight** workflow on main to build on hosted Ubuntu, mount
-a temporary trained test bundle and compare an HTTP prediction to its offline
+**FeedIQ checks** runs on pull requests and pushes to main. It checks Python syntax, runs the unit, API and fixture validation suite, builds on hosted Ubuntu, mounts
+a temporary trained test bundle and compares an HTTP prediction to its offline
 reference. The job summary records image bytes and elapsed time from container
 launch to the first successful readiness probe. After the smoke test succeeds,
-the workflow pushes the image to `ghcr.io/sallu6262/feediq:sha-<full-commit>`.
+the main-branch workflow pushes the image to `ghcr.io/sallu6262/feediq:sha-<full-commit>`.
+
+To verify the publication gate, manually dispatch **FeedIQ checks** on main with
+`rehearse_failure` enabled. The runner creates one intentionally failing test in
+its temporary checkout. The build, HTTP smoke test and publication steps must skip.

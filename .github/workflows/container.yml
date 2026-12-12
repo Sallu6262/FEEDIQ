@@ -1,16 +1,17 @@
 name: Container preflight
-on: workflow_dispatch
-
-permissions:
-  contents: read
+on:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+      rehearse_failure:
+        type: boolean
+        default: false
 
 jobs:
   container:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      packages: write
     env:
       IMAGE: ghcr.io/sallu6262/feediq:sha-${{ github.sha }}
     steps:
@@ -21,7 +22,20 @@ jobs:
         with:
           version: "0.12.15"
       - run: uv sync --locked
-      - run: uv run --locked python -m unittest discover -s tests -v
+      - name: Check Python syntax
+        run: uv run --locked python -m compileall -q feediq tests
+      - name: Prepare requested gate rehearsal
+        if: inputs.rehearse_failure
+        run: |
+          cat > tests/test_gate_rehearsal.py <<'PY'
+          import unittest
+
+          class PublicationGate(unittest.TestCase):
+              def test_requested_failure(self):
+                  self.fail("Requested M09 publication gate rehearsal")
+          PY
+      - name: Run unit, API and fixture data checks
+        run: uv run --locked python -m unittest discover -s tests -v
       - name: Build serving image
         run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$IMAGE" .
       - name: Verify a clean container over HTTP
@@ -52,6 +66,7 @@ jobs:
           size=$(docker image inspect "$IMAGE" --format '{{.Size}}')
           echo "Image size: $size bytes. Container launch to HTTP readiness: $elapsed ms." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish verified preflight image
+        if: inputs.publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
