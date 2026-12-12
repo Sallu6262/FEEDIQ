@@ -1,8 +1,8 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M07 prediction API**
+**Last updated · 12 December 2026, M08 container preflight**
 
-**Next implementation · M08, build the serving Dockerfile on hosted Ubuntu, mount a trusted bundle, and smoke-test readiness and prediction from a clean start.**
+**Next implementation · M09, run container checks automatically and demonstrate that a failing test blocks publication. The student deferred the M08 deployment destination.**
 
 **Progress · Core 7/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
@@ -37,7 +37,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
 | M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
 | M07 | FastAPI prediction and CSV | Verified | All 18 local tests passed, including parity with the recorded M06 bundle to 12 decimal places, missing duration, startup load count, validation, upload limits and HTTP 503. |
-| M08 | Container and deployment preflight | Active | Container workflow ready for hosted verification. All 18 local tests passed. Deployment destination awaits student decision. |
+| M08 | Container and deployment preflight | Active | [Hosted preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439) passed. Image and registry verified. Destination rollout and remote health check deferred by student. |
 | M09 | Initial GitHub CI | Queued | — |
 | M10 | Long-view classification | Queued | — |
 | M11 | Watch-ratio regression | Queued | — |
@@ -87,3 +87,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M06.** Trained Logistic Regression and Linear Regression on 49,996 recent training records. Measured results on 10,000 standard validation events. The development bundle is at `artifacts/models/2cd60d63be2039d90233ef85598a5161d3497fe0fa6575f4881e961179827bca` on the original machine. A fresh checkout can regenerate a bundle with the [training instructions](README.md#train-and-verify-the-first-model-bundle). For M07, use `feediq.bundle.load_bundle` and its shared schema and priors. Assert JSON and CSV predictions agree with the offline bundle, including capped seconds for known duration and a null seconds estimate for missing duration.
 
 **12 Dec · M07.** Ran `uv run --cache-dir .uv-cache --locked python -m unittest discover -s tests -v` on the original machine. All 18 passed. The FastAPI JSON and multipart routes matched offline M06 inference for a known duration, an unseen category with omitted duration and an unknown category. Both missing-duration predictions returned null seconds. CI builds a small fixture bundle for the same parity checks. See the [API commands and input examples](README.md#serve-the-development-bundle). Next, implement M08's Dockerfile and clean-start smoke test on GitHub-hosted Ubuntu 24.04. Measure image size and cold start, then confirm deployment destination, access and cost with the student before provisioning.
+
+**12 Dec · M08.** All 18 local tests passed. The [hosted Ubuntu container preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439) built commit `f3b15c2`, mounted a fixture bundle read-only and checked an HTTP prediction against the offline reference. The image measured 332,892,561 bytes and reached HTTP readiness in 3,211 ms with the image already present. GHCR published `ghcr.io/sallu6262/feediq@sha256:a18e689480f16bbdee6220471917b22be4d42e80f4f239acccf92d77a6a777a0`. Student deferred host selection and provisioning. The course statement requires an automated deployment pipeline and leaves the provider and public URL unspecified. M09 can proceed using the verified container and registry. Before M19, agree on the destination, access and spending limit, then deploy a trusted bundle and check its health and prediction endpoints there.
