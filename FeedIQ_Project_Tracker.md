@@ -37,7 +37,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
 | M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
 | M07 | FastAPI prediction and CSV | Verified | All 18 local tests passed, including parity with the recorded M06 bundle to 12 decimal places, missing duration, startup load count, validation, upload limits and HTTP 503. |
-| M08 | Container and deployment preflight | Queued | — |
+| M08 | Container and deployment preflight | Active | Container workflow ready for hosted verification. All 18 local tests passed. Deployment destination awaits student decision. |
 | M09 | Initial GitHub CI | Queued | — |
 | M10 | Long-view classification | Queued | — |
 | M11 | Watch-ratio regression | Queued | — |

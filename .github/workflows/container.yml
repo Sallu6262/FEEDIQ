@@ -1,0 +1,59 @@
+name: Container preflight
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  container:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/sallu6262/feediq:sha-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.15"
+      - run: uv sync --locked
+      - run: uv run --locked python -m unittest discover -s tests -v
+      - name: Build serving image
+        run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$IMAGE" .
+      - name: Verify a clean container over HTTP
+        run: |
+          bundle=$(PYTHONPATH=tests uv run --locked python -c 'from pathlib import Path; from test_api import make_fixture_bundle; print(make_fixture_bundle(Path("artifacts/fixture")).resolve())')
+          version=$(basename "$bundle")
+          start=$(date +%s%3N)
+          docker run -d --name feediq -p 127.0.0.1:8000:8000 \
+            --mount "type=bind,src=$bundle,dst=/models/$version,readonly" \
+            -e "FEEDIQ_MODEL_DIR=/models/$version" "$IMAGE"
+          trap 'docker logs feediq; docker rm -f feediq' EXIT
+          curl -fsS --retry 40 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:8000/health -o health.json
+          elapsed=$(( $(date +%s%3N) - start ))
+          jq -e --arg version "$version" '.ready and .model_version == $version' health.json
+          curl -fsS -H 'Content-Type: application/json' -d '{"category":1,"duration_ms":15000}' \
+            http://127.0.0.1:8000/predict -o prediction.json
+          python - "$bundle" <<'PY'
+          import json, math, sys
+          from pathlib import Path
+          bundle = Path(sys.argv[1])
+          expected = json.loads((bundle / "manifest.json").read_text())["reload_cases"][0]["expected"]
+          prediction = json.loads(Path("prediction.json").read_text())
+          assert prediction.pop("model_version") == bundle.name
+          for field, value in expected.items():
+              assert math.isclose(prediction[field], value, abs_tol=1e-12, rel_tol=1e-12), field
+          print(prediction)
+          PY
+          size=$(docker image inspect "$IMAGE" --format '{{.Size}}')
+          echo "Image size: $size bytes. Container launch to HTTP readiness: $elapsed ms." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish verified preflight image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"

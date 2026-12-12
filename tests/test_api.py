@@ -14,20 +14,25 @@ from feediq.train import fit
 from test_bundle import record
 
 
+def make_fixture_bundle(root):
+    schema = FeatureSchema((1,), 8.0)
+    population = History()
+    population.observe(Candidate(1, 10000), 0.8, 1)
+    contract = dict(schema=asdict(schema), encoded_columns=list(schema.columns),
+                    population_at_training_cutoff=asdict(population))
+    samples = {"train": [record(i, i, "train", i % 2) for i in range(1, 15)],
+               "validation": [record(i, i, "validation", i % 2) for i in range(15, 20)]}
+    models, details = fit(samples, contract)
+    return save_bundle(root, models, {**contract, **details})
+
+
+
 class ServingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        schema = FeatureSchema((1,), 8.0)
-        population = History()
-        population.observe(Candidate(1, 10000), 0.8, 1)
-        contract = dict(schema=asdict(schema), encoded_columns=list(schema.columns),
-                        population_at_training_cutoff=asdict(population))
-        samples = {"train": [record(i, i, "train", i % 2) for i in range(1, 15)],
-                   "validation": [record(i, i, "validation", i % 2) for i in range(15, 20)]}
-        models, details = fit(samples, contract)
-        cls.directory = save_bundle(Path(tmp.name), models, {**contract, **details})
+        cls.directory = make_fixture_bundle(Path(tmp.name))
 
     def check_parity(self, directory):
         model = load_bundle(directory)

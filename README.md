@@ -96,3 +96,27 @@ in input order, with one model version for the whole response. Malformed candida
 or columns return HTTP 422. The API returns 413 above 1,000 rows or 1 MiB per POST
 (including multipart framing), and 503 when the bundle is unavailable. Request
 logs include the endpoint, status, elapsed milliseconds and loaded model version.
+
+## Run the serving container
+
+Build from the repository root. The build context includes the serving code,
+locked dependencies and the compact baseline report. Mount the trusted model
+directory read-only at runtime. For example, on a Docker host with a POSIX shell:
+
+```sh
+docker build -t feediq-api .
+version=2cd60d63be2039d90233ef85598a5161d3497fe0fa6575f4881e961179827bca
+docker run --rm -p 127.0.0.1:8000:8000 \
+  --mount "type=bind,src=$PWD/artifacts/models/$version,dst=/models/$version,readonly" \
+  -e "FEEDIQ_MODEL_DIR=/models/$version" feediq-api
+```
+
+The container runs as UID 65532. Grant it read access to the mounted manifest and
+model and traversal access to the mounted directory. Use the health and prediction
+commands above against port 8000.
+
+Run the **Container preflight** workflow on main to build on hosted Ubuntu, mount
+a temporary trained test bundle and compare an HTTP prediction to its offline
+reference. The job summary records image bytes and elapsed time from container
+launch to the first successful readiness probe. After the smoke test succeeds,
+the workflow pushes the image to `ghcr.io/sallu6262/feediq:sha-<full-commit>`.
