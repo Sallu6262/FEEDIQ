@@ -1,0 +1,45 @@
+{
+  "k": 3,
+  "minimum_distinct_videos": 5,
+  "relevance": "supplied long_view on first validation exposure",
+  "candidates": 24687,
+  "duration_means": {
+    "medium": 0.46033612608359104,
+    "long": 0.25348071740324424,
+    "short": 0.6119207827042724
+  },
+  "results": {
+    "population": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.4646467815380243,
+      "recall": 0.4445365053122113,
+      "coverage": 0.6020802377414561,
+      "category_diversity": 0.8578690735553479
+    },
+    "content": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.46976571711353243,
+      "recall": 0.4501980474871496,
+      "coverage": 0.6484398216939079,
+      "category_diversity": 0.8430335097001763
+    },
+    "neighbours": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.4679840965936889,
+      "recall": 0.44617680020920425,
+      "coverage": 0.6350668647845468,
+      "category_diversity": 0.8461458657537089
+    },
+    "cluster_neighbours": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.46779954268234075,
+      "recall": 0.44584146694483406,
+      "coverage": 0.6356612184249628,
+      "category_diversity": 0.8460421205519244
+    }
+  }
+}
