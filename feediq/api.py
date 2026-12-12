@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from feediq.bundle import load_bundle
 from feediq.features import Candidate, History, features
+from feediq.sessions import load_ranking, router
 
 REFERENCE = Path("reports/development_baseline.json")
 MAX_BYTES = 1024 * 1024
@@ -96,14 +97,27 @@ def create_app(directory=None):
                 path = Path("artifacts/models") / json.loads(REFERENCE.read_text())["bundle_id"]
             path = Path(path)
             app.state.bundle = load_bundle(path)
+            # Fix tree accumulation order for repeatable queue snapshots.
+            for estimator in (app.state.bundle.classifier, app.state.bundle.regressor):
+                if "n_jobs" in estimator.get_params(deep=False):
+                    estimator.set_params(n_jobs=1)
             app.state.version = path.name
         except (OSError, ValueError, KeyError) as exc:
             logger.error(json.dumps({"event": "bundle_unavailable", "error_type": type(exc).__name__}))
+        app.state.ranking = None
+        ranking_dir = os.getenv("FEEDIQ_RANKING_DIR")
+        if ranking_dir and app.state.bundle:
+            try:
+                app.state.ranking = load_ranking(ranking_dir)
+            except (ValueError, OSError, KeyError) as exc:
+                logger.error(json.dumps({"event": "ranking_unavailable", "error_type": type(exc).__name__}))
         yield
+        app.state.ranking = None
         app.state.bundle = None
         app.state.version = None
 
     app = FastAPI(title="FeedIQ", lifespan=lifespan)
+    app.include_router(router)
     app.add_middleware(RequestLimit)
 
     @app.middleware("http")

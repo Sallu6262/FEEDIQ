@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M17 persistent sessions**
+**Last updated · 12 December 2026, M18 session API and PostgreSQL replay**
 
-**Next implementation · M18, connect persistent sessions to the selected hybrid and verify feed/dashboard refreshes. M16 still needs real email delivery.**
+**Next implementation · M16 email delivery, then M19 deployment access and approved cost. M21 needs playable clips.**
 
-**Progress · Core 15/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 16/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -47,7 +47,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M15 | Automated ML release gates | Verified | [Candidate outcome](reports/release_candidate.json) and [frozen limits](reports/gate_limits.json). Schema, shift, degraded predictions and warning fixtures exercised. |
 | M16 | Prefect training, retries and alerts | Active | Real Prefect run recovered on read attempt 2 and saved a passing candidate. Email selected; real delivery pending sender configuration. |
 | M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
-| M18 | Live feed and dashboard API | Queued | — |
+| M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
 | M19 | Training trigger and deployed release | Queued | — |
 | M20 | Final evaluation and submission | Queued | — |
 | M21 | Frontend session and playable catalogue | Queued | Optional |
@@ -111,3 +111,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **M16 rehearsal evidence.** Prefect flow `camouflaged-flounder` recovered on ingestion attempt two, passed the gates (AP 0.52485, MAE 0.27080) and verified candidate `86a9ebd197edb68af6c18f5969d6412aeffda2248cc581330d2ce9b575d07fae`. Flow `sincere-tamarin` failed on the injected permanent input error before training or saving. Run the two notification checks after the student supplies SMTP settings. Continue independently with M17.
 
 **12 Dec · M17.** Seeded one real cutoff-safe profile per M12 segment in an isolated local PostgreSQL instance. Ran `python -m unittest discover -s tests -p test_store.py -v` with FEEDIQ_TEST_DATABASE_URL. CI provides PostgreSQL for these tests. Core count excludes M08 and M16.
+
+**12 Dec · M18.** Actual DB/API replay used 15 sampled training-video metadata records and a historical viewer with six prior events. Fourteen local in-process HTTP timings measured 94.96 ms median and 199.67 ms p95. Peak integration-process working set was 409.10 MiB, including fixture setup and test client. The replay used the independently retrained M16 candidate 86a9ebd1. CI exercises the same paths using a generated bundle. Remaining external checks are the real email inbox, target deployment and playable clips.

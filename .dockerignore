@@ -4,11 +4,10 @@
 !pyproject.toml
 !feediq/
 feediq/**
-!feediq/__init__.py
-!feediq/api.py
-!feediq/audit.py
-!feediq/bundle.py
-!feediq/features.py
+!feediq/*.py
+!migrations/
+migrations/**
+!migrations/001_sessions.sql
 !reports/
 reports/**
 !reports/development_baseline.json

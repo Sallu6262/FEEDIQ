@@ -160,3 +160,25 @@ array with distinct demo IDs, numeric category, positive duration in millisecond
 and optional media URL. Keep private deployment values outside Git. The schema
 lives in the private `feediq` namespace. Use `FEEDIQ_TEST_DATABASE_URL` only
 for a disposable database when running integration tests.
+
+## Run the live session API
+
+After the experiments and database seeding, run `uv run --locked python -m feediq.sessions`
+to prepare the trusted ranking configuration under `artifacts/experiments`.
+Set `FEEDIQ_RANKING_DIR` to that directory, `FEEDIQ_MODEL_DIR` to the gated
+candidate directory, and `FEEDIQ_DATABASE_URL` to the private database. Start
+Uvicorn as above. Inside Docker mount the model and ranker directories read-only.
+
+In the interactive API docs at `/docs`, create a session with `POST /sessions`
+and a JSON object containing `interests` (an array of category IDs) and an optional
+seeded `profile_id`. Keep the returned UUID private. The response contains
+the current impression, revision, next items, prediction components, historical
+counts and session totals. Read the same snapshot at `/sessions/{id}/feed` or
+`/sessions/{id}/dashboard`. Patch interests using the last returned revision.
+
+Post cumulative playback to `/sessions/{id}/events` using a new `event_id` UUID,
+the returned `impression`, `sequence` equal to revision plus one, active visible
+`watch_ms`, completed additional `rewatches`, the current `liked` state, and
+`advance` when intentionally moving on. Repeat the same event ID for retries.
+A stale sequence or impression returns HTTP 409. Each response includes the
+refreshed queue and dashboard.

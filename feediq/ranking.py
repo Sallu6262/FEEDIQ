@@ -12,7 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from feediq.audit import fingerprint
 from feediq.features import Candidate, History
-from feediq.segments import ROOT
+from feediq.segments import MIN_HISTORY, ROOT, segment
 
 K = 3
 
@@ -65,23 +65,32 @@ class CategoryRanker:
     def preferences(self, history):
         return np.array([affinity(history.categories.get(c), p) for c, p in zip(self.categories, self.priors)])
 
-    def neighbours(self, user, restricted):
+    def neighbours(self, user, restricted, history=None):
         index = self.indices.get(user)
-        if index is None:
-            return None
-        similarity = self.similarity_vectors @ self.similarity_vectors[index]
-        similarity[index] = -1
+        if history is None:
+            if index is None:
+                return None
+            query = self.similarity_vectors[index]
+            label = self.labels[index]
+        else:
+            if history.total.count < MIN_HISTORY:
+                return None
+            query = normalize([self.preferences(history) - self.priors])[0]
+            label = segment(history, self.fitted)
+        similarity = self.similarity_vectors @ query
+        if index is not None:
+            similarity[index] = -1
         if restricted:
-            similarity[self.labels != self.labels[index]] = -1
+            similarity[self.labels != label] = -1
         best = np.argpartition(similarity, -min(15, len(similarity)))[-15:]
         best = best[similarity[best] > 0]
         return np.average(self.ratings[best], axis=0, weights=similarity[best]) if len(best) else None
 
-    def scores(self, user, candidates, interests=()):
-        history = self.fitted["histories"].get(user, History())
+    def scores(self, user, candidates, interests=(), live_history=None):
+        history = live_history or self.fitted["histories"].get(user, History())
         personal = self.preferences(history)
-        neighbour = self.neighbours(user, False)
-        cluster = self.neighbours(user, True)
+        neighbour = self.neighbours(user, False, live_history)
+        cluster = self.neighbours(user, True, live_history)
         result = defaultdict(list)
         for c in candidates:
             col = self.columns.get(c.category)
