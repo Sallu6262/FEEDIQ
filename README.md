@@ -4,6 +4,29 @@ FeedIQ is a CS351 Entertainment & Media project for personalized short-video ran
 
 [Open the public FeedIQ demo](https://feediq-cs351.vercel.app/). Choose **Start session** and **Hybrid** to watch a clip beside its prediction. Click **Like** and **Next clip** to see the observed totals, revision and ranked queue update. [Model readiness](https://feediq-cs351.vercel.app/api/health)
 
+[Project report](reports/final_report.md) · [Final evaluation](reports/final_evaluation.json) · [Release and rollback evidence](FeedIQ_Project_Tracker.md)
+
+## Four-minute instructor demo
+
+1. **Start with the question.** Can we predict a viewer's engagement before playback? Open Hybrid with a new viewer. Point out the predicted watch fraction, expected seconds and long-view probability. Predictions describe different outcomes.
+2. **Change the evidence.** Like the playing clip. Advance a different clip within two seconds. Compare the live totals and queue scores in the dashboard, then switch back to the feed. Watch time is active playback. A short skip requires advancing before three seconds or the clip duration, whichever is shorter. The profile changes immediately while model weights stay fixed.
+3. **Explain the model.** Show the report's validation comparison, then compare standard and random test exposures. Explain why ranking within recorded exposures cannot prove that viewers would watch more under a new policy.
+4. **Show deployment.** Open readiness and the [release checks](https://github.com/Sallu6262/FEEDIQ/actions/runs/49006335752). Trace GitHub checks, the private Prefect run and Vercel promotion. Show the rollback evidence and the report's retry and email results.
+
+To reproduce a prediction and a fresh session from a clean checkout, run this PowerShell example. It uses the live demo and requires no local data or credentials.
+
+```powershell
+$api = 'https://feediq-cs351.vercel.app/api'
+$health = Invoke-RestMethod "$api/health"
+$prediction = Invoke-RestMethod "$api/predict" -Method Post -ContentType 'application/json' -Body '{"category":17,"duration_ms":8485}'
+$session = Invoke-RestMethod "$api/sessions" -Method Post -ContentType 'application/json' -Body '{"interests":[17]}'
+if (!$health.ready -or $health.model_version -ne $prediction.model_version -or $session.model_version -ne $prediction.model_version) { throw 'Inconsistent release' }
+$prediction
+$session.current | Select-Object title, category_name, duration_ms, capped_watch_ratio
+```
+
+The Pets example predicts about 5.78 capped watch seconds. The session ranks all clips using the selected interest. Its first clip can have a different duration. Keep session IDs private.
+
 ## Run the environment checks
 
 From the repository root, use uv with the pinned Python version and dependency lock.
@@ -29,7 +52,7 @@ Use `--archive PATH` and `--categories PATH` for inputs stored elsewhere. The co
 uv run --locked python -m feediq.clean
 ```
 
-The command writes `data/derived/eligible_interactions.csv` (about 287 MB) and prints the aggregate audit as JSON. It reads the original archive and replaces the derived CSV after successfully processing all three sources. Use `--output-dir PATH` for another destination. The [engagement audit](reports/engagement_audit.json) records counts, hashes and before/after rates by source and duration. See the [working final report](reports/final_report.md) for eligibility, engagement changes and dataset limitations.
+The command writes `data/derived/eligible_interactions.csv` (about 287 MB) and prints the aggregate audit as JSON. It reads the original archive and replaces the derived CSV after successfully processing all three sources. Use `--output-dir PATH` for another destination. The [engagement audit](reports/engagement_audit.json) records counts, hashes and before/after rates by source and duration. See the [final report](reports/final_report.md) for eligibility, engagement changes and dataset limitations.
 
 See the [module plan](FeedIQ_Implementation_Modules.md) for acceptance criteria and the [project tracker](FeedIQ_Project_Tracker.md) for current evidence and the next step.
 
@@ -162,6 +185,16 @@ Run `uv run --locked python -m feediq.MODULE` from the repository root, replacin
 `hybrid` and `gates`. These commands use the local M03/M05 inputs. The JSON
 reports contain aggregate results; fitted objects and viewer histories stay
 under the ignored `artifacts/` directory.
+
+## Reproduce the final evaluation
+
+After the experiments, run `uv run --locked python -m feediq.sessions` to write the ranking configuration. Run ordinary supervised retraining below and use its trusted candidate ID. From the repository root, replace BUNDLE_ID and run
+
+```sh
+uv run --locked python -m feediq.evaluate artifacts/candidates/BUNDLE_ID --output artifacts/evaluation.json
+```
+
+The evaluator checks the replay hash and partition counts, then scores the full standard test and forward random subsets with the frozen models. Compare the aggregate metrics with [the release results](reports/final_evaluation.json). A fresh training run may yield a different bundle ID. Never load a pickle or joblib file from an untrusted source.
 
 ## Rehearse supervised retraining
 

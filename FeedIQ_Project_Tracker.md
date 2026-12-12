@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, public FeedIQ release verified in a signed-out browser**
+**Last updated · 12 December 2026, final evaluation and instructor walkthrough verified**
 
-**Next implementation · M20. Evaluate the frozen 01eea552 release, finish the report and rehearse the demo from a clean checkout.**
+**Next step · Open [FeedIQ](https://feediq-cs351.vercel.app/) on the presentation laptop and rehearse the [four-minute walkthrough](README.md#four-minute-instructor-demo). Student reviews the [report](reports/final_report.md) and submits when ready. Keep the public demo online for the agreed presentation window.**
 
-**Progress · Core 19/20 verified. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 20/20 verified. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -32,7 +32,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 |---|---|---|---|
 | M01 | Environment and Git | Verified | Fresh Python 3.12.14 environment, locked dependencies and two passing smoke tests. Git ignore checks passed. The [hosted Python and Docker run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48872121440) passed on Ubuntu 24.04 for commit `970b9ea`. |
 | M02 | Source and join audit | Verified | [Full source audit](reports/source_audit.json). Repeated full runs matched. Five local tests passed, including missing-column, broken-join and duplicate fixtures. |
-| M03 | Eligibility and labels | Verified | Six tests passed locally. Verified input hashes, derived fingerprint, watch ratios and row reconciliation across all 2,153,679 retained rows. [Engagement audit](reports/engagement_audit.json) and [working final report](reports/final_report.md). |
+| M03 | Eligibility and labels | Verified | Six tests passed locally. Verified input hashes, derived fingerprint, watch ratios and row reconciliation across all 2,153,679 retained rows. [Engagement audit](reports/engagement_audit.json) and [final report](reports/final_report.md). |
 | M04 | Evaluation splits | Verified | [Frozen manifest](reports/evaluation_splits.json). Eight local tests passed. Independently reconciled every source count against M03 and both cutoffs against their rank in standard traffic. |
 | M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
 | M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
@@ -49,7 +49,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
 | M18 | Live feed and dashboard API | Verified | Real M16 candidate, training-cutoff viewer and new viewer checked against PostgreSQL. Dashboard counts, affinities, score composition, stale edits, duplicate events and next-item transition passed. |
 | M19 | Training trigger and deployed release | Verified | [Training dispatch](https://github.com/Sallu6262/FEEDIQ/actions/runs/49006335752) through Prefect to Vercel. [Compose passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/49003760328). Hosted rollback and restoration confirmed by public model IDs. |
-| M20 | Final evaluation and submission | Active | Frozen scope covers the full standard test and forward random subset. Student handles submission. |
+| M20 | Final evaluation and submission | Verified | [Held-out results](reports/final_evaluation.json), [report](reports/final_report.md) and README walkthrough. Clean tracked copy reproduced a public prediction and session. Submission remains with the student. |
 | M21 | Frontend session and playable catalogue | Verified | All 15 supplied MP4s played in Chromium through the local API. Three per category, measured durations reconciled to within 1 ms, expected seconds matched the session predictions. |
 | M22 | Dashboard mode | Verified | Chromium showed 1/1 completion and one like after an actual API event; switching to viewer 0 showed zero live impressions and six historical. No viewport overflow at 390 px. |
 | M23 | Casual video feed | Verified | Chromium autoplay, pause/resume, likes, wheel advance, skip and visibility checks passed on the local catalogue. |
@@ -59,17 +59,17 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 
 | When | Topic | Current direction and decision owner |
 |---|---|---|
-| 12 Dec, requested | Priority | Student prioritizes technical delivery. Dashboard, casual and hybrid UI are later work if time allows. The core API still needs to demonstrate real session updates. |
+| 12 Dec, requested | Priority | Technical delivery first. The dashboard, casual and hybrid modes were also completed and verified. |
 | 12 Dec, confirmed | ML scope | Instructor permits a relevant subset. Student approved the blueprint's classification, regression, K-Means clustering and recommendation algorithms. The module plan names every candidate. Discuss any change first. |
 | 12 Dec, confirmed | Repository | Use Sallu6262/FEEDIQ and push each completed module. The repository was empty, the default branch is main, and the current account has push access. |
-| Before M08 | Execution and deployment | Use GitHub-hosted Ubuntu 24.04 for image builds. Windows and the Ubuntu WSL distribution lack a Docker CLI. Public deployment requirements and hosting remain open. Verify cost and access with the student before committing to a host. |
+| Before M08 | Execution | GitHub-hosted Ubuntu 24.04 builds the images and tests Compose. The laptop lacks Docker. Public hosting decision recorded below. |
 | 12 Dec, confirmed | Schedule | Complete the technical build within one day. The student corrected the course deadline to 15 Dec and will submit when ready. The active plan supersedes the earlier discussion schedule. |
 | 12 Dec, latest decision | Demo hosting | Student approved Vercel Hobby for the frontend and FastAPI. Supabase project FeedIQ hosts PostgreSQL and the 15 public demo clips. The laptop demo remains available independently. |
 | 12 Dec, confirmed | Exact duplicates | Apply full-row equality within each individual file. Preserve distinct repeats and original data. Record sensitivity and the missing-impression-ID limitation in the report. |
 | M04–M05 | Data decisions | Establish chronological cutoffs and candidate-duration availability. Keep unknown categories identifiable. |
-| Before M16 | Alerts | Student selects an available Discord/email/Slack destination for actual success/failure tests. Record configuration names and delivery evidence. Keep secret values outside this file. |
-| Before M17 | Persistence and telemetry | Blueprint favors Supabase/PostgreSQL. Confirm storage destination and definitions for active playback, skip, completion, rewatches and likes before creating the schema. |
-| Before M21 | Demo clips | Confirm available original/licensed clips and categories. Keep demo video IDs distinct from historical IDs. No asset upload is needed for the ML experiments. |
+| 12 Dec, confirmed | Alerts | Email selected. Both Prefect outcomes verified in the inbox. Credentials stay private. |
+| 12 Dec, confirmed | Persistence and telemetry | PostgreSQL stores active visible playback, a skip on advance below min(3 s, duration), completion at duration, completed repeat plays and like toggles. |
+| 12 Dec, supplied | Demo clips | 15 student-supplied videos across five categories with dedicated demo IDs. Public playback via Supabase Storage. |
 
 ## Latest handoff
 
@@ -140,3 +140,5 @@ The [manual Actions request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48
 **12 Dec · M08/M19 public demo.** [FeedIQ](https://feediq-cs351.vercel.app/) serves the staged candidate `2942bebe`. Confirmed both profiles and 15 clips in Supabase using a restricted TLS login. Each Storage object matched the local bytes and supported range requests. The first staged build failed readiness. Managed Python patch differences now require replay parity and exact ML dependency versions. The next staged release passed JSON parity with and without duration, then created a hosted session. A fresh browser played Funny animals at 68.1% predicted watch ratio and advanced to Funny situation with one like at revision 2. Vercel runs the Python function in Seoul. GHCR stores the separately tested Docker image from the same source. The public deployment uses Vercel's Python runtime.
 
 **12 Dec · M19 automated promotion.** [Push checks](https://github.com/Sallu6262/FEEDIQ/actions/runs/49006335551) and owner dispatch 49006335752 passed at `94b20c1`. GHCR digest `sha256:acec14001240df8c2032cb931ffc1ad89c487a05186f3365d6c1f112f34cfff7`. Prefect run `3cf230c9-5a44-4e12-85da-3e5997367720` saved bundle `01eea5528e0a2ecfab15973a86c3262562c904d7cd41073682fa8be5ce429e59`, private archive SHA-256 `434f6022d603e494f0603fdfcbc8892d5f45060691c1716e944b8ba885895793`. Build through checked Vercel promotion took 90.08 s. Public readiness showed 01eea552, then 2942bebe after rollback (8.12 s), then 01eea552 after restoration (7.81 s). All 15 CSV cases and missing duration matched offline within 1e-12. Duplicate delivery, profile history, dashboard parity and server-file isolation passed. Prefect logged a Windows socket reset on temporary server shutdown after promotion. Worker exit code was zero and public checks passed.
+
+**12 Dec · M20 completion.** [M19 evidence CI passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/49006961548). The 01eea552 release scored all 102,403 standard test exposures (AP 0.52131, MAE 0.27881) and 757,196 forward random exposures (AP 0.16285, MAE 0.27453). Watch NDCG@3 was 0.68585 and 0.61449. Reported cold-start limitations, coverage trade-offs and deployment timing. The equivalent step-by-step deployment took 81.27 s with the same model. A signed-out 1366 × 768 browser played Funny animals, liked and advanced to Funny situation. Local tests passed 30/30 including private baseline and database. A clean copy of tracked files passed 27 tests with three expected dependency skips, passed the ML gates and reproduced the README example (5.7774 s) and a live session. See the [Actions history](https://github.com/Sallu6262/FEEDIQ/actions) for the final push check.

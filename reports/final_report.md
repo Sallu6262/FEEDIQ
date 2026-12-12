@@ -1,6 +1,6 @@
 # FeedIQ · CS351 project report
 
-**Working report · Development experiments, local session replay and dashboard verified. Public deployment and final held-out evaluation pending.**
+**12 December 2026** · [Live demo](https://feediq-cs351.vercel.app/) · [GitHub repository](https://github.com/Sallu6262/FEEDIQ) · [Reproduction and presentation guide](../README.md)
 
 ## Problem and system architecture
 
@@ -14,14 +14,17 @@ flowchart LR
     T --> R["Segment model and ranking configuration"]
     B --> A["FastAPI inference and sessions"]
     R --> A
-    U["React dashboard"] -->|Session requests| A
+    U["React dashboard on Vercel"] -->|Session requests| A
+    U -->|Video range requests| V["Supabase Storage"]
+    G -->|Owner dispatch passes checks| W["Private Prefect training worker"]
+    W -->|Gated release and prediction checks| A
     A -->|Predictions, observations and queue| U
     A <-->|Session state and event transactions| P[("PostgreSQL")]
     G["GitHub Actions"] -->|Build and HTTP smoke test| I["Serving image"]
     I -->|Publish on successful main run| C["GitHub Container Registry"]
 ```
 
-The tested runtime uses a local PostgreSQL instance or an isolated CI database. The intended instructor-facing deployment uses Vercel for the dashboard and Supabase for PostgreSQL and video storage. The Python inference runtime and remote release checks are pending. [Repository and reproduction commands](../README.md)
+Vercel serves the compiled site and runs the Python API in Seoul. FastAPI loads the verified bundle once per function instance. A restricted login connects to Supabase PostgreSQL over TLS. Only the 15 demonstration videos are public in Storage. Raw logs stay on the training machine. The portable Docker image runs separately in the container checks.
 
 ## Experimental methodology
 
@@ -37,7 +40,10 @@ flowchart TD
     G --> J["Evaluate hybrid recipes on the same validation groups"]
     H --> J
     J --> K["Freeze development recipe and check release thresholds"]
-    K --> L["Final standard-test and random-exposure evaluation pending"]
+    K --> L["Trigger Prefect training and verify candidate"]
+    L --> M["Stage API and website, check predictions and promote"]
+    M --> N["Evaluate standard test and forward random exposures"]
+    N --> O["Compare cold starts, short videos and top-three rankings"]
 ```
 
 ## Data preparation
@@ -85,7 +91,7 @@ We used the blueprint's 85/5/10 target on the combined 1,024,028 eligible standa
 
 The last row is a subset of the preceding row. We reserve every randomized exposure from fitting and model selection. The final random comparison uses observations from the standard test cutoff onward, excluding any matching standard viewer/video/timestamp key. The full overlap audit found zero such matches. This timing rule keeps final evaluation forward in time even if a selected model is later refit through validation. Logged exposure groups have different selection mechanisms, so a difference between their engagement rates cannot establish recommendation lift.
 
-Cold-user and unseen-video counts refer to interactions whose corresponding ID is absent from standard training. A viewer may appear repeatedly within that slice. Only 54 standard test interactions qualify for the unseen-video comparison, so report that denominator alongside later metrics. Short-video slices use logged duration in [5, 15] and (15, 30] seconds. The standard test counts are 13,758 and 16,771 respectively. Aggregate prevalence is included for dataset auditing. Model selection uses validation, with final holdout performance measured after the recipe is frozen. [Evaluation split manifest](evaluation_splits.json)
+Cold-user and unseen-video counts refer to interactions whose corresponding ID is absent from standard training. A viewer may appear repeatedly within that slice. Only 54 standard test interactions qualify for the unseen-video comparison, which limits interpretation. Short-video slices use logged duration in [5, 15] and (15, 30] seconds. The standard test counts are 13,758 and 16,771 respectively. Aggregate prevalence is included for dataset auditing. Model selection uses validation, with final holdout performance measured after the recipe is frozen. [Evaluation split manifest](evaluation_splits.json)
 
 ## Features available before playback
 
@@ -97,7 +103,7 @@ For a viewer with sparse history, we add five observations' worth of the populat
 
 ## First development experiment
 
-We took the last 50,000 standard training exposures and excluded four whose feedback was still unavailable when validation began. We fitted both models and their standardization parameters on the resulting 49,996 examples, preserving the M05 feature contract and its training-only population priors. Both models and all references were scored on the same next 10,000 standard validation examples. The final standard test and random exposures remain reserved.
+We took the last 50,000 standard training exposures and excluded four whose feedback was still unavailable when validation began. We fitted both models and their standardization parameters on the resulting 49,996 examples, preserving the M05 feature contract and its training-only population priors. Both models and all references were scored on the same next 10,000 standard validation examples. The final standard test and random exposures were excluded from selection.
 
 | Long-view predictor | Average precision ↑ | ROC-AUC ↑ |
 |---|---:|---:|
@@ -110,7 +116,7 @@ We took the last 50,000 standard training exposures and excluded four whose feed
 | Training category mean with global fallback | 0.3263 | 0.3714 |
 | Linear Regression, clipped to [0, 1] | 0.2801 | 0.3401 |
 
-On this slice the classifier ranked long views better than a constant score, and the regressor reduced mean absolute error by 0.0462 compared with the category mean. The validation window covers roughly one day. The broader model comparisons in M10–M11 will test whether the improvements persist. We saved the models and preprocessing together, reproduced two inference cases in a fresh process, then independently recomputed all ten table entries from the saved bundle and the recorded validation time range. [Experiment record](development_baseline.json)
+On this slice the classifier ranked long views better than a constant score, and the regressor reduced mean absolute error by 0.0462 compared with the category mean. The validation window covers roughly one day. We saved the models and preprocessing together, reproduced two inference cases in a fresh process, then independently recomputed all ten table entries from the saved bundle and the recorded validation time range. [Experiment record](development_baseline.json)
 
 ## Supervised experiments
 
@@ -156,14 +162,65 @@ In the transient rehearsal, Prefect retried the failed read after one second, in
 
 The Docker build installs locked production dependencies, copies the serving code and runs Uvicorn as a non-root user. The host supplies a trusted model directory at runtime. In the M08 hosted preflight the image measured **332,892,561 bytes**. Starting with that image already present, the runner reached HTTP readiness in **3.211 seconds** and matched an HTTP prediction to its offline reference. This measurement excludes image download and does not measure the later dashboard image or public-host cold start. [Container preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439)
 
-CI checks syntax, tests the API against fixtures and PostgreSQL, verifies recorded ML metrics, builds the frontend and starts a fresh API container for an HTTP prediction. A successful main-branch run publishes the image. On the same M09 commit, an injected failing test caused GitHub to skip the build, smoke test and publication. The later dashboard commit passed the combined workflow. A deployment-speed comparison still requires comparable manual and automated releases on the selected host. [Passing gate](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006), [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) and [dashboard CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322)
+CI checks syntax, tests the API against fixtures and PostgreSQL, verifies recorded ML metrics, builds the frontend and starts a fresh API container for an HTTP prediction. A successful main-branch run publishes the image. On the same M09 commit, an injected failing test caused GitHub to skip the build, smoke test and publication. The later dashboard commit passed the combined workflow. [Passing gate](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006), [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) and [dashboard CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322)
 
-On 12 December the owner dispatched the training workflow on main. GitHub checked the code, fixtures, data gates, frontend and container before publishing the image. The local worker matched the successful request to its commit and ran Prefect against the private development inputs. Validation AP was 0.52485 and watch-ratio MAE was 0.27080. A fresh local process loaded the resulting candidate and returned a prediction through FastAPI. An earlier local rollback exercise restored the previous prediction and a playable clip after a media smoke check failed. The complete hosted rollout and a comparable deployment-speed measurement remain pending. [Training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228)
+On 12 December the owner dispatched the training workflow on main. GitHub checked the code, fixtures, data gates, frontend and container before publishing the image. The local worker matched the successful request to its commit and ran Prefect against the private development inputs. Validation AP was 0.52485 and watch-ratio MAE was 0.27080. A fresh local process loaded the resulting candidate and returned a prediction through FastAPI. An earlier local rollback exercise restored the previous prediction and a playable clip after a media smoke check failed. [Training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228)
 
 The [Compose run on hosted Ubuntu](https://github.com/Sallu6262/FEEDIQ/actions/runs/49003760328) trained a fixture model inside a container running Prefect and its temporary server. The API loaded that exact model and a fixture ranker, with a separate PostgreSQL container and Nginx serving the built frontend. A playback event posted through the web proxy appeared in the dashboard as one like and one short skip. The workflow published the API image after these checks passed. The earlier [blocked run](https://github.com/Sallu6262/FEEDIQ/actions/runs/49003474320) omitted the required rewatch count in the smoke request. HTTP 422 prevented publication. These runs test service integration using generated inputs.
+
+### Production release and recovery
+
+[Owner dispatch 49006335752](https://github.com/Sallu6262/FEEDIQ/actions/runs/49006335752) verified commit `94b20c1` and published the matching image. The private worker accepted that successful commit, ran Prefect and packaged the candidate. Vercel deployed the same serving code as a Python function, with the model and ranking files outside the public site. The worker compared predictions with and without duration and opened a database-backed session before assigning the public domain. The hosted workflow can finish before the local worker, so both the Actions result and the worker receipt matter. [Release identifiers](../FeedIQ_Project_Tracker.md) · [Workflow YAML](../.github/workflows/training.yml)
+
+The first staged build failed readiness because the hosted Python patch differed. The loader now verifies major/minor compatibility, exact ML library versions and replay predictions. A later rollback rehearsal switched the public domain to the prior verified model in 8.12 seconds and restored the selected model in 7.81 seconds, measured through readiness with each expected version.
+
+| Build through promotion of the same candidate | Elapsed time |
+|---|---:|
+| Automated worker | 90.08 s |
+| Equivalent CLI commands run together | 81.27 s |
+
+Both trials began at frontend build and included staging, linking, cached Vercel build, verification and promotion. They exclude GitHub queue time, training and operator delays. The command sequence reused the uploaded files and ran second. The automated trial took 8.81 seconds longer. One pair cannot establish a speed improvement. The demonstrated benefit was enforcing the same checks before routing traffic. Prefect recovered from a transient read with no manual restart and stopped on a permanent failure. These rehearsals show recovery behavior but cannot estimate a long-term failure rate.
 
 ## Live session evidence
 
 PostgreSQL serializes writes per session. Concurrent delivery of the same event advanced the revision once. A stale sequence returned HTTP 409, like toggles reconciled with observation totals, and two committed event rows survived a database restart. The real-data API replay used 15 candidate metadata records, a historical viewer with six prior observations and a new viewer. Fourteen local requests in the integration process measured 94.96 ms median and 199.67 ms p95. Peak working set was 409.10 MiB including test setup and client. A production capacity estimate needs measurements on the deployed service. [Session replay](../tests/test_sessions.py) and [persistence checks](../tests/test_store.py)
 
 In Chromium, one submitted observation changed the dashboard to one like and one completion out of one impression. Switching profiles displayed six historical impressions and zero live impressions. With the supplied clips, a like and a later unlike recorded the same 3,003 ms across a pause. Two full passes through an 8,485 ms clip produced 16,970 ms and one rewatch. An early advance added a short skip. The desktop and compact hybrid views kept one player across mode changes, and the displayed upcoming score matched the API after the skip. [Dashboard and playback evidence](../FeedIQ_Project_Tracker.md)
+
+A signed-out 1366 × 768 browser on the public site played Funny animals and displayed a predicted watch ratio of 68.1%. The matching 8.485-second Pets request returned 5.78 expected capped seconds and a 40.05% long-view probability. After a like and an advance, the dashboard showed one like at revision 2 and Funny situation played. All 15 CSV inputs plus missing duration matched offline predictions within 1e-12. The missing-duration case returned null seconds. An advance counts as a short skip only below the smaller of three seconds and clip duration. Completion requires active watch time reaching duration. The live session updates model inputs and ranking scores while fitted parameters remain fixed.
+
+## Final held-out evaluation
+
+We froze the selected classifier, regressor and hybrid recipe before computing holdout metrics. The [evaluation script](../feediq/evaluate.py) checked the replay fingerprint and split counts and loaded the deployed bundle `01eea552`. It scored all 859,599 eligible holdout rows. The supervised fit used the same 49,996 examples as development. Viewer histories advanced only with earlier available standard feedback. The [aggregate results](final_evaluation.json) include the release identifiers, counts and unrounded metrics.
+
+| Cohort | Standard rows | Standard AP ↑ | Standard MAE ↓ | Random rows | Random AP ↑ | Random MAE ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| All exposures | 102,403 | 0.5213 | 0.2788 | 757,196 | 0.1628 | 0.2745 |
+| Viewer absent from training | 4,154 | 0.5157 | 0.3097 | 33,553 | 0.1575 | 0.3092 |
+| Video absent from training | 54 | 0.2535 | 0.2996 | 31,651 | 0.1311 | 0.2780 |
+| No prior feedback | 588 | 0.5080 | 0.3277 | 11,412 | 0.1232 | 0.3161 |
+| 5–15 seconds | 13,758 | 0.5233 | 0.3110 | 80,837 | 0.2088 | 0.3263 |
+| Over 15 through 30 seconds | 16,771 | 0.5173 | 0.3262 | 100,792 | 0.1593 | 0.3327 |
+
+Average precision (AP) exceeded the constant-score prevalence reference on standard (0.3499) and random exposures (0.0895). ROC-AUC was 0.6852 and 0.6758 respectively. The large AP difference reflects, in part, the different positive rates. Watch-ratio RMSE was 0.3393 and 0.3116. An MAE of 0.2788 represents an average absolute error of 27.88 percentage points of clip duration. Errors were higher on both short-video slices than overall.
+
+The slices overlap. A viewer absent from training can acquire history before a later prediction. On random exposures with **no prior feedback**, ROC-AUC was 0.4933 and AP fell below prevalence (0.1277). These estimates give little reason to trust personalized long-view ordering for a first impression. Only 54 standard exposures involved unseen videos, too few to generalize confidently.
+
+### Does the hybrid improve the first three positions?
+
+For each viewer with at least five distinct observed clips, we retained the first outcome per clip and ranked all candidates with the same training-cutoff history. This prevents outcomes inside the group from affecting each other's scores. The evaluation covers 74,434 viewer–clip pairs in 7,699 standard groups and 752,489 pairs in 24,595 random groups. Every group had positive watch gain. Binary NDCG and recall exclude groups without long views, leaving 6,854 and 15,755 groups respectively.
+
+| Exposure group and ranker | Watch NDCG@3 ↑ | Long-view NDCG@3 ↑ | Recall@3 ↑ | Catalogue coverage |
+|---|---:|---:|---:|---:|
+| Standard, content | 0.5823 | 0.4577 | 0.3945 | 63.43% |
+| Standard, cluster hybrid | **0.6858** | **0.4796** | **0.4079** | 59.16% |
+| Random, content | 0.4717 | 0.2105 | 0.1842 | 80.50% |
+| Random, cluster hybrid | **0.6145** | **0.2369** | **0.2045** | 67.51% |
+
+The hybrid put higher-watch outcomes nearer the top in both groups. Its top threes included more distinct categories per viewer on average, yet reached a smaller share of the overall observed catalogue. These comparisons use recorded candidates and omit live exploration. They cannot estimate how much watch time would change under a different exposure policy.
+
+## Conclusions and future work
+
+The strongest evidence for using the hybrid is its consistent improvement over content ranking in both held-out exposure groups. Coverage and cold-start performance limit that conclusion. The historical data come from a different catalogue and audience than the 15-clip classroom demo. The demo verifies playback, persistence and inference. Validating engagement improvements would require a prospective comparison with consent and defined outcomes.
+
+Before wider use, repeat the supervised fit on a larger chronological training window and evaluate on a fresh future interval. Track first-impression performance, coverage and calibration by duration. Measure concurrent sessions, cold-start latency and video bandwidth before estimating capacity. The release worker needs an authenticated machine with the private inputs during deployment. Inference continues on the hosted service when that machine is offline.

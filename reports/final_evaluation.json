@@ -1,0 +1,166 @@
+{
+  "feature_csv_sha256": "2fac5a3805160d01a0c8df4f9ed87f767b9460f678344d8f0966761a1f3ba0e4",
+  "bundle": "01eea5528e0a2ecfab15973a86c3262562c904d7cd41073682fa8be5ce429e59",
+  "ranking_sha256": "f8f9406ead0a83cca88bab33113af2959c0711cabd65c070601c088695846602",
+  "training_rows": 49996,
+  "recipe": [
+    "cluster_neighbours",
+    [
+      0.6,
+      0.25,
+      0.15
+    ]
+  ],
+  "test": {
+    "supervised": {
+      "all": {
+        "rows": 102403,
+        "prevalence": 0.3498920930050877,
+        "average_precision": 0.521307956815636,
+        "roc_auc": 0.6852063217058875,
+        "mae": 0.27880881263710644,
+        "rmse": 0.33929017624925495
+      },
+      "viewer_absent_from_train": {
+        "rows": 4154,
+        "prevalence": 0.4138180067404911,
+        "average_precision": 0.5156925118155575,
+        "roc_auc": 0.6251907357436454,
+        "mae": 0.30966272046473053,
+        "rmse": 0.35978778675695827
+      },
+      "video_absent_from_train": {
+        "rows": 54,
+        "prevalence": 0.18518518518518517,
+        "average_precision": 0.25349769673264844,
+        "roc_auc": 0.5909090909090908,
+        "mae": 0.29964166383238,
+        "rmse": 0.3535662098415565
+      },
+      "no_prior_feedback": {
+        "rows": 588,
+        "prevalence": 0.4030612244897959,
+        "average_precision": 0.5080474640701016,
+        "roc_auc": 0.6187625470325891,
+        "mae": 0.3276784381655865,
+        "rmse": 0.37390002627800345
+      },
+      "duration_5_to_15s": {
+        "rows": 13758,
+        "prevalence": 0.3184329117604303,
+        "average_precision": 0.5232836039092518,
+        "roc_auc": 0.7093804192958352,
+        "mae": 0.3109951706008367,
+        "rmse": 0.34831472680034736
+      },
+      "duration_over_15_to_30s": {
+        "rows": 16771,
+        "prevalence": 0.31870490728042455,
+        "average_precision": 0.5172583436023572,
+        "roc_auc": 0.7074370943003804,
+        "mae": 0.326245730891567,
+        "rmse": 0.370964136410744
+      }
+    },
+    "ranking": {
+      "distinct_candidates": 74434,
+      "groups_with_watch_gain": 7699,
+      "results": {
+        "content": {
+          "users": 7699,
+          "users_with_relevance": 6854,
+          "ndcg": 0.4576733516007212,
+          "recall": 0.39447256024639354,
+          "coverage": 0.6342792281498297,
+          "category_diversity": 0.8286357535610684,
+          "watch_ndcg": 0.5823169766260771
+        },
+        "cluster_hybrid": {
+          "users": 7699,
+          "users_with_relevance": 6854,
+          "ndcg": 0.47956220592379906,
+          "recall": 0.40794726091542366,
+          "coverage": 0.5916004540295119,
+          "category_diversity": 0.8847036411655193,
+          "watch_ndcg": 0.6858470817405636
+        }
+      }
+    }
+  },
+  "random": {
+    "supervised": {
+      "all": {
+        "rows": 757196,
+        "prevalence": 0.08947088996772302,
+        "average_precision": 0.16284902138550447,
+        "roc_auc": 0.6757799303414346,
+        "mae": 0.2745341877279505,
+        "rmse": 0.311564915724092
+      },
+      "viewer_absent_from_train": {
+        "rows": 33553,
+        "prevalence": 0.11498226686138348,
+        "average_precision": 0.15754894759689986,
+        "roc_auc": 0.5918945864954496,
+        "mae": 0.30917160552117673,
+        "rmse": 0.33725627054216173
+      },
+      "video_absent_from_train": {
+        "rows": 31651,
+        "prevalence": 0.07241477362484598,
+        "average_precision": 0.1310781105337482,
+        "roc_auc": 0.6751238668069295,
+        "mae": 0.2780224167202093,
+        "rmse": 0.3117583199655338
+      },
+      "no_prior_feedback": {
+        "rows": 11412,
+        "prevalence": 0.1276726253066947,
+        "average_precision": 0.12322034055151523,
+        "roc_auc": 0.4932664388512893,
+        "mae": 0.3161032053372288,
+        "rmse": 0.34155819045831026
+      },
+      "duration_5_to_15s": {
+        "rows": 80837,
+        "prevalence": 0.1158256738869577,
+        "average_precision": 0.20877362176861852,
+        "roc_auc": 0.6783623206156744,
+        "mae": 0.3263202308074344,
+        "rmse": 0.36273299258706654
+      },
+      "duration_over_15_to_30s": {
+        "rows": 100792,
+        "prevalence": 0.08257599809508691,
+        "average_precision": 0.15925988577729003,
+        "roc_auc": 0.6849471373897267,
+        "mae": 0.3326547722192054,
+        "rmse": 0.3677323610877561
+      }
+    },
+    "ranking": {
+      "distinct_candidates": 752489,
+      "groups_with_watch_gain": 24595,
+      "results": {
+        "content": {
+          "users": 24595,
+          "users_with_relevance": 15755,
+          "ndcg": 0.21053456522957742,
+          "recall": 0.18421575632422027,
+          "coverage": 0.8049957422651149,
+          "category_diversity": 0.8243816493867318,
+          "watch_ndcg": 0.47170109553279765
+        },
+        "cluster_hybrid": {
+          "users": 24595,
+          "users_with_relevance": 15755,
+          "ndcg": 0.23694434972431302,
+          "recall": 0.2045120164794372,
+          "coverage": 0.6751348282713596,
+          "category_diversity": 0.9234668293013484,
+          "watch_ndcg": 0.6144916465408661
+        }
+      }
+    }
+  }
+}
