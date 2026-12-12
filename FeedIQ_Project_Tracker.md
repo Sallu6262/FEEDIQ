@@ -45,7 +45,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M13 | Content and neighbour ranking | Verified | [Ranking metrics](reports/ranking.json). Content led the four baselines on long-view NDCG@3 (0.46977). |
 | M14 | Hybrid comparison and ranking policy | Verified | [Hybrid comparison](reports/hybrid.json). Cluster-neighbour hybrid won graded NDCG@3 (0.70438). Queue reset and new-item tests passed. |
 | M15 | Automated ML release gates | Verified | [Candidate outcome](reports/release_candidate.json) and [frozen limits](reports/gate_limits.json). Schema, shift, degraded predictions and warning fixtures exercised. |
-| M16 | Prefect training, retries and alerts | Queued | — |
+| M16 | Prefect training, retries and alerts | Active | Real Prefect run recovered on read attempt 2 and saved a passing candidate. Email selected; real delivery pending sender configuration. |
 | M17 | Persistent profiles and events | Queued | — |
 | M18 | Live feed and dashboard API | Queued | — |
 | M19 | Training trigger and deployed release | Queued | — |
@@ -105,3 +105,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M14.** Run `uv run --locked python -m feediq.hybrid` after M10-M13. Score new items by metadata. Current playback is excluded from the upcoming queue. Repeat eligibility resets only on exhaustion; at most one exploration substitution among upcoming items is allowed.
 
 **12 Dec · M15.** Run `uv run --locked python -m feediq.gates` after M10-M11. A passing immutable candidate is saved in artifacts/candidates, with schema, priors, gate verdict and reload checks. CI validates the recorded candidate metrics and runs corruption tests before image publication. All 25 local tests passed.
+
+**12 Dec · M16 and M17 decisions.** Email alerts use private SMTP settings. Supabase/PostgreSQL is the chosen store. KuaiRand logs have no swipe or end-event column. Use its short-play condition (play below the lesser of 3 s and duration) for historical short plays, and count a live skip only on an intentional advance in that window. Completion uses active visible watch time reaching duration once per impression. Each additional complete playback counts as a rewatch. Likes are toggles. Store raw duration and watch time for recalculation. [KuaiRand field definitions](https://kuairand.com/)
+
+**M16 rehearsal evidence.** Prefect flow `camouflaged-flounder` recovered on ingestion attempt two, passed the gates (AP 0.52485, MAE 0.27080) and verified candidate `86a9ebd197edb68af6c18f5969d6412aeffda2248cc581330d2ce9b575d07fae`. Flow `sincere-tamarin` failed on the injected permanent input error before training or saving. Run the two notification checks after the student supplies SMTP settings. Continue independently with M17.

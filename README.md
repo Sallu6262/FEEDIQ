@@ -124,3 +124,29 @@ the main-branch workflow pushes the image to `ghcr.io/sallu6262/feediq:sha-<full
 To verify the publication gate, manually dispatch **FeedIQ checks** on main with
 `rehearse_failure` enabled. The runner creates one intentionally failing test in
 its temporary checkout. The build, HTTP smoke test and publication steps must skip.
+
+## Reproduce the development experiments
+
+Run `uv run --locked python -m feediq.MODULE` from the repository root, replacing
+`MODULE` in turn with `classification`, `regression`, `segments`, `ranking`,
+`hybrid` and `gates`. These commands use the local M03/M05 inputs. The JSON
+reports contain aggregate results; fitted objects and viewer histories stay
+under the ignored `artifacts/` directory.
+
+## Rehearse supervised retraining
+
+```sh
+uv run --locked --group orchestration python -m feediq.workflow --fault transient
+uv run --locked --group orchestration python -m feediq.workflow --fault permanent
+```
+
+The first command retries a failed read and fits a candidate on the M06 sample.
+The second command exits with an error before saving. Omit `--fault` for an
+ordinary run. Prefect starts a temporary local server by default. Point
+`PREFECT_HOME` at a private local directory for its run database.
+
+For real email delivery, configure the sender's STARTTLS host (port 587),
+login address, SMTP app password and recipient in a private `.env.alerts` file
+using `FEEDIQ_SMTP_HOST`, `FEEDIQ_SMTP_USER`, `FEEDIQ_SMTP_PASSWORD` and
+`FEEDIQ_ALERT_TO`. Use `uv run --env-file .env.alerts --locked --group orchestration python -m feediq.workflow --notify`.
+Add `--fault permanent` to test failure email. Keep the sender credential local.
