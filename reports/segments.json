@@ -1,0 +1,75 @@
+{
+  "seed": 351,
+  "cutoff_ms": 1650950992758,
+  "history_minimum": 5,
+  "fitted_viewers": 22260,
+  "insufficient_history": 3205,
+  "silhouette_sample": 2000,
+  "candidates": {
+    "2": {
+      "sizes": [
+        21684,
+        576
+      ],
+      "silhouette": 0.6346527215377072,
+      "seed_ari": 1.0
+    },
+    "3": {
+      "sizes": [
+        10742,
+        10988,
+        530
+      ],
+      "silhouette": 0.05311746610802473,
+      "seed_ari": 0.9865957465902283
+    },
+    "4": {
+      "sizes": [
+        6085,
+        11903,
+        3751,
+        521
+      ],
+      "silhouette": 0.05889522115808764,
+      "seed_ari": 0.9927425070064287
+    },
+    "5": {
+      "sizes": [
+        3582,
+        836,
+        5978,
+        11650,
+        214
+      ],
+      "silhouette": 0.05784246714591164,
+      "seed_ari": 0.9533341495397778
+    }
+  },
+  "selected_k": 2,
+  "segments": [
+    {
+      "segment": 0,
+      "viewers": 21684,
+      "geometric_mean_count_plus_one": 28.142689714921097,
+      "mean_watch_ratio": 0.3885116867958589,
+      "mean_like_rate": 0.013999971935691212,
+      "top_smoothed_watch_categories": [
+        17,
+        33,
+        8
+      ]
+    },
+    {
+      "segment": 1,
+      "viewers": 576,
+      "geometric_mean_count_plus_one": 40.701326519979986,
+      "mean_watch_ratio": 0.5243346372584066,
+      "mean_like_rate": 0.3907243074004181,
+      "top_smoothed_watch_categories": [
+        17,
+        33,
+        8
+      ]
+    }
+  ]
+}

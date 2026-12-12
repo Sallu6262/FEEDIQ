@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M11 watch-ratio comparison**
+**Last updated · 12 December 2026, M12 audience segments**
 
-**Next implementation · M12, compare K-Means viewer segments at the training cutoff.**
+**Next implementation · M13, measure the content and neighbour rankers on observed validation groups.**
 
-**Progress · Core 10/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 11/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -41,7 +41,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M09 | Initial GitHub CI | Verified | [Passing run](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006) and [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) on the same SHA. |
 | M10 | Long-view classification | Verified | [Classifier experiment](reports/classification.json). Logistic regression won on validation average precision (0.52485). |
 | M11 | Watch-ratio regression | Verified | [Regressor experiment](reports/regression.json). Forest achieved validation MAE 0.27080, RMSE 0.3348 and R-squared 0.2137. |
-| M12 | Audience clustering | Queued | — |
+| M12 | Audience clustering | Verified | [Cutoff-safe audience summaries](reports/segments.json). Compared k=2 through 5, selected k=2 by silhouette. Seed stability ARI 1.0. |
 | M13 | Content and neighbour ranking | Queued | — |
 | M14 | Hybrid comparison and ranking policy | Queued | — |
 | M15 | Automated ML release gates | Queued | — |
@@ -97,3 +97,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M10.** Reproduce with `uv run --locked python -m feediq.classification`. Trained on the same 49,996 eligible rows as M06, scored 10,000 validation exposures and retained the winner in ignored artifacts/experiments. Compared calibration, fit times and F1 at validation-selected thresholds. All 19 tests passed.
 
 **12 Dec · M11.** Reproduce with `uv run --locked python -m feediq.regression`. Same rows and splits as M10. Scores use served predictions clipped to [0,1]. Report includes raw and served ranges and duration/category slices. Twenty local tests passed.
+
+**12 Dec · M12.** Run `uv run --locked python -m feediq.segments` before ranking. The ignored segments.joblib contains training-cutoff viewer histories, scaler, K-Means and assignments. Five completed standard exposures are required. Sparse and unseen users return no segment; the unit suite passed.
