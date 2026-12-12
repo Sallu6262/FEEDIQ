@@ -58,3 +58,41 @@ uv run --locked python -m feediq.train
 Run from the repository root after rebuilding M03 and M05. Training uses the latest 50,000 standard training exposures and the first 10,000 standard validation exposures, preserves boundary timestamp groups, and excludes training feedback unavailable at the cutoff. Adjust these development budgets with `--train-limit` and `--validation-limit`.
 
 The command fits both models, saves their trained scalers, reference values, schema, priors, code revision, fingerprints and validation metrics, and launches a new process to check two predictions. The last line gives the immutable directory under `artifacts/models/`. To verify it again, run `uv run --locked python -m feediq.bundle DIRECTORY` with that printed path. M07 can load it once with `load_bundle(directory)` and call `predict(rows)` with M05 feature rows. The loader checks the runtime versions and hashes before reading the trusted local pickle. Versioned model binaries remain local. [Recorded development run](reports/development_baseline.json)
+
+## Serve the development bundle
+
+From the repository root, start the API with the locked environment.
+
+```sh
+uv run --locked uvicorn feediq.api:app --no-access-log
+```
+
+Startup loads the immutable directory named by the recorded M06 report once per
+worker. For a regenerated bundle, set `FEEDIQ_MODEL_DIR` to the trusted local
+directory printed by training before starting the server. Restart to switch versions.
+
+```sh
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/model-info
+curl -H "Content-Type: application/json" -d '{"category":1,"duration_ms":12500}' http://127.0.0.1:8000/predict
+curl -F "file=@candidates.csv" http://127.0.0.1:8000/predict-batch
+```
+
+Use a positive integer category ID or JSON `null` for unknown. A known duration
+is a finite positive number in milliseconds. Omit it or use `null` when missing.
+CSV accepts the same columns, with blank cells for missing values. For example,
+save the following as `candidates.csv`.
+
+```csv
+category,duration_ms
+1,12500
+1,
+```
+
+Both endpoints score a new viewer using the bundle's frozen population history.
+Each result includes long-view probability, capped watch ratio and expected capped
+watch seconds. Missing duration yields null seconds. The batch returns predictions
+in input order, with one model version for the whole response. Malformed candidates
+or columns return HTTP 422. The API returns 413 above 1,000 rows or 1 MiB per POST
+(including multipart framing), and 503 when the bundle is unavailable. Request
+logs include the endpoint, status, elapsed milliseconds and loaded model version.

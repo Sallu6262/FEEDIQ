@@ -3,4 +3,14 @@ name = "feediq"
 version = "0.1.0"
 description = "Short-video recommendation and audience intelligence for CS351"
 requires-python = ">=3.12,<3.13"
-dependencies = ["scikit-learn>=1.5,<2"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "python-multipart>=0.0.20,<1",
+    "scikit-learn>=1.5,<2",
+    "uvicorn<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+]

@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M06 development bundle**
+**Last updated · 12 December 2026, M07 prediction API**
 
-**Next implementation · M07, serve the verified M06 bundle through FastAPI with numeric/categorical JSON and CSV batch inference, readiness and model version.**
+**Next implementation · M08, build the serving Dockerfile on hosted Ubuntu, mount a trusted bundle, and smoke-test readiness and prediction from a clean start.**
 
-**Progress · Core 6/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 7/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -36,7 +36,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M04 | Evaluation splits | Verified | [Frozen manifest](reports/evaluation_splits.json). Eight local tests passed. Independently reconciled every source count against M03 and both cutoffs against their rank in standard traffic. |
 | M05 | Historical and serving features | Verified | [Shared feature contract](reports/feature_contract.json). All M04 row counts reconciled. Twelve local tests passed including parity, missing metadata, tied timestamps and delayed feedback. |
 | M06 | Reproducible baseline bundle | Verified | [Real development run](reports/development_baseline.json). Fourteen local tests passed. Two fresh-process prediction checks and an independent recomputation of all validation metrics passed. |
-| M07 | FastAPI prediction and CSV | Queued | — |
+| M07 | FastAPI prediction and CSV | Verified | All 18 local tests passed, including parity with the recorded M06 bundle to 12 decimal places, missing duration, startup load count, validation, upload limits and HTTP 503. |
 | M08 | Container and deployment preflight | Queued | — |
 | M09 | Initial GitHub CI | Queued | — |
 | M10 | Long-view classification | Queued | — |
@@ -85,3 +85,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M05.** Ran `uv run --locked python -m feediq.replay`. The local `data/derived/interaction_features.csv` contains chronological compact rows. Use the [README training and serving instructions](README.md#rebuild-model-inputs) to obtain the same 47 numeric predictors in either path. Only the training partition contributes population priors. Feedback availability uses exposure time plus played milliseconds. Treat the initial smoothing weight of five as provisional. M06 should use the train and validation partitions, record sample boundaries, bundle the shared schema and priors, and keep final test and random outcomes reserved.
 
 **12 Dec · M06.** Trained Logistic Regression and Linear Regression on 49,996 recent training records. Measured results on 10,000 standard validation events. The development bundle is at `artifacts/models/2cd60d63be2039d90233ef85598a5161d3497fe0fa6575f4881e961179827bca` on the original machine. A fresh checkout can regenerate a bundle with the [training instructions](README.md#train-and-verify-the-first-model-bundle). For M07, use `feediq.bundle.load_bundle` and its shared schema and priors. Assert JSON and CSV predictions agree with the offline bundle, including capped seconds for known duration and a null seconds estimate for missing duration.
+
+**12 Dec · M07.** Ran `uv run --cache-dir .uv-cache --locked python -m unittest discover -s tests -v` on the original machine. All 18 passed. The FastAPI JSON and multipart routes matched offline M06 inference for a known duration, an unseen category with omitted duration and an unknown category. Both missing-duration predictions returned null seconds. CI builds a small fixture bundle for the same parity checks. See the [API commands and input examples](README.md#serve-the-development-bundle). Next, implement M08's Dockerfile and clean-start smoke test on GitHub-hosted Ubuntu 24.04. Measure image size and cold start, then confirm deployment destination, access and cost with the student before provisioning.
