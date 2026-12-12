@@ -1,5 +1,6 @@
 """Student-supplied demo clips, grouped by the fitted KuaiRand first-level IDs."""
 
+import os
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
@@ -32,7 +33,7 @@ def catalogue():
 def clip(slug: str):
     if "demo-" + slug not in TITLES:
         raise HTTPException(404, "Unknown clip")
-    path = Path("media") / (slug + ".mp4")
+    path = Path(os.environ.get("FEEDIQ_MEDIA_DIR", "media")) / (slug + ".mp4")
     if not path.is_file():
         raise HTTPException(404, "Clip unavailable")
     return FileResponse(path, media_type="video/mp4")

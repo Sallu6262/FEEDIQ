@@ -203,6 +203,17 @@ the static site is written to `frontend/dist`.
 
 ## Instructor demo rollout
 
+To stage the private runtime files locally, pass the trusted candidate directory
+from a successful training run to `uv run --locked python -m feediq.release <candidate-directory>`.
+The command checks the recorded gates against the frozen limits, verifies the
+bundle's reload predictions, checks the ranker fingerprint and packages the 15
+named clips. The SHA-256 filename under `artifacts/releases/` identifies the
+exact archive. Keep it private. For rollout or rollback, verify its SHA-256,
+extract to a versioned directory on private storage and configure
+`FEEDIQ_MODEL_DIR` to its `models/<bundle-id>`, `FEEDIQ_RANKING_DIR` to its
+`ranking` and `FEEDIQ_MEDIA_DIR` to its `media`. Record this hash together with
+the Git commit and image digest for each deployment.
+
 1. Confirm the Fly organization, Supabase project, Netlify team, preferred region and
    maximum spend with the student. Check the chosen account's current pricing before
    creating resources. The target is a public Netlify URL and a Fly API reached through
