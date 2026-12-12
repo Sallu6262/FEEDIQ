@@ -1,0 +1,262 @@
+{
+  "selection": "Maximum mean graded NDCG@3 using capped watch ratio as gain.",
+  "recipes": {
+    "content_hybrid": [
+      "content",
+      [
+        0.6,
+        0.25,
+        0.15
+      ]
+    ],
+    "neighbour_hybrid": [
+      "neighbours",
+      [
+        0.6,
+        0.25,
+        0.15
+      ]
+    ],
+    "cluster_hybrid": [
+      "cluster_neighbours",
+      [
+        0.6,
+        0.25,
+        0.15
+      ]
+    ],
+    "strong_content": [
+      "content",
+      [
+        0.4,
+        0.2,
+        0.4
+      ]
+    ]
+  },
+  "winner": "cluster_hybrid",
+  "all_users": {
+    "population": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.4646467815380243,
+      "recall": 0.4445365053122113,
+      "coverage": 0.6020802377414561,
+      "category_diversity": 0.8578690735553479,
+      "watch_ndcg": 0.6303525286372798
+    },
+    "content": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.46976571711353243,
+      "recall": 0.4501980474871496,
+      "coverage": 0.6484398216939079,
+      "category_diversity": 0.8430335097001763,
+      "watch_ndcg": 0.6090410086840756
+    },
+    "neighbours": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.4679840965936889,
+      "recall": 0.44617680020920425,
+      "coverage": 0.6350668647845468,
+      "category_diversity": 0.8461458657537089,
+      "watch_ndcg": 0.6181468179088793
+    },
+    "cluster_neighbours": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.46779954268234075,
+      "recall": 0.44584146694483406,
+      "coverage": 0.6356612184249628,
+      "category_diversity": 0.8460421205519244,
+      "watch_ndcg": 0.618146277775839
+    },
+    "content_hybrid": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.48492554196135934,
+      "recall": 0.4606779851213233,
+      "coverage": 0.6148588410104012,
+      "category_diversity": 0.8834941383960991,
+      "watch_ndcg": 0.7041030227778755
+    },
+    "neighbour_hybrid": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.48548858248829874,
+      "recall": 0.46266945250019104,
+      "coverage": 0.6154531946508173,
+      "category_diversity": 0.8835978835978836,
+      "watch_ndcg": 0.7042555736011421
+    },
+    "cluster_hybrid": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.4855927595098359,
+      "recall": 0.46263653827466283,
+      "coverage": 0.6157503714710253,
+      "category_diversity": 0.8834941383960991,
+      "watch_ndcg": 0.7043811949677099
+    },
+    "strong_content": {
+      "users": 3213,
+      "users_with_relevance": 2762,
+      "ndcg": 0.4837903492606579,
+      "recall": 0.457223641170962,
+      "coverage": 0.6267459138187221,
+      "category_diversity": 0.8746757962444236,
+      "watch_ndcg": 0.690710201253336
+    }
+  },
+  "cold": {
+    "population": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5124904077383508,
+      "recall": 0.4617261904761905,
+      "coverage": 0.3901098901098901,
+      "category_diversity": 0.8333333333333334,
+      "watch_ndcg": 0.6566823726576855
+    },
+    "content": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5124904077383508,
+      "recall": 0.4617261904761905,
+      "coverage": 0.3901098901098901,
+      "category_diversity": 0.8333333333333334,
+      "watch_ndcg": 0.6566823726576855
+    },
+    "neighbours": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5124904077383508,
+      "recall": 0.4617261904761905,
+      "coverage": 0.3901098901098901,
+      "category_diversity": 0.8333333333333334,
+      "watch_ndcg": 0.6566823726576855
+    },
+    "cluster_neighbours": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5124904077383508,
+      "recall": 0.4617261904761905,
+      "coverage": 0.3901098901098901,
+      "category_diversity": 0.8333333333333334,
+      "watch_ndcg": 0.6566823726576855
+    },
+    "content_hybrid": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5512303187540587,
+      "recall": 0.48464285714285715,
+      "coverage": 0.3791208791208791,
+      "category_diversity": 0.8737373737373737,
+      "watch_ndcg": 0.756095079484425
+    },
+    "neighbour_hybrid": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5512303187540587,
+      "recall": 0.48464285714285715,
+      "coverage": 0.3791208791208791,
+      "category_diversity": 0.8737373737373737,
+      "watch_ndcg": 0.756095079484425
+    },
+    "cluster_hybrid": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5512303187540587,
+      "recall": 0.48464285714285715,
+      "coverage": 0.3791208791208791,
+      "category_diversity": 0.8737373737373737,
+      "watch_ndcg": 0.756095079484425
+    },
+    "strong_content": {
+      "users": 66,
+      "users_with_relevance": 60,
+      "ndcg": 0.5529048236816994,
+      "recall": 0.474781746031746,
+      "coverage": 0.3791208791208791,
+      "category_diversity": 0.8737373737373737,
+      "watch_ndcg": 0.7555538154477667
+    }
+  },
+  "short": {
+    "population": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.6210490642551528,
+      "recall": 0.6,
+      "coverage": 0.6666666666666666,
+      "category_diversity": 0.8333333333333333,
+      "watch_ndcg": 0.7039438975794813
+    },
+    "content": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.7043823975884861,
+      "recall": 0.7666666666666666,
+      "coverage": 0.6666666666666666,
+      "category_diversity": 0.8333333333333333,
+      "watch_ndcg": 0.729628632580333
+    },
+    "neighbours": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.7043823975884861,
+      "recall": 0.7666666666666666,
+      "coverage": 0.6666666666666666,
+      "category_diversity": 0.8333333333333333,
+      "watch_ndcg": 0.7174820175109127
+    },
+    "cluster_neighbours": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.7043823975884861,
+      "recall": 0.7666666666666666,
+      "coverage": 0.6666666666666666,
+      "category_diversity": 0.8333333333333333,
+      "watch_ndcg": 0.7174820175109127
+    },
+    "content_hybrid": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.6344289327304549,
+      "recall": 0.6833333333333332,
+      "coverage": 0.7333333333333333,
+      "category_diversity": 0.7916666666666666,
+      "watch_ndcg": 0.7127751007884962
+    },
+    "neighbour_hybrid": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.6344289327304549,
+      "recall": 0.6833333333333332,
+      "coverage": 0.7333333333333333,
+      "category_diversity": 0.7916666666666666,
+      "watch_ndcg": 0.7127751007884962
+    },
+    "cluster_hybrid": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.6344289327304549,
+      "recall": 0.6833333333333332,
+      "coverage": 0.7333333333333333,
+      "category_diversity": 0.7916666666666666,
+      "watch_ndcg": 0.7127751007884962
+    },
+    "strong_content": {
+      "users": 8,
+      "users_with_relevance": 6,
+      "ndcg": 0.6721446636522743,
+      "recall": 0.6833333333333332,
+      "coverage": 0.7333333333333333,
+      "category_diversity": 0.7916666666666666,
+      "watch_ndcg": 0.7298510363103305
+    }
+  },
+  "exploration_probability": 0.1,
+  "exploration_slot": 2
+}
