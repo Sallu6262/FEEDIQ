@@ -1,0 +1,13 @@
+name: Request FeedIQ training
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  check-and-publish:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    uses: ./.github/workflows/container.yml
+    with:
+      publish: true

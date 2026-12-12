@@ -2,7 +2,7 @@
 
 **Last updated · 12 December 2026, local instructor demo checked; public hosting deferred**
 
-**Next implementation · M19. Connect a manual GitHub Actions training request to Prefect with access to the private training inputs. Use the local website for demonstrations. The remote M08/M19 checks remain pending while public hosting is deferred.**
+**Next implementation · M19. Exercise the new Actions request and private Prefect training worker, record the resulting candidate, and verify a prediction from it. Keep the local demo available during testing. Remote M08/M19 deployment remains deferred.**
 
 **Progress · Core 17/20 verified locally. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 

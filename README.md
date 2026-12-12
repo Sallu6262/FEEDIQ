@@ -185,6 +185,17 @@ refreshed queue and dashboard.
 
 ## Preview the dashboard
 
+On the prepared Windows project laptop, run this from the repository root after
+a reboot or to check the running demo:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1
+```
+
+The launcher reuses the local demo database and starts any missing services on
+loopback. It checks that the selected trained bundle is ready through the
+frontend proxy and that the session API can reach PostgreSQL.
+
 For the demo configured on the project laptop, open [FeedIQ locally](http://127.0.0.1:5174),
 select **Start session**, then **Hybrid**. Play a clip and click **Like** to see the
 observed count update. The frontend forwards API calls to FastAPI on port 8001,
@@ -214,6 +225,26 @@ the static site is written to `frontend/dist`.
 The current demo runs locally. The student has created a Supabase project called
 `feediq` for possible later use. The hosted steps below apply if a public URL
 is requested and a backend host is approved.
+
+### Dispatch training to the project laptop
+
+Use a clean checkout of the intended main-branch commit on the machine with the
+private M03/M05 inputs and the 15 clips. From the repository root, run
+`uv run --locked --group orchestration python -m feediq.training_worker`.
+In GitHub Actions, dispatch **Request FeedIQ training** on **main** as the
+repository owner (or use `gh workflow run training.yml --ref main`).
+GitHub runs the checks and publishes the commit-tagged serving image. The
+laptop polls using its authenticated GitHub CLI, accepts a successful request
+for its exact checkout, then runs the existing Prefect training and validation
+recipe and packages the private gated candidate. Each invocation handles one
+request and exits. An exclusive per-run directory prevents duplicate training.
+See `artifacts/training-requests/<run-id>/completed.json` for the Prefect run,
+candidate, gates and archive hash. After an interrupted or failed request, fix
+the cause and dispatch a new run. The live demo keeps its selected model until
+a release is promoted. The GitHub job result covers the hosted checks; the
+local receipt records the training outcome.
+
+### Deploy the private release
 
 To stage the private runtime files locally, pass the trusted candidate directory
 from a successful training run to `uv run --locked python -m feediq.release <candidate-directory>`.
