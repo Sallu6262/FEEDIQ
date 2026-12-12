@@ -1,10 +1,10 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, M15 release checks**
+**Last updated · 12 December 2026, M17 persistent sessions**
 
-**Next implementation · M16, orchestrate the bounded training path with Prefect and verify real alert delivery.**
+**Next implementation · M18, connect persistent sessions to the selected hybrid and verify feed/dashboard refreshes. M16 still needs real email delivery.**
 
-**Progress · Core 14/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 15/20 verified locally. Optional frontend 0/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
 
 ## Resume here
 
@@ -46,7 +46,7 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | M14 | Hybrid comparison and ranking policy | Verified | [Hybrid comparison](reports/hybrid.json). Cluster-neighbour hybrid won graded NDCG@3 (0.70438). Queue reset and new-item tests passed. |
 | M15 | Automated ML release gates | Verified | [Candidate outcome](reports/release_candidate.json) and [frozen limits](reports/gate_limits.json). Schema, shift, degraded predictions and warning fixtures exercised. |
 | M16 | Prefect training, retries and alerts | Active | Real Prefect run recovered on read attempt 2 and saved a passing candidate. Email selected; real delivery pending sender configuration. |
-| M17 | Persistent profiles and events | Queued | — |
+| M17 | Persistent profiles and events | Verified | PostgreSQL 18 integration passed concurrent duplicate delivery, stale sequence rejection, isolation and like toggles. Two committed event rows matched across a database restart. |
 | M18 | Live feed and dashboard API | Queued | — |
 | M19 | Training trigger and deployed release | Queued | — |
 | M20 | Final evaluation and submission | Queued | — |
@@ -109,3 +109,5 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 **12 Dec · M16 and M17 decisions.** Email alerts use private SMTP settings. Supabase/PostgreSQL is the chosen store. KuaiRand logs have no swipe or end-event column. Use its short-play condition (play below the lesser of 3 s and duration) for historical short plays, and count a live skip only on an intentional advance in that window. Completion uses active visible watch time reaching duration once per impression. Each additional complete playback counts as a rewatch. Likes are toggles. Store raw duration and watch time for recalculation. [KuaiRand field definitions](https://kuairand.com/)
 
 **M16 rehearsal evidence.** Prefect flow `camouflaged-flounder` recovered on ingestion attempt two, passed the gates (AP 0.52485, MAE 0.27080) and verified candidate `86a9ebd197edb68af6c18f5969d6412aeffda2248cc581330d2ce9b575d07fae`. Flow `sincere-tamarin` failed on the injected permanent input error before training or saving. Run the two notification checks after the student supplies SMTP settings. Continue independently with M17.
+
+**12 Dec · M17.** Seeded one real cutoff-safe profile per M12 segment in an isolated local PostgreSQL instance. Ran `python -m unittest discover -s tests -p test_store.py -v` with FEEDIQ_TEST_DATABASE_URL. CI provides PostgreSQL for these tests. Core count excludes M08 and M16.

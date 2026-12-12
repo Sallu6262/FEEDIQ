@@ -150,3 +150,13 @@ login address, SMTP app password and recipient in a private `.env.alerts` file
 using `FEEDIQ_SMTP_HOST`, `FEEDIQ_SMTP_USER`, `FEEDIQ_SMTP_PASSWORD` and
 `FEEDIQ_ALERT_TO`. Use `uv run --env-file .env.alerts --locked --group orchestration python -m feediq.workflow --notify`.
 Add `--fault permanent` to test failure email. Keep the sender credential local.
+
+## Persistent demo data
+
+Use a dedicated PostgreSQL database and set the backend-only `FEEDIQ_DATABASE_URL`.
+Run `uv run --locked python -m feediq.store --segments artifacts/experiments/segments.joblib --catalogue catalogue.json`
+to apply the schema and seed a profile per fitted segment. The catalogue is a JSON
+array with distinct demo IDs, numeric category, positive duration in milliseconds
+and optional media URL. Keep private deployment values outside Git. The schema
+lives in the private `feediq` namespace. Use `FEEDIQ_TEST_DATABASE_URL` only
+for a disposable database when running integration tests.
