@@ -2,7 +2,11 @@
   "name": "feediq-dashboard",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build" },
+  "scripts": {
+    "dev": "vite",
+    "dev:demo": "vite --mode demo --host 127.0.0.1 --port 5197",
+    "build": "vite build"
+  },
   "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
   "devDependencies": { "vite": "^7.0.0" }
 }

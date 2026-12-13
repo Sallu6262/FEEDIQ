@@ -1,6 +1,6 @@
 # FeedIQ project tracker
 
-**Last updated · 12 December 2026, final evaluation and instructor walkthrough verified**
+**Last updated · 13 December 2026, contributor startup verified**
 
 **Next step · Open [FeedIQ](https://feediq-cs351.vercel.app/) on the presentation laptop and rehearse the [four-minute walkthrough](README.md#four-minute-instructor-demo). Student reviews the [report](reports/final_report.md) and submits when ready. Keep the public demo online for the agreed presentation window.**
 
@@ -72,6 +72,8 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, supplied | Demo clips | 15 student-supplied videos across five categories with dedicated demo IDs. Public playback via Supabase Storage. |
 
 ## Latest handoff
+
+**13 Dec · Contributor setup.** [Windows contributor instructions](README.md#contribute-to-the-frontend-on-windows) use a feature branch and `npm.cmd run dev:demo` inside `frontend`. Tested in a separate clone with the new config. Build passed and Chromium verified hosted playback, a 68.1% prediction, a like and the next clip at revision 2. Local API defaults and the port 8001 override still pass. [M20 CI passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/49007464245). The owner can invite the collaborator and review her PR. No access settings changed.
 
 **12 Dec · M01.** Initialized main and connected origin. Pinned CPython 3.12.14, resolved scikit-learn 1.10.0 with uv 0.12.15 and committed the dependency lock as part of the module. Local command `uv run --cache-dir .uv-cache --locked python -m unittest discover -s tests -v` passed two environment checks. The GitHub workflow repeats them and reports the Docker client and server versions. Training starts in M06.
 

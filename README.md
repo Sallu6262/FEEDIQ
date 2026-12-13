@@ -6,6 +6,33 @@ FeedIQ is a CS351 Entertainment & Media project for personalized short-video ran
 
 [Project report](reports/final_report.md) · [Final evaluation](reports/final_evaluation.json) · [Release and rollback evidence](FeedIQ_Project_Tracker.md)
 
+## Contribute to the frontend on Windows
+
+After accepting the GitHub collaborator invite, open PowerShell with Git and Node.js 24 installed. If you already cloned this repository, open its root and replace the first two lines with `git pull --ff-only origin main` to get the new command. If Git reports conflicting local changes, preserve them before updating.
+
+```powershell
+git clone https://github.com/Sallu6262/FEEDIQ.git
+cd FEEDIQ
+git switch -c frontend-redesign
+cd frontend
+npm.cmd ci
+npm.cmd run dev:demo
+```
+
+Open the local URL printed by Vite. Your local UI uses the live API, models and videos. Actions create real demo sessions. No secrets or local Python setup are needed. On later visits, run just `npm.cmd run dev:demo` from `frontend`. The normal `dev` command still uses a local API.
+
+After editing, press Ctrl+C in the same terminal. Check that the staged files contain only your intended frontend changes.
+
+```powershell
+npm.cmd run build
+git add .
+git diff --cached --stat
+git commit -m "Update FeedIQ frontend"
+git push -u origin frontend-redesign
+```
+
+On GitHub, choose **Compare & pull request** with base `main`, request review from **Sallu6262** and click **Create pull request**. Leave merging to the owner.
+
 ## Four-minute instructor demo
 
 1. **Start with the question.** Can we predict a viewer's engagement before playback? Open Hybrid with a new viewer. Point out the predicted watch fraction, expected seconds and long-view probability. Predictions describe different outcomes.
