@@ -2,7 +2,22 @@
   "name": "feediq-dashboard",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build" },
-  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
-  "devDependencies": { "vite": "^7.0.0" }
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "dev:demo": "vite --configLoader runner --mode demo --host 127.0.0.1 --port 5197",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@headlessui/react": "^2.2.10",
+    "@heroui/react": "^3.2.9",
+    "@heroui/styles": "^3.2.9",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
 }
