@@ -1,6 +1,6 @@
 # FeedIQ · CS351 project report
 
-**12 December 2026** · [Live demo](https://feediq-cs351.vercel.app/) · [GitHub repository](https://github.com/Sallu6262/FEEDIQ) · [Reproduction and presentation guide](../README.md)
+**16 December 2026** · [Live demo](https://feediq-cs351.vercel.app/) · [GitHub repository](https://github.com/Sallu6262/FEEDIQ) · [Reproduction and presentation guide](../README.md)
 
 ## Problem and system architecture
 
@@ -14,7 +14,7 @@ flowchart LR
     T --> R["Segment model and ranking configuration"]
     B --> A["FastAPI inference and sessions"]
     R --> A
-    U["React dashboard on Vercel"] -->|Session requests| A
+    U["React Feed and Insights on Vercel"] -->|Session requests| A
     U -->|Video range requests| V["Supabase Storage"]
     G -->|Owner dispatch passes checks| W["Private Prefect training worker"]
     W -->|Gated release and prediction checks| A
@@ -160,9 +160,9 @@ In the transient rehearsal, Prefect retried the failed read after one second, in
 
 ## Container and delivery evidence
 
-The Docker build installs locked production dependencies, copies the serving code and runs Uvicorn as a non-root user. The host supplies a trusted model directory at runtime. In the M08 hosted preflight the image measured **332,892,561 bytes**. Starting with that image already present, the runner reached HTTP readiness in **3.211 seconds** and matched an HTTP prediction to its offline reference. This measurement excludes image download and does not measure the later dashboard image or public-host cold start. [Container preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439)
+The Docker build installs locked production dependencies, copies the serving code and runs Uvicorn as a non-root user. The host supplies a trusted model directory at runtime. In the M08 hosted preflight the image measured **332,892,561 bytes**. Starting with that image already present, the runner reached HTTP readiness in **3.211 seconds** and matched an HTTP prediction to its offline reference. This measurement excludes image download and does not measure the later release image or public-host cold start. [Container preflight](https://github.com/Sallu6262/FEEDIQ/actions/runs/48957214439)
 
-CI checks syntax, tests the API against fixtures and PostgreSQL, verifies recorded ML metrics, builds the frontend and starts a fresh API container for an HTTP prediction. A successful main-branch run publishes the image. On the same M09 commit, an injected failing test caused GitHub to skip the build, smoke test and publication. The later dashboard commit passed the combined workflow. [Passing gate](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006), [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) and [dashboard CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322)
+CI checks syntax, tests the API against fixtures and PostgreSQL, verifies recorded ML metrics, builds the frontend and starts a fresh API container for an HTTP prediction. A successful main-branch run publishes the image. On the same M09 commit, an injected failing test caused GitHub to skip the build, smoke test and publication. The later frontend commit passed the combined workflow. [Passing gate](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964214006), [failure rehearsal](https://github.com/Sallu6262/FEEDIQ/actions/runs/48964306819) and [frontend CI](https://github.com/Sallu6262/FEEDIQ/actions/runs/48967412322)
 
 On 12 December the owner dispatched the training workflow on main. GitHub checked the code, fixtures, data gates, frontend and container before publishing the image. The local worker matched the successful request to its commit and ran Prefect against the private development inputs. Validation AP was 0.52485 and watch-ratio MAE was 0.27080. A fresh local process loaded the resulting candidate and returned a prediction through FastAPI. An earlier local rollback exercise restored the previous prediction and a playable clip after a media smoke check failed. [Training request](https://github.com/Sallu6262/FEEDIQ/actions/runs/48988001228)
 
@@ -185,9 +185,76 @@ Both trials began at frontend build and included staging, linking, cached Vercel
 
 PostgreSQL serializes writes per session. Concurrent delivery of the same event advanced the revision once. A stale sequence returned HTTP 409, like toggles reconciled with observation totals, and two committed event rows survived a database restart. The real-data API replay used 15 candidate metadata records, a historical viewer with six prior observations and a new viewer. Fourteen local requests in the integration process measured 94.96 ms median and 199.67 ms p95. Peak working set was 409.10 MiB including test setup and client. A production capacity estimate needs measurements on the deployed service. [Session replay](../tests/test_sessions.py) and [persistence checks](../tests/test_store.py)
 
-In Chromium, one submitted observation changed the dashboard to one like and one completion out of one impression. Switching profiles displayed six historical impressions and zero live impressions. With the supplied clips, a like and a later unlike recorded the same 3,003 ms across a pause. Two full passes through an 8,485 ms clip produced 16,970 ms and one rewatch. An early advance added a short skip. The desktop and compact hybrid views kept one player across mode changes, and the displayed upcoming score matched the API after the skip. [Dashboard and playback evidence](../FeedIQ_Project_Tracker.md)
+On 12 December a signed-out Chromium session played Funny animals with a predicted watch ratio of 68.1%. For the same 8.485-second Pets clip the API predicted 5.78 capped seconds and a 40.05% long-view probability. A like and advance opened Funny situation at revision 2. All 15 CSV cases and a missing-duration case matched offline predictions within 1e-12. Missing duration returned null seconds. Earlier playback tests measured 3,003 ms across a pause and a like toggle. [Playback and release evidence](../FeedIQ_Project_Tracker.md)
 
-A signed-out 1366 × 768 browser on the public site played Funny animals and displayed a predicted watch ratio of 68.1%. The matching 8.485-second Pets request returned 5.78 expected capped seconds and a 40.05% long-view probability. After a like and an advance, the dashboard showed one like at revision 2 and Funny situation played. All 15 CSV inputs plus missing duration matched offline predictions within 1e-12. The missing-duration case returned null seconds. An advance counts as a short skip only below the smaller of three seconds and clip duration. Completion requires active watch time reaching duration. The live session updates model inputs and ranking scores while fitted parameters remain fixed.
+### Opening a new session
+
+The 16 December release adds a rule for a new viewer who chooses a topic. FeedIQ scores all 15 clips, then opens the highest-scoring clip in that topic. If the API receives several interests, the best match across them wins. With no preference or no matching clip, the overall leader opens the session. Historical profiles use their existing behaviour. Only the first position is reserved. Every subsequent queue considers all eligible topics.
+
+For a selected category, let **p** be its current smoothed watch affinity and **n** the number of distinct observed impressions. The temporary preference is **p + (1 − p) × 0.5 × max(0, 1 − n/5)**. The remaining bonus is 100%, 80%, 60%, 40%, 20% and 0% at counts zero through five. A like, replay and advance on the same impression update one observation. The viewer's watch history contributes as soon as feedback arrives.
+
+The category signal still combines 80% preference and 20% duration-band history. The final score still weights predicted watch ratio, long-view probability and that signal at 60%, 25% and 15%. The opening rule can select a lower overall score without changing the displayed prediction. The held-out results below evaluate the original ranking recipe. Measuring any engagement gain from this opening rule requires a prospective experiment.
+
+## Feed and Insights in production
+
+The new React interface uses two tabs. Feed plays the clip and shows a compact forecast. Insights pauses the same player, saves newly watched time and displays the resulting session snapshot. The following figures come from signed-out Chrome sessions on the public site on 16 December. Desktop examples use light mode and phone-sized examples use dark mode.
+
+![FeedIQ opening screen with a new viewer and no preference](screenshots/start.png)
+
+**Figure 1. Starting a session.** A new viewer can accept the global ranking or choose a topic before pressing Start watching. The header control changes the theme.
+
+![Historical viewer 0 selected with history in use](screenshots/viewer.png)
+
+**Figure 2. Viewer selection.** Viewer 0 starts with six historical impressions. Viewer 114 has 71 impressions and 34 likes. Both start with zero activity in the new session.
+
+![New viewer choosing Sports as the opening topic](screenshots/topic.png)
+
+**Figure 3. Topic selection.** The picker offers the five topics represented in the video catalogue. This session requests Sports. The other options are Animation, Comedy, Music and Pets.
+
+### Playback and predictions
+
+![Desktop Feed playing the leading Sports video](screenshots/desktop-feed.png)
+
+**Figure 4. Desktop Feed.** Basketball opened the Sports session at 0.49821, ahead of Funny animals at 0.59214 because the opening slot honoured the topic. The overlay shows the predicted fraction watched, capped seconds and long-view probability. The controls handle playback, audio, likes and advancing.
+
+We opened a fresh session for each available topic and checked the selected clip against all matching scores. The results below describe the fixed 15-clip catalogue at release time.
+
+| Topic | Opening clip | Score |
+|---|---|---:|
+| Animation | Cartoon adventure | 0.52069 |
+| Comedy | Funny situation | 0.61317 |
+| Music | Instrumental performance | 0.38698 |
+| Pets | Funny animals | 0.61959 |
+| Sports | Basketball | 0.49821 |
+| No preference | Funny animals | 0.59214 |
+
+### Mobile playback and analysis
+
+![Phone-sized dark Feed playing Funny animals](screenshots/mobile-feed.png)
+
+**Figure 5. Mobile Feed.** In a separate Pets session, Funny animals plays with the forecast above the controls. Swiping up and pressing Next both advance the queue.
+
+![Dark Insights on a mobile viewport](screenshots/mobile-insights.png)
+
+**Figure 6. Mobile Insights.** The phone layout stacks predictions and observations vertically. The tabs stay within reach at the bottom of the screen.
+
+### Reading a session
+
+![Current video prediction with expected seconds and probability](screenshots/prediction.png)
+
+**Figure 7. Prediction detail.** For Playful dogs, Insights reports 55.5% of 26.6 seconds, an expected 14.8 seconds and a 38.2% long-view probability. Expected seconds equal the estimated capped ratio times the clip length. The long-view classifier estimates a separate outcome.
+
+![Session totals alongside the five strongest smoothed category affinities](screenshots/activity.png)
+
+**Figure 8. Observations and viewer affinities.** Three impressions yielded 18.2 seconds of visible watch time, one like, one completion, one short skip and one rewatch. Two complete passes of the 8,485 ms Pets clip contributed 16,970 ms and one rewatch. Advancing before the shorter of three seconds and the clip duration counts as a short skip. The bars show smoothed watch ratios across the training taxonomy. They exclude the temporary topic bonus.
+
+### Recommendation queue and release verification
+
+![Ranked upcoming clips with predictions and scores](screenshots/queue.png)
+
+**Figure 9. Up next.** Unexpected funny ending led at 0.518, matching the API score rounded to three decimals. The queue excludes the current clip and previously seen items until the cycle resets. A single exploration slot can change the second position.
+
+We staged the compiled interface and updated FastAPI session logic with the verified archive from training request 49006335752. The release reused model `01eea552`, the existing database and all 15 videos. Readiness, prediction parity with and without duration, asset comparisons and session checks preceded promotion. The preceding Vercel deployment remains available for rollback. [Deployment record](../FeedIQ_Project_Tracker.md)
 
 ## Final held-out evaluation
 

@@ -54,6 +54,7 @@ main{max-width:520px;padding:18px 14px 90px}
 .category-pill{padding:7px 9px;background:#f8e6dc;color:#a73b17;border-color:#e2b49e;white-space:nowrap}
 .readout{font-size:56px;color:#d9541e}
 .forecast-body p,.secondary span,.ruler-label,.clip,.note,.segment{color:#756f64}
+html[data-theme="light"] .clip b{color:#38342f}
 .secondary strong{font-size:18px;color:#111}
 .ruler{background:#ded5c7}.ruler i,.bar b{background:#d9541e}
 .columns{grid-template-columns:1fr;gap:0}
@@ -69,7 +70,7 @@ thead th{color:#8a8378}tbody th{color:#4e4941}
 @media(min-width:700px){
   main{max-width:1120px;padding:28px 24px 60px}
   .page-heading{margin-bottom:16px}
-  .mode-feed .player{height:min(78dvh,820px);max-height:820px;width:min(100%,460px);}
+  .mode-feed .player{height:min(78dvh,calc(100dvh - 200px),820px);max-height:820px;width:min(100%,460px);}
   .modes{position:static;width:max-content;margin:12px 0;padding:4px;display:flex;border:1px solid #d8d0c2;border-radius:12px;background:#eee8dc}
   .modes button{min-height:36px}
   .mode-dashboard .columns{grid-template-columns:1fr 1fr;gap:14px}

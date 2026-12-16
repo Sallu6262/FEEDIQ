@@ -37,7 +37,8 @@ function Setup({ start, busy }) {
       <label><span>Pick a topic</span><select disabled={profile !== ""} value={profile === "" ? interest : ""} onChange={e => setInterest(e.target.value)}>
         {profile !== "" && <option value="">Using viewer history</option>}
         {profile === "" && <option value="">No preference</option>}
-        {options?.categories.map(c => <option value={c} key={c}>{options.category_names?.[c] || ("Category " + c)}</option>)}
+        {options?.categories.filter(c => options.category_names[c]).map(c =>
+          <option value={c} key={c}>{options.category_names[c]}</option>)}
       </select></label>
       <Button type="button" className="start-button" isDisabled={!options || busy} isPending={busy}
         onPress={begin}>{busy ? "Starting..." : <>Start watching <span aria-hidden="true">&#8599;</span></>}</Button>

@@ -1,6 +1,6 @@
 # FeedIQ project tracker
 
-**Last updated · 13 December 2026, contributor startup verified**
+**Last updated · 16 December 2026, Feed and Insights release**
 
 **Next step · Open [FeedIQ](https://feediq-cs351.vercel.app/) on the presentation laptop and rehearse the [four-minute walkthrough](README.md#four-minute-instructor-demo). Student reviews the [report](reports/final_report.md) and submits when ready. Keep the public demo online for the agreed presentation window.**
 
@@ -72,6 +72,15 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, supplied | Demo clips | 15 student-supplied videos across five categories with dedicated demo IDs. Public playback via Supabase Storage. |
 
 ## Latest handoff
+
+**16 Dec · Frontend and session ranking.** Merged [interface_2 at 7348bbd](https://github.com/Sallu6262/FEEDIQ/commit/7348bbd) into main in `78bbe07`. Resolved the package and Vite conflicts with the contributor's styling plugins and demo proxy. The [walkthrough](README.md#four-minute-instructor-demo) now uses Start watching, Feed and Insights. The M22 and M24 ledger rows describe the original acceptance tests. The two tabs now share a mounted player, preserve likes and cumulative time, pause on Insights and save newly watched time. The topic menu limits choices to the five named demo categories and shows history for returning profiles. Corrected the current title contrast in light mode and player height on shorter desktop screens.
+
+**16 Dec · Opening policy.** New viewers start with the best-scoring match across selected interests. With no match or preference the first pick is global. The extra preference falls by 20% of its starting strength per distinct observed impression and ends at five. Historical viewers bypass onboarding. The supervised models, feature contract and 60/25/15 weights are the original release. A live Sports replay matched the expected category signal at counts 0–4 and reached five observations. Unit checks cover expiry, missing matches, multi-interest selection and exploration order. The [report](reports/final_report.md) separates these checks from the held-out evaluation.
+
+**16 Dec · Verification and deployment.** Installed the locked dependencies, built the production site and exercised `npm run dev:demo` against the live API. All 32 tests passed across two environments. The sandbox ran 30 including the private development baseline and skipped the two PostgreSQL cases. Both database cases passed in a separate isolated loopback cluster. The recorded release gate passed. Private staging validated the archive from request 49006335752 and reused bundle `01eea552`. Checked known and missing-duration predictions, readiness, byte-for-byte frontend assets, five topic leaders and profiles 0 and 114 before promotion. All 15 video URLs served MP4 byte ranges. Signed-out Chrome checks covered desktop and mobile viewports, both themes, predictions, pause, sound, like and unlike, advancing, swipe, wheel, two full passes (16,970 ms), one rewatch, skips, viewer affinities, queue scores and session JSON. See the [illustrated PDF](reports/final_report.pdf) and [main workflow history](https://github.com/Sallu6262/FEEDIQ/actions/workflows/checks.yml?query=branch%3Amain).
+
+**16 Dec · Rollback.** The public domain points to `feediq-cs351-bqqh6omqg-javedsal31-1452s-projects.vercel.app`. The immediately preceding two-tab build is `feediq-cs351-2pbj6o250-javedsal31-1452s-projects.vercel.app`. To restore the pre-redesign version, run `vercel promote https://feediq-cs351-l52z6k1ej-javedsal31-1452s-projects.vercel.app --yes` from the private linked project and verify readiness and playback. The public address, Supabase project and stored sessions carry over.
+
 
 **13 Dec · Contributor setup.** [Windows contributor instructions](README.md#contribute-to-the-frontend-on-windows) use a feature branch and `npm.cmd run dev:demo` inside `frontend`. Tested in a separate clone with the new config. Build passed and Chromium verified hosted playback, a 68.1% prediction, a like and the next clip at revision 2. Local API defaults and the port 8001 override still pass. [M20 CI passed](https://github.com/Sallu6262/FEEDIQ/actions/runs/49007464245). The owner can invite the collaborator and review her PR. No access settings changed.
 

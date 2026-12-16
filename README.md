@@ -2,9 +2,9 @@
 
 FeedIQ is a CS351 Entertainment & Media project for personalized short-video ranking. The models predict long views and capped watch ratio, segment audience preferences and score upcoming videos.
 
-[Open the public FeedIQ demo](https://feediq-cs351.vercel.app/). Choose **Start session** and **Hybrid** to watch a clip beside its prediction. Click **Like** and **Next clip** to see the observed totals, revision and ranked queue update. [Model readiness](https://feediq-cs351.vercel.app/api/health)
+[Open FeedIQ](https://feediq-cs351.vercel.app/). Choose **New viewer**, pick a topic and select **Start watching**. Use **Feed** for playback and **Insights** for predictions, activity, viewer affinities and the ranked queue. The theme button switches between light and dark mode. [Model readiness](https://feediq-cs351.vercel.app/api/health)
 
-[Project report](reports/final_report.md) · [Final evaluation](reports/final_evaluation.json) · [Release and rollback evidence](FeedIQ_Project_Tracker.md)
+[Project report](reports/final_report.md) · [PDF report](reports/final_report.pdf) · [Final evaluation](reports/final_evaluation.json) · [Release and rollback evidence](FeedIQ_Project_Tracker.md)
 
 ## Contribute to the frontend on Windows
 
@@ -35,9 +35,9 @@ On GitHub, choose **Compare & pull request** with base `main`, request review fr
 
 ## Four-minute instructor demo
 
-1. **Start with the question.** Can we predict a viewer's engagement before playback? Open Hybrid with a new viewer. Point out the predicted watch fraction, expected seconds and long-view probability. Predictions describe different outcomes.
-2. **Change the evidence.** Like the playing clip. Advance a different clip within two seconds. Compare the live totals and queue scores in the dashboard, then switch back to the feed. Watch time is active playback. A short skip requires advancing before three seconds or the clip duration, whichever is shorter. The profile changes immediately while model weights stay fixed.
-3. **Explain the model.** Show the report's validation comparison, then compare standard and random test exposures. Explain why ranking within recorded exposures cannot prove that viewers would watch more under a new policy.
+1. **Show the opening choice.** Select **New viewer** and **Sports**, then **Start watching**. Feed opens with the highest-scoring Sports clip. Read the watch ratio, expected capped seconds and long-view probability from the overlay. Use the theme button to show both appearances.
+2. **Collect feedback.** Like the clip, advance with Next, then skip the next clip within two seconds. Open **Insights**. Check the observed impressions, likes, visible watch time and short skips. Return to **Feed** and let a short clip finish twice using Play for the second pass. One impression can include a completion and a rewatch.
+3. **Explain personalization.** Compare the five smoothed affinities with the category signals and scores in **Up next**. The opening topic bonus falls by one fifth per observed impression. After five, normal ranking takes over. Reload to start a separate session with viewer 0 or 114 and compare historical and live totals. Use the report to compare held-out ranking results with the live opening rule.
 4. **Show deployment.** Open readiness and the [release checks](https://github.com/Sallu6262/FEEDIQ/actions/runs/49006335752). Trace GitHub checks, the private Prefect run and Vercel promotion. Show the rollback evidence and the report's retry and email results.
 
 To reproduce a prediction and a fresh session from a clean checkout, run this PowerShell example. It uses the live demo and requires no local data or credentials.
@@ -52,7 +52,7 @@ $prediction
 $session.current | Select-Object title, category_name, duration_ms, capped_watch_ratio
 ```
 
-The Pets example predicts about 5.78 capped watch seconds. The session ranks all clips using the selected interest. Its first clip can have a different duration. Keep session IDs private.
+The Pets example predicts about 5.78 capped watch seconds. The session opens with the highest-scoring Pets clip. Its duration can differ from the prediction example. Keep session IDs private.
 
 ## Run the environment checks
 
@@ -273,7 +273,7 @@ the returned `impression`, `sequence` equal to revision plus one, active visible
 A stale sequence or impression returns HTTP 409. Each response includes the
 refreshed queue and dashboard.
 
-## Preview the dashboard
+## Preview Feed and Insights
 
 On the prepared Windows project laptop, run this from the repository root after
 a reboot or to check the running demo:
@@ -287,7 +287,7 @@ loopback. It checks that the selected trained bundle is ready through the
 frontend proxy and that the session API can reach PostgreSQL.
 
 For the demo configured on the project laptop, open [FeedIQ locally](http://127.0.0.1:5174),
-select **Start session**, then **Hybrid**. Play a clip and click **Like** to see the
+select **Start watching**. Like a clip and open **Insights** to see the
 observed count update. The frontend forwards API calls to FastAPI on port 8001,
 which loads the model, serves the clips and saves session activity in local PostgreSQL.
 The link works on this computer while those services are running. To use these
@@ -302,13 +302,9 @@ npm ci --prefix frontend
 npm run dev --prefix frontend
 ```
 
-Select a historical profile or start a new viewer. The dashboard reads live session
-snapshots and refreshes after an API observation. The **Session JSON** link exposes
-the current revision and ranked queue. Choose **Feed** to play and advance through
-clips, or **Hybrid** to watch the same clip beside its live analytics. On a narrow
-screen, **Player** and **Analytics** switch panels. Each mode shares one session.
-Keep the active session link private. The production build command is `npm run build --prefix frontend`;
-the static site is written to `frontend/dist`.
+Choose a historical profile or a new viewer. The five demo topics are Animation, Comedy, Music, Pets and Sports. A new viewer can also choose **No preference**. Historical viewers use their existing profiles. The API accepts multiple interests and picks the highest score across matching clips. With no match, the global top clip opens the session.
+
+Use **Feed** to pause, resume, mute, like or advance. Swipe up or scroll down over the player to advance. **Insights** pauses playback and saves newly watched time. Returning to Feed keeps the impression and its like state. The **Session JSON** link shows the current revision and queue. Keep that link private. Run `npm run build --prefix frontend` to create `frontend/dist`.
 
 ## Instructor demo rollout
 
@@ -351,6 +347,12 @@ readiness, the model version and a session after switching.
 The runtime checks the exact ML dependency versions and Python major/minor.
 Python patch differences require the recorded reload predictions to match.
 
+### Redeploy the interface with an existing release
+
+Build the frontend, then use `python -m feediq.stage RECEIPT FRESH_SITE_DIRECTORY` from the project root with the private completed training receipt and its matching archive. Keep the new site under ignored `artifacts/`. Staging validates the archive, model, ranker and gates before copying the current serving code and compiled assets. Record the current deployment for rollback.
+
+From the staged site, link the existing Vercel project and run `vercel deploy --prod --skip-domain --yes`. From the repository root, run `python -m feediq.promote SITE_DIRECTORY DEPLOYMENT_URL` to check readiness, prediction parity and a session. Verify the assets and topic choices on that deployment. Repeat the check with `--promote` and verify the public URL signed out. This path reuses the verified bundle without another Prefect run.
+
 ### Deploy the private release
 
 To stage the private runtime files locally, pass the trusted candidate directory
@@ -380,7 +382,7 @@ the Git commit and image digest for each deployment.
 4. Deploy the selected Python service with its verified private model and
    ranking configuration. Route the Vercel frontend's `/api/*` requests to it.
    Verify the active version, a prediction with missing duration, a new
-   session, video playback and its dashboard update from a signed-out browser.
+   session, video playback and its Insights update from a signed-out browser.
    Rehearse rollback with the previous code and matching artifacts.
 
 ### Register the supplied demo videos
@@ -395,7 +397,7 @@ uv run --locked python -m feediq.store --segments artifacts/experiments/segments
 ```
 
 The demo metadata maps each filename to its measured duration and one fitted
-category. Titles follow the student's list. The dashboard serves a clip through
+category. Titles follow the student's list. Feed serves a clip through
 the API proxy at `/api/media/<name>.mp4`. In a container, mount the approved
 MP4 directory read-only at `/app/media`. To point the local Vite proxy to a
 different backend port, set `FEEDIQ_API_ORIGIN` before starting Vite.
