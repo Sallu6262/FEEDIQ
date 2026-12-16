@@ -4,7 +4,7 @@
 
 **Next step · Open [FeedIQ](https://feediq-cs351.vercel.app/) on the presentation laptop and rehearse the [four-minute walkthrough](README.md#four-minute-instructor-demo). Student reviews the [report](reports/final_report.md) and submits when ready. Keep the public demo online for the agreed presentation window.**
 
-**Progress · Core 20/20 verified. Optional frontend 4/4 verified. Build target is one day. Course deadline is 15 December 2026. Student submits when ready.**
+**Progress · Core 20/20 verified. Optional frontend 4/4 verified.** The supplied CS351 statement lists Friday, 18 December 2026 as the submission deadline. The 12 December schedule entry records an earlier student clarification of 15 December. The student handles submission.
 
 ## Resume here
 
@@ -72,6 +72,8 @@ All rows start as **Queued**. Use **Active**, **Blocked** or **Verified** per ID
 | 12 Dec, supplied | Demo clips | 15 student-supplied videos across five categories with dedicated demo IDs. Public playback via Supabase Storage. |
 
 ## Latest handoff
+
+**16 Dec · Final report review.** Compared the [report](reports/final_report.md) with all three pages of the project statement. The [18-page PDF](reports/final_report.pdf) includes the architecture and methodology diagrams, model comparisons, Prefect recovery, Docker Compose integration, CI/CD timings and nine figures from the public demo. On the deployed model, JSON and CSV predictions agreed for category 17 at 8,485 ms. Missing duration returned null expected seconds. A negative duration and an invalid CSV header both returned HTTP 422. The local suite passed 30 tests with two database-dependent skips. The [application workflow](https://github.com/Sallu6262/FEEDIQ/actions/runs/49864972685) exercised PostgreSQL and the container stack.
 
 **16 Dec · Frontend and session ranking.** Merged [interface_2 at 7348bbd](https://github.com/Sallu6262/FEEDIQ/commit/7348bbd) into main in `78bbe07`. Resolved the package and Vite conflicts with the contributor's styling plugins and demo proxy. The [walkthrough](README.md#four-minute-instructor-demo) now uses Start watching, Feed and Insights. The M22 and M24 ledger rows describe the original acceptance tests. The two tabs now share a mounted player, preserve likes and cumulative time, pause on Insights and save newly watched time. The topic menu limits choices to the five named demo categories and shows history for returning profiles. Corrected the current title contrast in light mode and player height on shorter desktop screens.
 
