@@ -4,7 +4,7 @@
 
 **Next step · Open [FeedIQ](https://feediq-cs351.vercel.app/) on the presentation laptop and rehearse the [four-minute walkthrough](README.md#four-minute-instructor-demo). Student reviews the [report](reports/final_report.md) and submits when ready. Keep the public demo online for the agreed presentation window.**
 
-**Progress · Core 20/20 verified. Optional frontend 4/4 verified.** The supplied CS351 statement lists Friday, 18 December 2026 as the submission deadline. The 12 December schedule entry records an earlier student clarification of 15 December. The student handles submission.
+**Progress · Core 20/20 verified. Optional frontend 4/4 verified.** Submission date · 16 December 2026. The student handles submission.
 
 ## Resume here
 

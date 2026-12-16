@@ -1,6 +1,8 @@
 # FeedIQ · Personalised video ranking
 
-CS351 Artificial Intelligence · 16 December 2026 · [Live demo](https://feediq-cs351.vercel.app/) · [Source code](https://github.com/Sallu6262/FEEDIQ) · [Reproduction guide](../README.md)
+CS351 Artificial Intelligence · Submission date · 16 December 2026
+
+[Live demo](https://feediq-cs351.vercel.app/) · [Source code](https://github.com/Sallu6262/FEEDIQ) · [Reproduction guide](../README.md)
 
 ## Introduction and problem statement
 
