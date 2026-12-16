@@ -2,7 +2,9 @@
 
 CS351 Artificial Intelligence · Submission date · 16 December 2026
 
-[Live demo](https://feediq-cs351.vercel.app/) · [Source code](https://github.com/Sallu6262/FEEDIQ) · [Reproduction guide](../README.md)
+Live project · [https://feediq-cs351.vercel.app/](https://feediq-cs351.vercel.app/)
+
+GitHub repository · [https://github.com/Sallu6262/FEEDIQ](https://github.com/Sallu6262/FEEDIQ)
 
 ## Introduction and problem statement
 
@@ -210,7 +212,7 @@ flowchart TD
 
 A passing run saves both models with a manifest containing the feature definitions, software versions, model checksum, metrics and reference predictions. The SHA-256 hash of that manifest identifies the version. A fresh load must reproduce the reference predictions. [Model storage and verification](../feediq/bundle.py)
 
-We simulated a temporary read failure. Prefect waited one second, succeeded on the second attempt and saved the model without a manual restart. A permanent input error stopped the flow before training. With email alerts enabled, the failure message arrived at 18:53:00 PKT on 12 December and the recovered run’s success message arrived at 18:54:10. [Run records](../FeedIQ_Project_Tracker.md)
+We simulated a temporary read failure. Prefect waited one second, succeeded on the second attempt and saved the model without a manual restart. A permanent input error stopped the flow before training. With email alerts enabled, the failure message arrived at 18:53:00 PKT on 12 December and the recovered run’s success message arrived at 18:54:10. [Run records](https://github.com/Sallu6262/FEEDIQ/blob/main/FeedIQ_Project_Tracker.md)
 
 ## Docker and continuous integration
 
@@ -254,7 +256,7 @@ The automated release took 8.81 seconds longer. The command-line trial ran secon
 
 ### Rollback and runtime compatibility
 
-Our first staging attempt failed because the hosted Python patch version differed from the training environment. The loader now requires matching Python major and minor versions and exact numerical library versions. When the Python patch differs, it also checks saved predictions. In a rollback test, the previous model became ready in 8.12 seconds. Restoring the selected model took 7.81 seconds. [Release history](../FeedIQ_Project_Tracker.md)
+Our first staging attempt failed because the hosted Python patch version differed from the training environment. The loader now requires matching Python major and minor versions and exact numerical library versions. When the Python patch differs, it also checks saved predictions. In a rollback test, the previous model became ready in 8.12 seconds. Restoring the selected model took 7.81 seconds. [Release history](https://github.com/Sallu6262/FEEDIQ/blob/main/FeedIQ_Project_Tracker.md)
 
 On 16 December we deployed the interface and session policy with the same model, `01eea552`. The staging checks compared the compiled assets, tested the five topic choices and opened both historical profiles. The previous deployment remains available for rollback. [GitHub Actions run](https://github.com/Sallu6262/FEEDIQ/actions/runs/49864972685) · [Promotion checks](../feediq/promote.py)
 
