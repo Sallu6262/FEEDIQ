@@ -91,7 +91,8 @@ def render(db, app, state):
                         min(1, obs["watch_ms"] / obs["duration_ms"]), int(obs["liked"]))
     candidates = [Candidate(r["category"], r["duration_ms"]) for r in entries]
     predictions = model.predict(features(c, history, model.population, model.schema) for c in candidates)
-    signals = ranker.scores(uid, candidates, state["interests"], history)
+    interests = state["interests"] if uid is None else ()
+    signals = ranker.scores(uid, candidates, interests, history)
     label = segment(history, ranker.fitted)
     source, weights = settings["recipe"]
     items, scores, cards = {}, {}, {}
@@ -128,12 +129,19 @@ def session_options(request: Request):
                 "category_names": {key: group[0] for key, group in GROUPS.items()}}
 
 
+def opening_clip(queue, interests):
+    # Exploration can move a lower-scoring match ahead of a stronger one.
+    matches = (card for card in queue if card["category"] in interests)
+    return max(matches, key=lambda card: card["score"], default=queue[0])
+
+
 @router.post("/sessions")
 def create_session(input: NewSession, request: Request):
     with database(request) as db:
         state = store.create(db, input.profile_id, check_interests(request.app, input.interests), None)
         initial = render(db, request.app, state)
-        first = initial["upcoming"][0]["id"]
+        interests = state["interests"] if input.profile_id is None else ()
+        first = opening_clip(initial["upcoming"], interests)["id"]
         db.execute("UPDATE feediq.sessions SET current_item=%s WHERE id=%s", (first, state["id"]))
         return render(db, request.app, store.session(db, state["id"]))
 

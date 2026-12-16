@@ -15,6 +15,7 @@ from feediq.features import Candidate, History
 from feediq.segments import MIN_HISTORY, ROOT, segment
 
 K = 3
+ONBOARDING_IMPRESSIONS = 5
 
 
 def duration_band(seconds):
@@ -89,6 +90,7 @@ class CategoryRanker:
     def scores(self, user, candidates, interests=(), live_history=None):
         history = live_history or self.fitted["histories"].get(user, History())
         personal = self.preferences(history)
+        remaining = max(0, ONBOARDING_IMPRESSIONS - history.total.count)
         neighbour = self.neighbours(user, False, live_history)
         cluster = self.neighbours(user, True, live_history)
         result = defaultdict(list)
@@ -96,8 +98,8 @@ class CategoryRanker:
             col = self.columns.get(c.category)
             prior = self.priors[col] if col is not None else self.mean
             local = personal[col] if col is not None else prior
-            if not history.total.count and c.category in interests:
-                local = (local + 1) / 2
+            if remaining and c.category in interests:
+                local += (1 - local) * 0.5 * remaining / ONBOARDING_IMPRESSIONS
             band = duration_band(None if c.duration_ms is None else c.duration_ms / 1000)
             duration_score = self.duration_means.get(band, self.mean)
             for name, score in (("population", prior), ("content", local),

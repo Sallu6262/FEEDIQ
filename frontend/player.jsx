@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./session";
+import { VideoControls } from "./VideoControls";
 
 // Only media time traversed while playing on screen contributes to watch time.
 export function Player({ session, accept, feed }) {
@@ -40,13 +41,17 @@ export function Player({ session, accept, feed }) {
     return v.play().catch(() => { lastTime.current = null; });
   }
 
-  function body(advance, like) {
+  function watchedMs() {
     if (lastTime.current !== null) sample();
     // The catalogue rounds each pass to milliseconds, as does the store's
     // full-replay check. Avoid losing one millisecond across multiple passes.
     const measured = Math.round(elapsed.current);
     const completedMs = endedPasses.current * item.duration_ms;
-    const watch = Math.abs(measured - completedMs) <= endedPasses.current ? completedMs : measured;
+    return Math.abs(measured - completedMs) <= endedPasses.current ? completedMs : measured;
+  }
+
+  function body(advance, like) {
+    const watch = watchedMs();
     return {event_id: crypto.randomUUID(), sequence: newest.current.revision + 1,
       impression: session.impression, watch_ms: watch, liked: like, advance,
       rewatches: Math.max(0, Math.min(endedPasses.current, Math.floor(watch / item.duration_ms)) - 1)};
@@ -113,6 +118,14 @@ export function Player({ session, accept, feed }) {
 
   useEffect(() => () => onExit.current?.(), []);
 
+  // Keep the impression alive across tabs and publish any newly watched time.
+  useEffect(() => {
+    if (feed || saving || retry) return;
+    video.current?.pause();
+    sample(true);
+    if (watchedMs() > Math.max(0, acknowledged.current)) send(false, liked);
+  }, [feed, saving, retry, liked, sample]);
+
   // Scroll gestures are scoped to the player. Momentum from the previous
   // impression cannot immediately skip the freshly mounted clip.
   useEffect(() => {
@@ -151,17 +164,28 @@ export function Player({ session, accept, feed }) {
         onPause={() => {sample(true); setPlaying(false);}}
         onEnded={() => {sample(true); endedPasses.current++; setPlaying(false);
           if (!pending.current) send(false, liked);}} />}
+      <aside className="watch-insight" aria-label="Predicted engagement for this video">
+        <div><strong>{(item.capped_watch_ratio * 100).toFixed(0)}%</strong><span>watch</span></div>
+        <i aria-hidden="true" />
+        <div><strong>{item.expected_capped_watch_seconds?.toFixed(1) ?? "--"}<small>s</small></strong><span>predicted</span></div>
+        <i aria-hidden="true" />
+        <div><strong>{(item.long_view_probability * 100).toFixed(0)}%</strong><span>long view</span></div>
+      </aside>
     </div>
+    <VideoControls
+      playing={playing}
+      muted={muted}
+      liked={liked}
+      vertical
+      playDisabled={failed || saving}
+      actionDisabled={saving || retry}
+      onTogglePlay={() => {const v = video.current; if (!v) return; if (v.paused) play(v); else v.pause();}}
+      onToggleMute={() => setMuted(v => !v)}
+      onLike={next => send(false, next)}
+      onNext={() => send(true, liked)}
+    />
     <div className="player-controls">
-      <div><small>{item.category_name}</small><h2>{item.title || item.id}</h2></div>
-      <div className="actions">
-        <button disabled={failed || saving} onClick={() => {const v = video.current;
-          if (!v) return; if (v.paused) play(v); else v.pause();}}>
-          {playing ? "Pause" : "Play"}</button>
-        <button onClick={() => setMuted(v => !v)}>{muted ? "Unmute" : "Mute"}</button>
-        <button aria-pressed={liked} disabled={saving || retry} onClick={() => send(false, !liked)}>{liked ? "Liked" : "Like"}</button>
-        <button disabled={saving || retry} onClick={() => send(true, liked)}>Next clip</button>
-      </div>
+      <div className="clip-label"><small><span className="sparkle">&#10022;</span> {item.category_name}</small><h2>{item.title || item.id}</h2></div>
       {problem && <p role="alert">{problem} {retry && <button onClick={() => send(false, liked)}>Retry event</button>}</p>}
     </div>
   </div>;
